@@ -354,6 +354,52 @@ body[data-color="black"]{background-image:radial-gradient(circle at 50% -10%, #2
 /* ---- Титул и выбор сложности: фон виден почти целиком ---- */
 .wrap.out{background:rgba(20,10,28,.12)}
 
+/* ---- 1.8: главное меню — Золотые ворота ---- */
+.gate{position:relative;width:100%;max-width:660px;margin:auto;text-align:center;filter:drop-shadow(0 18px 34px rgba(0,0,0,.65));animation:pop .4s ease-out}
+.gate-top,.gate-base{display:block;width:100%;height:auto;position:relative;z-index:1}
+.gate-top{margin-bottom:-1px}.gate-base{margin-top:-1px}
+.gate-body{position:relative;padding:4px 13.4% 14px}
+.gate-body::before{content:'';position:absolute;top:0;bottom:0;left:7.8%;right:7.8%;z-index:-1;background:
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44'><path d='M22 9 l3 10 10 3 -10 3 -3 10 -3 -10 -10 -3 10 -3 z M0 -5 l2 5 -2 5 M44 39 l-2 5 2 5' fill='none' stroke='%23d8b45a' stroke-width='.7' opacity='.16'/></svg>"),
+  radial-gradient(120% 70% at 50% 0,rgba(142,63,174,.34),transparent 70%),var(--bg2)}
+.col{position:absolute;top:0;bottom:0;width:6.25%;left:4.69%;border:solid rgba(10,5,14,.7);border-width:0 1px;background:
+  linear-gradient(90deg,rgba(0,0,0,.6),rgba(255,235,200,.3) 32%,rgba(0,0,0,0) 55%,rgba(0,0,0,.65)),
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='150'><path d='M-4 20 Q12 34 18 60 T44 96 M10 -6 Q20 30 42 40 M-4 96 Q14 104 22 156 M28 60 Q34 84 28 110' fill='none' stroke='%23f0d9c0' stroke-width='1' opacity='.32'/><path d='M4 70 l3 3 M30 18 l2 4 M14 126 l4 2 M34 138 l2 -3 M8 40 l2 2' stroke='%23f0d9c0' stroke-width='1.6' opacity='.35'/></svg>"),
+  linear-gradient(var(--purple),var(--purple))}
+.col.r{left:auto;right:4.69%}
+.gate .kicker{font-size:14px;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:12px;justify-content:center}
+.gate .kicker::before,.gate .kicker::after{content:'';flex:1;max-width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.gate .kicker::after{transform:scaleX(-1)}
+.gate h1{margin:8px 0 10px;font-weight:normal;font-size:35px;line-height:1.12;letter-spacing:.03em;color:var(--gold2);
+  background:linear-gradient(100deg,#c99a3e 0,#fbe9b0 28%,#d8b45a 48%,#fff3c9 62%,#c08f36 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:goldrun 9s ease-in-out infinite alternate}
+@keyframes goldrun{from{background-position:0 0}to{background-position:100% 0}}
+.gate p{margin:0 0 16px;font-size:16px;line-height:1.5}
+.gate .sub{color:var(--gold);margin:-4px 0 12px}
+.gate .main-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gate .main-btns .btn{padding:12px 10px}
+.gate .main-btns .big{grid-column:1/-1;font-size:20px;padding:14px;position:relative;overflow:hidden}
+.gate .main-btns .big::after{content:'';position:absolute;inset:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.28),transparent);animation:sweep 5.5s ease-in-out infinite}
+.gate .btn.ghost{background:rgba(18,8,24,.55)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;align-items:start}
+.tile{background:none;border:0;padding:4px 0;color:var(--muted);font-size:13.5px;line-height:1.25}
+.tile .ic{display:flex;align-items:center;justify-content:center;width:46px;height:46px;margin:0 auto 6px;border-radius:50%;font-size:20px;border:1px solid var(--gold);
+  background:radial-gradient(circle at 35% 28%,var(--panel2),var(--bg));box-shadow:0 0 0 3px var(--bg2),0 0 0 4px rgba(216,180,90,.4);transition:transform .15s,box-shadow .15s}
+.tile .flag{width:27px;height:18px;margin:0;vertical-align:0}
+.tile small{display:block;color:var(--gold);font-size:12.5px}
+.tile:hover,.tile:focus-visible{color:var(--gold2)}
+.tile:hover .ic,.tile:focus-visible .ic{transform:translateY(-2px);box-shadow:0 0 0 3px var(--bg2),0 0 0 4px var(--gold),0 0 16px rgba(240,215,140,.45)}
+.gate-top .fl{transform-box:fill-box;transform-origin:50% 100%;animation:lampf 1.7s ease-in-out infinite alternate}
+.gate-top .fl.b{animation-duration:2.3s}
+@keyframes lampf{0%{transform:scale(1,1)}35%{transform:scale(.9,1.12)}70%{transform:scale(1.06,.93)}100%{transform:scale(.95,1.08)}}
+.gate-top .tw{animation:tw 3.6s ease-in-out infinite}
+@keyframes tw{0%,70%,100%{opacity:0}85%{opacity:1}}
+.gate .ins{font-size:18px;letter-spacing:6px;fill:#f0d78c}
+@media (max-width:600px){.gate-body{padding:2px 12.6% 10px}.gate h1{font-size:25px}.gate p{font-size:15px}.gate .main-btns{gap:8px}.gate .main-btns .btn{font-size:15px;padding:11px 6px}.gate .main-btns .big{font-size:18px}
+  .tiles{gap:4px}.tile{font-size:12px}.tile .ic{width:42px;height:42px}.gate .kicker{font-size:12px;gap:8px}.wrap.out .overlay{padding-left:0;padding-right:0}}
+@media (max-width:440px){.tiles{grid-template-columns:1fr 1fr;gap:8px 4px}}
+/* окна: узор и мягкий свет сверху */
+.modal{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='6'><rect width='5' height='5' x='.5' y='.5' fill='%23d8b45a' opacity='.75'/><rect width='5' height='5' x='6.5' y='.5' fill='%238e3fae' opacity='.8'/></svg>"),radial-gradient(110% 260px at 50% 0,rgba(142,63,174,.26),transparent 75%);background-repeat:repeat-x,no-repeat;background-position:0 5px,0 0}
+
 /* ---- Игровое окно 1.4: рамка-манускрипт ---- */
 .wrap{position:relative;margin-top:10px;margin-bottom:10px;border:12px solid transparent;
   border-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'><rect width='36' height='36' fill='%23140a1c'/><rect x='1' y='1' width='34' height='34' fill='none' stroke='%23d8b45a' stroke-width='1.2'/><rect x='5' y='5' width='26' height='26' fill='none' stroke='%23d8b45a' stroke-width='.6' opacity='.6'/><path d='M18 7 L29 18 L18 29 L7 18 Z' fill='none' stroke='%23d8b45a' stroke-width='1'/><circle cx='18' cy='18' r='2.4' fill='%238e3fae'/></svg>") 12 round;
@@ -2077,7 +2123,7 @@ var ENDINGS = {
 };
 
 root.Game = {
-  armySize: armySize, minorOutcomes: minorOutcomes, EPILOGUES: EPILOGUES, VERSION: '1.7.1', LAST_TURN: LAST_TURN, STATS: STATS, ACTIONS: ACTIONS, HIST: HIST, RANDOM: RANDOM, ENDINGS: ENDINGS,
+  armySize: armySize, minorOutcomes: minorOutcomes, EPILOGUES: EPILOGUES, VERSION: '1.8.0', LAST_TURN: LAST_TURN, STATS: STATS, ACTIONS: ACTIONS, HIST: HIST, RANDOM: RANDOM, ENDINGS: ENDINGS,
   DIFFS: DIFFS, RULERS: RULERS, forecast: forecast, untilSiege: untilSiege,
   rewind: rewind, rewindsLeft: rewindsLeft, canRewind: canRewind, omen: omen, councilOpen: councilOpen,
   SPEEDS: SPEEDS, lastTurn: lastTurn, H: H, P: P, urbanChance: urbanChance, dateOf: function (s) { return dateLabel(s.t, s.speed); },
@@ -2101,7 +2147,7 @@ var SOUND_KEY = 'constantinople-sound';
 var SETTINGS_KEY = 'constantinople-settings';
 var SETTINGS = { title: 'panorama', music: true, volume: 0.5, track: 'auto', bg: 'auto', ambience: true, anim: true, color: 'purple', lang: 'ru' };
 var COLORS = { purple: tx('Пурпур','Purple'), crimson: tx('Имперский багрянец','Imperial Crimson'), azure: tx('Лазурь Босфора','Azure of the Bosphorus'), emerald: tx('Изумруд Мореи','Emerald of Morea'), black: tx('Чёрное золото','Black Gold') };
-var TRACKS = { auto: tx('Авто — по ходу игры','Auto – follows the game'), constantine: tx('Василевс','Basileus'), ottomans: tx('Полумесяц','Crescent'), mehmed: tx('Завоеватель','Conqueror'), festive: tx('Праздник','Festival'), march: tx('Марш Ромеев','March of the Romans'), heroic: tx('Героическая (осада)','Heroic (Siege)'), peace: tx('Глас','Voice'), liturgy: tx('Литургия','Liturgy'), morea: tx('Песни Мореи','Songs of Morea'), siege: tx('Плач о Городе','Lament for the City'), drums: tx('Барабаны осады','Drums of the Siege') };
+var TRACKS = { auto: tx('Авто — по ходу игры','Auto – follows the game'), varangian: tx('Варяжская стража','The Varangian Guard'), constantine: tx('Василевс','Basileus'), ottomans: tx('Полумесяц','Crescent'), mehmed: tx('Завоеватель','Conqueror'), festive: tx('Праздник','Festival'), march: tx('Марш Ромеев','March of the Romans'), heroic: tx('Героическая (осада)','Heroic (Siege)'), peace: tx('Глас','Voice'), liturgy: tx('Литургия','Liturgy'), morea: tx('Песни Мореи','Songs of Morea'), siege: tx('Плач о Городе','Lament for the City'), drums: tx('Барабаны осады','Drums of the Siege') };
 try { var _st = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null'); if (_st) for (var _k in _st) SETTINGS[_k] = _st[_k]; } catch (e) {}
 function saveSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(SETTINGS)); } catch (e) {} }
 var BG_VARIANTS = { auto: tx('Авто — меняется по ходу игры','Auto – changes as you play'), panorama: tx('Город с моря','The City from the Sea'), walls: tx('Стены','Walls'), church: tx('Святая София','Hagia Sophia'), harbor: tx('Гавань','The Harbour'), morea: tx('Мистра','Mystras'), sultan: tx('Лагерь султана','The Sultan\'s Camp'), island: tx('Монемвасия','Monemvasia'), mountains: tx('Горный монастырь','Mountain Monastery'), aqueduct: tx('Акведук Валента','Aqueduct of Valens'), fortress: tx('Румелихисар','Rumelihisarı'), none: tx('Без картинки','No image') };
@@ -2508,6 +2554,7 @@ var Music = (function () {
   var ctx = null, master = null, send = null, bus = null, timer = null, theme = null, gestured = false, queue = [], qi = 0, passNo = 0, passAt = 0, noiseBuf = null, strings = {};
   // Мелодии остальных тем: «ступень лада . длительность в долях»; четыре строки — запев, ответ, подъём, возвращение
   var TUNES = {
+    varangian: '0.3 4.1 3.2 2.1 1.1 0.4 0.2 2.1 3.1 4.3 6.1 5.2 4.2 7.3 6.1 4.2 5.2 3.3 2.1 4.4 3.2 2.1 1.1 2.3 1.1 0.4',
     peace: '4.2 5.1 4.1 3.2 2.1 3.1 4.3 2.1 1.2 0.2 4.2 5.1 6.1 7.3 6.1 5.1 4.1 3.1 2.1 1.2 0.2 7.2 8.1 7.1 6.2 5.1 6.1 7.3 5.1 4.4 3.1 4.1 5.2 4.1 3.1 2.2 1.1 2.1 3.1 1.1 0.4',
     drums: '0.2 1.1 2.1 1.2 0.2 2.1 3.1 4.2 3.1 2.1 1.2 4.2 5.1 4.1 3.1 2.1 3.2 2.1 1.1 2.2 1.1 0.3 7.3 6.1 5.1 4.1 5.2 6.1 7.1 8.1 7.1 6.2 5.1 4.1 4.1 5.1 4.1 3.1 2.2 1.2 2.1 3.1 2.1 1.1 0.4',
     siege: '5.3 6.1 5.2 4.2 3.2 4.1 3.1 2.4 5.2 6.1 7.1 8.4 7.2 6.1 5.1 6.4 8.3 7.1 6.2 5.2 6.1 5.1 4.1 3.1 4.4 3.2 4.1 3.1 2.2 3.1 2.1 1.1 0.1 1.6',
@@ -2529,6 +2576,10 @@ var Music = (function () {
     mehmed: { beat: 0.5, motif: 1, bar: 4, low: 1, arr: [
       { lead: [['lyra', -12]], ison: 1, perc: 'K.......K..k....' }, { lead: [['brass', -12], ['lyra', 0]], ison: 1, bass: 1, perc: 'K..kD.t.K.k.D.tt' },
       { lead: [['ney', 0]], ison: 1, arp: 1, sub: 'lyra', orn: .5, perc: 'D.......t...D...' }, { lead: [['brass', -12], ['zurna', 0]], sub: 'choir', ison: 1, bass: 1, perc: 'K.ktD.tkK.ktDtTt' }] },
+    // Север на службе у василевса: медленно, темно, редкие ноты над гулом струн и ветром
+    varangian: { beat: 0.92, base: 50, scale: [0, 2, 3, 5, 7, 9, 10, 12, 14], bar: 4, low: 1, drone: .45, loud: 1.05, pluck: 1.5, arr: [
+      { lead: [['horn', 12]], ison: 'tagel', arp: 1, wind: 1, perc: 'H..r..r.h..r.r..' }, { lead: [['tagel', 12], ['oud', 0]], ison: 1, arp: 1, wind: 1, orn: .3, perc: 'H..r.rh.H..r.rrr' },
+      { lead: [['ney', 12], ['psaltery', 12]], ison: 1, sub: 'horn', arp: 1, wind: 1, orn: .5, perc: 'h.......h...r...' }, { lead: [['choir', 12], ['tagel', 12]], ison: 'tagel', sub: 'horn', bass: 1, arp: 1, wind: 1, perc: 'H.rhr.hrH.rhrrhr' }] },
     peace: { beat: 0.62, base: 50, scale: [0, 2, 3, 5, 7, 8, 10, 12, 14], bar: 4, arr: [
       { lead: [['ney', 12]], ison: 1, orn: .4 }, { lead: [['choir', 0]], ison: 1, arp: 1 }, { lead: [['lyra', 12], ['oud', 0]], ison: 1, sub: 'ney', perc: 'D.....t.D...t...', orn: .3 }] },
     drums: { beat: 0.42, base: 50, scale: [0, 1, 4, 5, 7, 8, 10, 12, 13], bar: 4, low: 1, arr: [
@@ -2621,6 +2672,23 @@ var Music = (function () {
       lp.frequency.setValueAtTime(f * 1.5, t); lp.frequency.linearRampToValueAtTime(Math.min(4200, f * 7), t + 0.09); lp.frequency.setTargetAtTime(f * 3.6, t + 0.1, 0.2);
       var o = osc('sawtooth', f, t, end, gain(0.42, lp)), o2 = osc('sawtooth', f * 0.996, t, end, gain(0.34, lp)); vibrato([o, o2], f, t, end, 5, 0.003, 0.3);
     },
+    // костяной рог: мягкое медленное вступление, почти без верхов
+    horn: function (t, m, dur, v) {
+      var f = hz(m), g = out(-0.15), end = env(g, t, Math.min(0.22, dur * 0.3), v * 2.7, dur, 0.5), lp = filt('lowpass', f * 2.2, 0.8); lp.connect(g); lp.frequency.setValueAtTime(f * 1.3, t); lp.frequency.linearRampToValueAtTime(f * 3, t + Math.min(0.5, dur * 0.5));
+      var a = osc('sawtooth', f, t, end, gain(0.3, lp)), b = osc('triangle', f * 1.002, t, end, gain(0.5, lp)); [a, b].forEach(function (x) { x.frequency.setValueAtTime(f * 0.98, t); x.frequency.exponentialRampToValueAtTime(f, t + 0.16); });
+      vibrato([a, b], f, t, end, 4.2, 0.004, 0.6); var br = filt('bandpass', f * 3, 1.2); br.connect(gain(0.05, g)); hiss(t, end, br);
+    },
+    // смычковая лира с Севера: шершавый волосяной смычок и пустая струна, которая гудит вместе с мелодией
+    tagel: function (t, m, dur, v) {
+      var f = hz(m), g = out(0.18), end = env(g, t, 0.14, v * 2.1, dur, 0.4), lp = filt('lowpass', Math.min(2400, f * 5 + 350), 0.6), body = filt('peaking', 520, 1.3, 6); lp.connect(body); body.connect(g);
+      var a = osc('sawtooth', f, t, end, gain(0.42, lp)), b = osc('sawtooth', f * 0.9965, t, end, gain(0.36, lp)); osc('sawtooth', f / 2, t, end, gain(0.16, lp)); vibrato([a, b], f, t, end, 4.6, 0.004, 0.4);
+      var am = ctx.createOscillator(), ag = ctx.createGain(); am.frequency.value = 7.3; ag.gain.value = v * 0.16; am.connect(ag); ag.connect(g.gain); am.start(t); am.stop(end);
+      var bow = filt('bandpass', 1500, 0.9); bow.connect(gain(0.05, g)); hiss(t, end, bow);
+    },
+    wind: function (t, m, dur, v) {
+      var g = out(m), bp = filt('bandpass', 320, 1.6), end = t + dur * 1.1; bp.connect(g); hiss(t, end, bp); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + dur * 0.5); g.gain.linearRampToValueAtTime(0.0001, end);
+      bp.frequency.setValueAtTime(260, t); bp.frequency.linearRampToValueAtTime(620, t + dur * 0.55); bp.frequency.linearRampToValueAtTime(280, end);
+    },
     bell: function (t, m, dur, v) { var f = hz(m); [[0.5, 0.5, 5], [1, 1, 3.6], [1.19, 0.55, 2.8], [1.5, 0.3, 2.2], [2, 0.6, 2], [2.74, 0.28, 1.2], [3.76, 0.16, 0.7]].forEach(function (p) { var g = out(0.2); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v * p[1], t + 0.006); g.gain.setTargetAtTime(0.0001, t + 0.01, p[2] / 4); osc('sine', f * p[0], t, t + p[2] * 1.5, g); }); }
   };
   function skin(t, f0, f1, v, dec, pan) { var g = out(pan); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 0.004); g.gain.setTargetAtTime(0.0001, t + 0.01, dec / 4); var o = osc('sine', f0, t, t + dec * 1.6, g); o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + 0.09); }
@@ -2633,6 +2701,9 @@ var Music = (function () {
     S: function (t, v) { slap(t, 'highpass', 1500, 0.7, 0.13 * v, 0.17, 0.1); skin(t, 220, 180, 0.08 * v, 0.1, 0.1); },
     s: function (t, v) { slap(t, 'highpass', 1900, 0.7, 0.05 * v, 0.09, 0.1); },
     K: function (t, v) { skin(t, 92, 73, 0.21 * v, 1.3, -0.1); slap(t, 'lowpass', 420, 0.7, 0.16 * v, 0.12, -0.1); },
+    H: function (t, v) { skin(t, 84, 50, 0.1 * v, 1.1, 0); slap(t, 'lowpass', 260, 0.7, 0.16 * v, 0.1, 0); },
+    h: function (t, v) { skin(t, 96, 62, 0.11 * v, 0.7, 0.1); slap(t, 'lowpass', 500, 0.7, 0.05 * v, 0.07, 0.1); },
+    r: function (t, v) { slap(t, 'bandpass', 1500, 3, 0.17 * v, 0.06, -0.3); slap(t + 0.05, 'bandpass', 1900, 3, 0.05 * v, 0.05, -0.3); },
     k: function (t, v) { skin(t, 122, 110, 0.12 * v, 0.7, -0.1); }
   };
   // ---- сочинение прохода: из мотива получается список событий [доля, функция] ----
@@ -2653,7 +2724,7 @@ var Music = (function () {
     M.forEach(function (x) {
       var b = pos, d = x[1], strong = b % th.bar === 0 ? 1.1 : 1, u = up(x[0]), r = R();
       A.lead.forEach(function (L, li) {
-        var m = x[0] + L[1], v = (li ? 0.034 : 0.056) * swell(b) * strong, hold = L[0] === 'choir' || L[0] === 'lyra' ? d * 0.98 : d * 0.9, bb = b + (li ? 0.03 : 0);
+        var m = x[0] + L[1], v = (li ? 0.034 : 0.056) * (th.loud || 1) * swell(b) * strong, hold = L[0] === 'choir' || L[0] === 'lyra' ? d * 0.98 : d * 0.9, bb = b + (li ? 0.03 : 0);
         if (!li && A.orn && d >= 2 && r < A.orn) { var q = 0.09 / th.beat; add(bb, L[0], m, q, v * 0.8); add(bb + q, L[0], u + L[1], q, v * 0.7); add(bb + 2 * q, L[0], m, hold - 2 * q, v); }
         else if (!li && A.orn && b > 0 && r > 1 - A.orn * 0.5) { var gq = 0.07 / th.beat; add(bb, L[0], u + L[1], gq, v * 0.6); add(bb + gq, L[0], m, hold - gq, v); }
         else if (L[0] === 'oud' && d >= 3) { for (var k = 0; k < d * 2; k++) add(bb + k / 2, 'oud', m, 0.5, v * (k ? 0.6 : 1)); }   // длинная нота на уде — тремоло
@@ -2672,12 +2743,13 @@ var Music = (function () {
     }
     var lowOf = function (pc) { var m = 36 + pc; while (m < (th.low ? 38 : 43)) m += 12; return m > (th.low ? 49 : 54) ? m - 12 : m; };
     var fifthOk = roots.map(function (r, i) { var bad = 0; timeline.forEach(function (n) { if (n[0] < (i + 1) * th.bar && n[1] > i * th.bar && CONS[((n[2] - r - 7) % 12 + 12) % 12] < -1) bad += Math.min(n[1], (i + 1) * th.bar) - Math.max(n[0], i * th.bar); }); return bad < 1.5; });
-    if (A.ison) for (i = 0; i < bars;) { var j = i; while (j < bars && roots[j] === roots[i] && fifthOk[j] === fifthOk[i] && j - i < 4) j++; var lm = lowOf(roots[i]), L = (j - i) * th.bar; add(i * th.bar, 'choir', lm, L * 1.02, 0.036); add(i * th.bar, 'choir', lm + (fifthOk[i] ? 7 : 12), L * 1.02, 0.02); i = j; }
+    if (A.ison) for (i = 0; i < bars;) { var j = i; while (j < bars && roots[j] === roots[i] && fifthOk[j] === fifthOk[i] && j - i < 4) j++; var lm = lowOf(roots[i]), L = (j - i) * th.bar; var dr = typeof A.ison === 'string' ? A.ison : 'choir'; add(i * th.bar, dr, lm, L * 1.02, 0.036 * (th.drone || 1)); add(i * th.bar, dr, lm + (fifthOk[i] ? 7 : 12), L * 1.02, 0.02 * (th.drone || 1)); i = j; }
     var sp = null;
     roots.forEach(function (r, i) {
       var b0 = i * th.bar, lm = lowOf(r), five = fifthOk[i] ? 7 : 12, slow = th.beat > 0.55;
       if (A.bass) (th.bar === 7 ? [[0, 0], [3, five], [5, 12]] : [[0, 0], [1.5, five], [2, 12], [3, five]]).forEach(function (p) { add(b0 + p[0], 'oud', lm + p[1], 1, p[0] ? 0.03 : 0.042); });
-      if (A.arp) { var pat = th.bar === 7 ? [0, five, 12, 24, 12, 12 + five, 12] : [0, five, 12, 12 + five, 24, 12 + five, 12, five], st = th.bar / pat.length; pat.forEach(function (p, k) { if (slow && k % 2 && R() < 0.35) return; add(b0 + k * st, 'psaltery', lm + 12 + p, st, (k ? 0.02 : 0.028) * (0.85 + R() * 0.3)); }); }
+      if (A.arp) { var pat = th.bar === 7 ? [0, five, 12, 24, 12, 12 + five, 12] : [0, five, 12, 12 + five, 24, 12 + five, 12, five], st = th.bar / pat.length; pat.forEach(function (p, k) { if (slow && k % 2 && R() < (th.pluck ? 0.15 : 0.35)) return; add(b0 + k * st, 'psaltery', lm + 12 + p, st, (k ? 0.02 : 0.028) * (th.pluck || 1) * (0.85 + R() * 0.3)); }); }
+      if (A.wind && i % 2 === 0) add(b0, 'wind', i % 4 ? 0.5 : -0.5, th.bar * 2, 0.07 + R() * 0.05);
       if (A.bell && i % 4 === 0) add(b0, 'bell', lm + 24, 4, 0.028);
       // подголосок: длинные ноты ниже мелодии, движется плавно
       if (A.sub) {
@@ -2725,7 +2797,7 @@ var Music = (function () {
       var over = S && view === 'game' && (S.phase === 'over' || S.phase === 'done') && S.over;
       var want = !SETTINGS.music ? null : tr !== 'auto' ? tr : over ? (G.ENDINGS[S.over.ending].win ? 'festive' : 'mehmed') :
         (S && view === 'game' && S.phase === 'siege') ? 'heroic' :
-        (S && view === 'game') ? (S.flags.mehmed ? (S.t % 2 ? 'ottomans' : 'march') : S.flags.constantine ? (S.t % 2 ? 'constantine' : 'festive') : (S.t % 2 ? 'festive' : 'peace')) : 'constantine';
+        (S && view === 'game') ? (S.flags.mehmed ? (S.t % 2 ? 'ottomans' : 'march') : S.flags.constantine ? (S.t % 2 ? 'constantine' : 'festive') : (S.t % 2 ? 'festive' : 'peace')) : 'varangian';
       play(want);
     },
     volume: function () { if (ctx && master && theme) master.gain.setTargetAtTime(SETTINGS.volume * 0.9, ctx.currentTime, 0.3); }
@@ -3694,6 +3766,40 @@ function screen(inner) {
     '<div class="modal center">' + inner + '</div></div></div>';
 }
 
+// Главное меню — ворота: арка с мозаикой и видом Города, колонны, лампады. Надпись на арке: «Царица городов»
+function gate(inner) {
+  var name = SCENE_OF[TITLE_PICK] || TITLE_PICK; if (!SCENES[name]) name = 'walls';
+  ART = { sky: (SKY_OF[name] || ['indoor'])[0], seed: 0 };
+  var art = SCENES[name](), G1 = '#d8b45a', G2 = '#f0d78c', dk = '#160b1e';
+  // мозаичная кайма: квадратики смальты вдоль дуги
+  var tess = function (rx, ry, n, cs, s) { return rep(n, function (i) { var a = Math.PI * (i + .5) / n, x = 320 - rx * Math.cos(a), y = 250 - ry * Math.sin(a), k = Math.atan2(ry * Math.cos(a), rx * Math.sin(a)) * -57.3;
+    return '<rect x="' + -s / 2 + '" y="' + -s / 2 + '" width="' + s + '" height="' + s + '" fill="' + cs[i % cs.length] + '" transform="translate(' + n1(x) + ' ' + n1(y) + ') rotate(' + n1(k) + ')"/>'; }); };
+  var arc = function (rx, ry, c, w, o) { return '<path d="M' + (320 - rx) + ' 250 A' + rx + ' ' + ry + ' 0 0 1 ' + (320 + rx) + ' 250" fill="none" stroke="' + c + '" stroke-width="' + w + '" opacity="' + (o || 1) + '"/>'; };
+  var cap = function (x) { return '<g transform="translate(' + x + ' 0)"><path d="M-27 250 h54 l-5 9 h-44 z" fill="#e6d3a4" stroke="' + dk + '"/><path d="M-22 259 h44 q-2 14 -5 19 h-34 q-3 -5 -5 -19 z" fill="#cdb27a" stroke="' + dk + '"/>' +
+    '<path d="M-15 276 q-6 -8 -3 -15 q7 4 6 15 M0 276 q-6 -8 0 -16 q6 8 0 16 M15 276 q6 -8 3 -15 q-7 4 -6 15" fill="#8a6c3a" stroke="#5c4522" stroke-width=".8"/><rect x="-21" y="278" width="42" height="4" fill="' + G1 + '" stroke="' + dk + '" stroke-width=".8"/></g>'; };
+  var lamp = function (x, b) { return '<g transform="translate(' + x + ' 0)"><path d="M0 128 V172 M0 172 L-9 190 M0 172 L9 190" stroke="' + G1 + '" stroke-width="1" fill="none"/><circle cy="186" r="30" fill="url(#gt-gl)"/>' +
+    '<path class="fl ' + b + '" d="M0 172 q6 9 0 17 q-6 -8 0 -17" fill="#ffd98a"/><path d="M-10 189 h20 q-1 12 -10 14 q-9 -2 -10 -14 z" fill="#8e1c2c" stroke="' + G2 + '" stroke-width="1.2"/><circle cy="205.500" r="2" fill="' + G2 + '"/></g>'; };
+  var star = function (x, y, d) { return '<path class="tw" style="animation-delay:' + d + 's" d="M0 -8 L1.300 -1.300 8 0 1.300 1.300 0 8 -1.300 1.300 -8 0 -1.300 -1.300 z" fill="#fffbe6" transform="translate(' + x + ' ' + y + ')"/>'; };
+  var top = '<svg class="gate-top" viewBox="0 0 640 282" aria-hidden="true"><defs><clipPath id="gt-c"><path d="M70 282 V250 A250 178 0 0 1 570 250 V282 Z"/></clipPath>' +
+    '<linearGradient id="gt-f" x1="0" y1="0" x2="0" y2="1"><stop offset=".62" stop-color="var(--bg2)" stop-opacity="0"/><stop offset="1" stop-color="var(--bg2)"/></linearGradient>' +
+    '<radialGradient id="gt-gl"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>' +
+    '<path id="gt-l" d="M54.5 250 A265.5 192.5 0 0 1 320 57.5"/><path id="gt-r" d="M320 57.5 A265.5 192.5 0 0 1 585.5 250"/></defs>' +
+    '<g clip-path="url(#gt-c)"><rect x="60" y="60" width="520" height="230" fill="url(#sky-' + ART.sky + ')"/><svg x="20" y="76" width="600" height="206" viewBox="0 -26 600 206" overflow="visible">' + art + '</svg>' +
+    '<rect x="60" y="60" width="520" height="230" fill="url(#tess)"/><rect x="60" y="60" width="520" height="223" fill="url(#gt-f)"/></g>' +
+    arc(272, 199, dk, 48) + arc(272, 199, 'var(--purple)', 42) + arc(272, 199, dk, 26, .38) + arc(294, 221, G1, 2) + arc(250, 177, G1, 2.5) +
+    tess(288, 215, 118, [G1, '#8e1c2c', G2, '#2e6e8e'], 5) + tess(256, 183, 104, [G2, '#2e6e8e', G1, '#8e1c2c'], 5) +
+    '<text class="ins" text-anchor="middle" aria-hidden="true"><textPath href="#gt-l" startOffset="50%">ΒΑΣΙΛΕΥΟΥΣΑ</textPath></text><text class="ins" text-anchor="middle"><textPath href="#gt-r" startOffset="50%">ΤΩΝ ΠΟΛΕΩΝ</textPath></text>' +
+    lamp(142, '') + lamp(498, 'b') + cap(50) + cap(590) +
+    '<circle cx="320" cy="50" r="41" fill="' + dk + '"/><circle cx="320" cy="50" r="39" fill="#7a1626" stroke="' + G1 + '" stroke-width="3"/><circle cx="320" cy="50" r="33.500" fill="none" stroke="' + G2 + '" stroke-width="1.200" stroke-dasharray="2.500 3"/>' +
+    '<g transform="translate(320 52) scale(.68) translate(-40 -46)">' + eagleH(G2, '#5a3a10', '#c8902c') + '</g>' + star(52, 196, 0) + star(286, 30, 1.3) + star(356, 72, 2.2) + star(590, 208, .7) + '</svg>';
+  var foot = function (x) { return '<path d="M' + (x - 21) + ' 0 h42 v5 h4 v7 h-50 v-7 h4 z" fill="#cdb27a" stroke="' + dk + '"/>'; };
+  var base = '<svg class="gate-base" viewBox="0 0 640 44" aria-hidden="true"><rect x="50" width="540" height="13" fill="var(--bg2)"/>' + foot(50) + foot(590) +
+    '<rect x="14" y="12" width="612" height="17" fill="var(--purple)" stroke="' + G1 + '" stroke-width="1.500"/>' + rep(50, function (i) { return '<path d="M' + (26 + i * 12) + ' 15.500 l5 5 -5 5 -5 -5 z" fill="' + [G1, '#8e1c2c', G2, '#2e6e8e'][i % 4] + '"/>'; }) +
+    '<rect x="4" y="29" width="632" height="12" fill="#b99c62" stroke="' + dk + '"/><path d="M5 31 H635" stroke="#f3e2b4" stroke-width="1.500"/></svg>';
+  return '<div class="wrap out" style="padding-bottom:30px"><div class="overlay" style="position:static;background:none;min-height:92vh"><div class="gate">' + top +
+    '<div class="gate-body"><i class="col"></i><i class="col r"></i>' + inner + '</div>' + base + '</div></div></div>';
+}
+
 // Флаги нарисованы кодом: эмодзи-флаги в Windows не показываются
 function flag(lang, cls) {
   return '<svg class="flag ' + (cls || '') + '" viewBox="0 0 60 40" aria-hidden="true">' + (lang === 'ru'
@@ -3704,9 +3810,8 @@ function flag(lang, cls) {
 }
 // Первый запуск: выбор языка. Подписи сразу на двух языках, поэтому без tx(…)
 function renderLang() {
-  app.innerHTML = screen(
-    '<div class="title-art">' + sceneSVG(TITLE_PICK) + '</div>' +
-    '<h2>Последние годы Константинополя</h2><p style="color:var(--gold);margin-top:-4px">The Last Years of Constantinople</p>' +
+  app.innerHTML = gate(
+    '<h1>Последние годы Константинополя</h1><p class="sub">The Last Years of Constantinople</p>' +
     '<div class="kicker">Выберите язык · Choose your language</div>' +
     '<div class="langs"><button class="lang" data-lang="ru" lang="ru">' + flag('ru') + 'Русский</button>' +
     '<button class="lang" data-lang="en" lang="en">' + flag('en') + 'English</button></div>');
@@ -3714,17 +3819,19 @@ function renderLang() {
 function renderTitle() {
   var saved = load();
   var canContinue = saved && saved.phase !== 'over' && saved.phase !== 'done';
-  app.innerHTML = screen(
-    '<div class="title-art">' + sceneSVG(TITLE_PICK) + '</div>' +
-    tx('<div class="kicker">1444 — 1453 · версия ','<div class="kicker">1444–1453 · Version ') + G.VERSION + '</div>' +
-    tx('<h2>Последние годы Константинополя</h2>','<h2>The Last Years of Constantinople</h2>') +
+  var tile = function (a, ic, t, sub) { return '<button class="tile" data-a="' + a + '"><span class="ic">' + ic + '</span>' + t + (sub ? '<small>' + sub + '</small>' : '') + '</button>'; };
+  app.innerHTML = gate(
+    '<div class="kicker">1444 — 1453</div>' +
+    '<h1>' + tx('Последние годы Константинополя','The Last Years of Constantinople') + '</h1>' +
     tx('<p>От некогда великой и могущественной Римской империи, что управляла бескрайними просторами Средиземноморья, осталась лишь горстка территорий, во главе которых Константинополь, со всех сторон окруженный владениями османского султана. Вы — император ромеев. У вас есть около девяти лет, чтобы подготовить город к неизбежной осаде. От ваших действий зависит, выстоит ли империя или погибнет в неравной борьбе.</p>','<p>Of the once mighty Roman Empire, whose dominions stretched across the vast Mediterranean, only a handful of territories remain. At their heart stands Constantinople, hemmed in on all sides by the lands of the Ottoman Sultan. You are the Emperor of the Romans. You have nine years to prepare the city for the inevitable siege. Will the Empire endure, or perish in an unequal struggle? Its fate rests in your hands.</p>') +
-    '<div class="row">' +
-    (canContinue ? tx('<button class="btn" data-a="continue">Продолжить</button>','<button class="btn" data-a="continue">Continue</button>') : '') +
-    '<button class="btn ' + (canContinue ? 'ghost' : '') + tx('" data-a="setup">Новая игра</button>','" data-a="setup">New Game</button>') +
-    tx('<button class="btn ghost" data-a="help">Как играть</button>','<button class="btn ghost" data-a="help">How to Play</button>') +
-    '<button class="btn ghost" data-a="hall">' + hallBtnLabel() + '</button>' +
-    tx('</div><div class="row"><button class="icon-btn" data-a="ach">🏆 Достижения ','</div><div class="row"><button class="icon-btn" data-a="ach">🏆 Achievements ') + achGot().length + '/' + ACHIEVEMENTS.length + tx('</button><button class="icon-btn" data-a="about">ℹ️ Об игре</button><button class="icon-btn" data-a="settings">⚙ Настройки</button><button class="icon-btn" data-a="lang">','</button><button class="icon-btn" data-a="about">ℹ️ About the Game</button><button class="icon-btn" data-a="settings">⚙ Settings</button><button class="icon-btn" data-a="lang">') + (SETTINGS.lang === 'en' ? flag('ru', 'flag-s') + 'Русский' : flag('en', 'flag-s') + 'English') + '</button></div>'
+    '<div class="main-btns">' +
+    (canContinue ? '<button class="btn big" data-a="continue">' + tx('Продолжить','Continue') + '</button>' : '') +
+    '<button class="btn ' + (canContinue ? 'ghost" style="grid-column:1/-1' : 'big') + '" data-a="setup">' + tx('Новая игра','New Game') + '</button>' +
+    '<button class="btn ghost" data-a="help">' + tx('Как играть','How to Play') + '</button>' +
+    '<button class="btn ghost" data-a="hall">' + hallBtnLabel() + '</button></div>' +
+    '<div class="tiles">' + tile('ach', '🏆', tx('Достижения','Achievements'), achGot().length + '/' + ACHIEVEMENTS.length) +
+    tile('about', '📜', tx('Об игре','About'), tx('версия ','version ') + G.VERSION) + tile('settings', '⚙️', tx('Настройки','Settings')) +
+    tile('lang', LANG === 'en' ? flag('ru') : flag('en'), LANG === 'en' ? 'Русский' : 'English') + '</div>'
   ) + renderPopup();
 }
 
@@ -4181,6 +4288,7 @@ function renderPopup() {
       tx('<p><b style="color:var(--gold2);font-weight:normal">«Последние годы Константинополя»</b> — пошаговая историческая стратегия.</p>','<p><b style="color:var(--gold2);font-weight:normal">The Last Years of Constantinople</b> is a turn-based historical strategy game.</p>') +
       tx('<p>© 2026 Craiden_x. Все права защищены.<br>Идея, геймдизайн и историческая редактура — Craiden_x.<br>Код, тексты и иллюстрации созданы с помощью ИИ.</p>','<p>© 2026 Craiden_x. All rights reserved.<br>Concept, game design and historical editing – Craiden_x.<br>Code, text and illustrations created with the assistance of AI.</p>') +
       tx('<div class="lh" style="margin-top:12px"><span>ЧТО НОВОГО</span></div><ul>','<div class="lh" style="margin-top:12px"><span>WHAT\'S NEW</span></div><ul>') +
+      tx('<li><b>1.8.0</b> — новое главное меню: врата с мозаикой, колоннами и лампадами; новая тема «Варяжская стража».</li>','<li><b>1.8.0</b> – new main menu: a gate with mosaics, columns and oil lamps; new theme "The Varangian Guard".</li>') +
       tx('<li><b>1.7.1</b> — выбор языка при первом запуске.</li>','<li><b>1.7.1</b> – language selection on first launch.</li>') +
       tx('<li><b>1.7.0</b> — полный перевод игры на английский: события, концовки, Исторический зал. Язык можно сменить посреди партии.</li>','<li><b>1.7.0</b> – complete English translation: events, endings and the History Hall. You can switch languages mid-game.</li>') +
       tx('<li><b>1.6.0</b> — новые портреты, сцены, фоны и гербы, музыка с живыми инструментами, полностью переписанные тексты событий и Исторического зала.</li>','<li><b>1.6.0</b> – new portraits, scenes, backgrounds and coats of arms, music with live instruments, fully rewritten event and History Hall texts.</li>') +
