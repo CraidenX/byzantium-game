@@ -21,19 +21,19 @@ body{
   background-attachment:fixed;
   color:var(--text);
   font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;
-  font-size:16px; line-height:1.45; min-height:100vh;
+  font-size:calc(16px*var(--fs)); line-height:1.45; min-height:100vh;
 }
 button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
-.wrap{max-width:1100px;margin:0 auto;padding:12px 16px 110px}
+.wrap{max-width:var(--ww);margin:0 auto;padding:12px 16px 110px}
 h1,h2,h3{font-weight:normal;margin:0;color:var(--gold2);letter-spacing:.02em}
 
 /* Шапка */
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
   border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
-.top .title{font-size:20px;color:var(--gold)}
-.top .title small{display:block;font-size:13px;color:var(--muted)}
-.date{font-size:18px;color:var(--gold2);text-align:right}
-.date small{display:block;font-size:13px;color:var(--muted)}
+.top .title{font-size:calc(20px*var(--fs));color:var(--gold)}
+.top .title small{display:block;font-size:calc(13px*var(--fs));color:var(--muted)}
+.date{font-size:calc(18px*var(--fs));color:var(--gold2);text-align:right}
+.date small{display:block;font-size:calc(13px*var(--fs));color:var(--muted)}
 .menu-btn{background:transparent;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--muted)}
 .menu-btn:hover{border-color:var(--gold);color:var(--gold2)}
 
@@ -41,9 +41,9 @@ h1,h2,h3{font-weight:normal;margin:0;color:var(--gold2);letter-spacing:.02em}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 @media (min-width:960px){.stats{grid-template-columns:repeat(7,1fr)}}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:8px 10px;position:relative}
-.stat .lbl{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:4px}
-.stat .val{font-size:22px;color:var(--text)}
-.stat .d{font-size:13px;margin-left:6px}
+.stat .lbl{font-size:calc(13px*var(--fs));color:var(--muted);display:flex;justify-content:space-between;gap:4px}
+.stat .val{font-size:calc(22px*var(--fs));color:var(--text)}
+.stat .d{font-size:calc(13px*var(--fs));margin-left:6px}
 .bar{height:5px;background:#120a18;border-radius:3px;overflow:hidden;margin-top:4px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple2),var(--gold))}
 .stat.threat .bar i{background:linear-gradient(90deg,#c58b3a,#d43c3c)}
@@ -52,10 +52,10 @@ h1,h2,h3{font-weight:normal;margin:0;color:var(--gold2);letter-spacing:.02em}
 
 /* Панели */
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin-bottom:12px}
-.panel h2{font-size:18px;margin-bottom:8px}
-.report{font-size:14px;color:var(--muted)}
+.panel h2{font-size:calc(18px*var(--fs));margin-bottom:8px}
+.report{font-size:calc(14px*var(--fs));color:var(--muted)}
 .report b{color:var(--text);font-weight:normal}
-.warn{border-color:#8a5a1a;background:#2c1d16;color:#f6d6a0;font-size:14px}
+.warn{border-color:#8a5a1a;background:#2c1d16;color:#f6d6a0;font-size:calc(14px*var(--fs))}
 .warn div+div{margin-top:4px}
 
 /* Действия */
@@ -67,29 +67,29 @@ h1,h2,h3{font-weight:normal;margin:0;color:var(--gold2);letter-spacing:.02em}
 .act.sel{border-color:var(--gold);background:#3a2148;box-shadow:0 0 0 2px var(--gold) inset}
 .act:disabled{opacity:.45;cursor:not-allowed}
 .act .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.act .n{font-size:17px;color:var(--gold2)}
-.act .c{font-size:14px;color:var(--gold);white-space:nowrap}
-.act .ds{font-size:13px;color:var(--muted)}
+.act .n{font-size:calc(17px*var(--fs));color:var(--gold2)}
+.act .c{font-size:calc(14px*var(--fs));color:var(--gold);white-space:nowrap}
+.act .ds{font-size:calc(13px*var(--fs));color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:4px}
-.chip{font-size:12.5px;padding:2px 7px;border-radius:999px;background:#1a0f22;border:1px solid var(--line);white-space:nowrap}
+.chip{font-size:calc(12.5px*var(--fs));padding:2px 7px;border-radius:999px;background:#1a0f22;border:1px solid var(--line);white-space:nowrap}
 .chip.g{color:var(--good);border-color:#355e3c}
 .chip.b{color:var(--bad);border-color:#6a2f2f}
 
 /* Нижняя панель */
 .footer{position:fixed;left:0;right:0;bottom:0;background:#150c1e;box-shadow:0 -6px 18px rgba(0,0,0,.45);border-top:1px solid var(--line);
   padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:5}
-.footer .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.footer .info{font-size:14px;color:var(--muted)}
+.footer .in{max-width:var(--ww);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.footer .info{font-size:calc(14px*var(--fs));color:var(--muted)}
 .footer .info b{color:var(--text);font-weight:normal}
 .btn{background:linear-gradient(180deg,#8e3fae,#5e2276);border:1px solid var(--gold);color:var(--gold2);
-  border-radius:10px;padding:10px 18px;font-size:16px}
+  border-radius:10px;padding:10px 18px;font-size:calc(16px*var(--fs))}
 .btn:hover:not(:disabled){filter:brightness(1.15)}
 .btn:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.6)}
 .btn.ghost{background:transparent;border-color:var(--line);color:var(--text)}
 
 /* Летопись */
-details.log summary{cursor:pointer;color:var(--gold2);font-size:17px}
-.log ul{list-style:none;margin:8px 0 0;padding:0;max-height:300px;overflow:auto;font-size:14px}
+details.log summary{cursor:pointer;color:var(--gold2);font-size:calc(17px*var(--fs))}
+.log ul{list-style:none;margin:8px 0 0;padding:0;max-height:300px;overflow:auto;font-size:calc(14px*var(--fs))}
 .log li{padding:4px 0;border-bottom:1px dashed #3a2548;color:var(--muted)}
 .log li b{color:var(--gold);font-weight:normal}
 
@@ -98,45 +98,45 @@ details.log summary{cursor:pointer;color:var(--gold2);font-size:17px}
   padding:16px;z-index:10;overflow:auto}
 .modal{background:var(--bg2);border:1px solid var(--gold);border-radius:14px;max-width:620px;width:100%;
   padding:18px 18px 16px;box-shadow:0 10px 40px rgba(0,0,0,.6);max-height:calc(100vh - 32px);overflow:auto}
-.modal .kicker{font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:.12em}
-.modal h2{font-size:24px;margin:4px 0 10px}
+.modal .kicker{font-size:calc(13px*var(--fs));color:var(--gold);text-transform:uppercase;letter-spacing:.12em}
+.modal h2{font-size:calc(24px*var(--fs));margin:4px 0 10px}
 .modal p{margin:0 0 10px}
-.note{font-size:14px;color:var(--muted);font-style:italic;border-left:3px solid var(--purple2);padding:4px 0 4px 10px;margin:10px 0 14px}
+.note{font-size:calc(14px*var(--fs));color:var(--muted);font-style:italic;border-left:3px solid var(--purple2);padding:4px 0 4px 10px;margin:10px 0 14px}
 .opts{display:flex;flex-direction:column;gap:8px}
 .opt{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left}
 .opt:hover:not(:disabled){border-color:var(--gold)}
 .opt:disabled{opacity:.45;cursor:not-allowed}
 .opt .t{display:block;color:var(--gold2);margin-bottom:4px}
-.opt .why{display:block;font-size:12.5px;color:var(--bad);margin-top:4px}
-.result{background:#1a2a1d;border:1px solid #355e3c;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:15px}
+.opt .why{display:block;font-size:calc(12.5px*var(--fs));color:var(--bad);margin-top:4px}
+.result{background:#1a2a1d;border:1px solid #355e3c;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:calc(15px*var(--fs))}
 .center{text-align:center}
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
-.eagle{font-size:46px;color:var(--gold);text-align:center;line-height:1;margin:6px 0 8px}
+.eagle{font-size:calc(46px*var(--fs));color:var(--gold);text-align:center;line-height:1;margin:6px 0 8px}
 .stage{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:var(--panel)}
 .stage.ok{border-color:#355e3c} .stage.fail{border-color:#6a2f2f}
 .stage .st{display:flex;justify-content:space-between;gap:8px;color:var(--gold2)}
-.stage p{font-size:14.5px;margin:6px 0 0}
-.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.stage p{font-size:calc(14.5px*var(--fs));margin:6px 0 0}
+.tbl{width:100%;border-collapse:collapse;font-size:calc(14px*var(--fs));margin:8px 0}
 .tbl td{padding:3px 4px;border-bottom:1px dashed #3a2548}
 .tbl td:last-child{text-align:right}
-.help p,.help li{font-size:15px}
+.help p,.help li{font-size:calc(15px*var(--fs))}
 .help ul{padding-left:20px;margin:6px 0 10px}
 
 /* Правители */
 .rulers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.ruler{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:8px 12px;font-size:13.5px;color:var(--muted)}
-.ruler b{display:block;color:var(--gold2);font-weight:normal;font-size:15.5px}
+.ruler{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:8px 12px;font-size:calc(13.5px*var(--fs));color:var(--muted)}
+.ruler b{display:block;color:var(--gold2);font-weight:normal;font-size:calc(15.5px*var(--fs))}
 .ruler i{color:var(--gold);font-style:normal}
 .ruler.enemy{border-color:#5e2a2a}
 
 /* Подсказки к ресурсам */
 .stat{cursor:help}
 .stat .tip{display:none;position:absolute;top:calc(100% + 6px);left:0;width:250px;max-width:80vw;z-index:4;
-  background:#120a18;border:1px solid var(--gold);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--text);
+  background:#120a18;border:1px solid var(--gold);border-radius:10px;padding:8px 10px;font-size:calc(13px*var(--fs));color:var(--text);
   box-shadow:0 6px 20px rgba(0,0,0,.5);line-height:1.4}
 .stat.open .tip{display:block}
 @media (hover:hover){.stat:hover .tip{display:block}}
-.stat .info{font-size:11px;color:var(--muted);opacity:.7}
+.stat .info{font-size:calc(11px*var(--fs));color:var(--muted);opacity:.7}
 .stats .stat:nth-child(4n+3) .tip,.stats .stat:nth-child(4n+4) .tip{left:auto;right:0}
 @media (min-width:960px){
   .stats .stat .tip{left:0;right:auto}
@@ -145,21 +145,21 @@ details.log summary{cursor:pointer;color:var(--gold2);font-size:17px}
 
 /* Отложенное событие */
 .pending{display:flex;align-items:center;justify-content:space-between;gap:10px;border-color:var(--gold);background:#2d1b3a}
-.pending .btn{padding:7px 14px;font-size:15px;white-space:nowrap}
+.pending .btn{padding:7px 14px;font-size:calc(15px*var(--fs));white-space:nowrap}
 
 /* Прогноз казны */
-.fc{font-size:14.5px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.fc{font-size:calc(14.5px*var(--fs));color:var(--muted);display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
 .fc b{color:var(--text);font-weight:normal}
 .fc .p{color:var(--good)} .fc .m{color:var(--bad)}
-.fc .res{color:var(--gold2);font-size:18px}
+.fc .res{color:var(--gold2);font-size:calc(18px*var(--fs))}
 .fc .res.neg{color:var(--bad)}
-.fc small{font-size:12.5px}
-.sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.fc small{font-size:calc(12.5px*var(--fs))}
+.sub{font-size:calc(12.5px*var(--fs));color:var(--muted);margin-top:2px}
 
 /* Панель кнопок, зал, разработчик */
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .speeds{display:flex;flex-direction:column;gap:8px;margin:8px 0 10px}
-.toolbar .btn{padding:7px 12px;font-size:15px}
+.toolbar .btn{padding:7px 12px;font-size:calc(15px*var(--fs))}
 .scene{display:block;width:100%;height:auto;aspect-ratio:10/3;border-radius:8px;margin:2px 0 12px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
 .chip .to{opacity:.75}
 .title-art .scene{margin:0 0 10px}
@@ -167,56 +167,56 @@ details.log summary{cursor:pointer;color:var(--gold2);font-size:17px}
 .toast{position:fixed;top:-90px;left:50%;transform:translateX(-50%);z-index:60;display:flex;gap:10px;align-items:center;background:#1c1026;border:1px solid var(--gold);
   border-radius:12px;padding:10px 16px;box-shadow:0 8px 24px rgba(0,0,0,.6);transition:top .4s;color:var(--text);max-width:92vw}
 .toast.on{top:14px}
-.toast .ti,.ach .ti{font-size:26px}
+.toast .ti,.ach .ti{font-size:calc(26px*var(--fs))}
 .toast small,.ach small{color:var(--muted)}
 .toast small{white-space:nowrap}
 .achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
 .ach{display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;opacity:.55}
 .ach.ok{opacity:1;border-color:var(--gold)}
 .ach b{font-weight:normal;color:var(--gold2)}
-.mo{text-align:left;margin:6px 0 0;padding-left:20px;font-size:14.5px}
+.mo{text-align:left;margin:6px 0 0;padding-left:20px;font-size:calc(14.5px*var(--fs))}
 .mo li{margin-bottom:4px}
-.mini{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--text);background:#140b1c;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:0 0 10px}
+.mini{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:calc(14px*var(--fs));color:var(--text);background:#140b1c;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:0 0 10px}
 .lore{color:#fff4cf;border-bottom:1px dotted #f0d78c;cursor:help}
 .lore-tip{position:fixed;z-index:50;display:none;gap:10px;align-items:flex-start;background:#120a18;border:1px solid var(--gold);border-radius:10px;
-  padding:10px;font-size:13.5px;line-height:1.4;color:var(--text);box-shadow:0 8px 24px rgba(0,0,0,.6);pointer-events:none}
+  padding:10px;font-size:calc(13.5px*var(--fs));line-height:1.4;color:var(--text);box-shadow:0 8px 24px rgba(0,0,0,.6);pointer-events:none}
 .lore-tip .portrait{flex:none}
 .lore-tip small{color:var(--muted)}
 .delta td{padding:4px}
 .epi{text-align:left;border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
-.epi h3{font-size:20px;margin:2px 0 8px;font-weight:normal;color:var(--gold2)}
-.hint{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
+.epi h3{font-size:calc(20px*var(--fs));margin:2px 0 8px;font-weight:normal;color:var(--gold2)}
+.hint{display:block;font-size:calc(12.5px*var(--fs));color:var(--muted);margin-top:4px}
 .hall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:6px}
 .hall .opt{padding:8px 10px}
 .hall-item{display:flex;align-items:center;gap:8px}
 .hall-item .portrait{flex:none;border-radius:6px}
 .hall-pt{float:left;margin:0 14px 8px 0}
 .star{color:#ffd76a;font-size:.9em;text-shadow:0 0 6px rgba(255,215,106,.6)}
-.hall .opt .t{margin:0;font-size:15px}
+.hall .opt .t{margin:0;font-size:calc(15px*var(--fs))}
 .sel{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font-family:inherit;max-width:100%}
 
 /* Летопись по ходам */
 .lg{margin-top:10px}
-.lh{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--gold);font-size:14px;letter-spacing:.08em;
+.lh{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--gold);font-size:calc(14px*var(--fs));letter-spacing:.08em;
   border-bottom:1px solid var(--line);padding-bottom:4px}
-.lh .icon-btn{font-size:12.5px;padding:3px 8px;letter-spacing:0}
+.lh .icon-btn{font-size:calc(12.5px*var(--fs));padding:3px 8px;letter-spacing:0}
 .log .lg ul{max-height:none;margin-top:4px}
 .log ul{max-height:none}
 details.log > .lg:first-of-type{margin-top:12px}
 #chronicle{max-height:none}
 .check{display:block;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:4px 0 6px;cursor:pointer}
 .check input{width:18px;height:18px;vertical-align:-3px;margin-right:6px;accent-color:#d8b45a}
-.check small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.check small{display:block;color:var(--muted);font-size:calc(13px*var(--fs));margin-top:4px}
 
 /* Выбор сложности и вступление */
 .diffs{display:flex;flex-direction:column;gap:8px;margin:10px 0}
 .diff{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left}
 .diff:hover{border-color:var(--gold)}
-.diff .t{display:block;color:var(--gold2);font-size:18px}
-.diff .d{display:block;font-size:14px;color:var(--muted)}
+.diff .t{display:block;color:var(--gold2);font-size:calc(18px*var(--fs))}
+.diff .d{display:block;font-size:calc(14px*var(--fs));color:var(--muted)}
 .diff.main{border-color:var(--gold)}
 .langs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 6px}
-.lang{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--gold2);font-size:20px;text-align:center;transition:border-color .15s,transform .15s}
+.lang{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--gold2);font-size:calc(20px*var(--fs));text-align:center;transition:border-color .15s,transform .15s}
 .lang:hover,.lang:focus-visible{border-color:var(--gold);transform:translateY(-2px)}
 .lang .flag{display:block;width:100%;height:auto;margin-bottom:12px}
 .flag{border-radius:4px;box-shadow:0 0 0 1px rgba(216,180,90,.55)}
@@ -226,27 +226,27 @@ details.log > .lg:first-of-type{margin-top:12px}
 .dots i.on{background:var(--gold)}
 .intro p{text-align:left}
 .intro ul{text-align:left;padding-left:20px;margin:6px 0 10px}
-.intro li{margin-bottom:6px;font-size:15px}
+.intro li{margin-bottom:6px;font-size:calc(15px*var(--fs))}
 .icon-btn{background:transparent;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--muted)}
 .icon-btn:hover{border-color:var(--gold);color:var(--gold2)}
 
 @media (max-width:600px){
-  body{font-size:15px}
+  body{font-size:calc(15px*var(--fs))}
   .wrap{padding:10px 16px 120px}
   .stats{grid-template-columns:repeat(2,1fr)}
-  .stat .val{font-size:19px}
+  .stat .val{font-size:calc(19px*var(--fs))}
   .actions{grid-template-columns:1fr}
-  .top .title{font-size:17px}
+  .top .title{font-size:calc(17px*var(--fs))}
   .top > div:last-child{width:100%;justify-content:space-between}
-  .date{font-size:16px;text-align:left}
+  .date{font-size:calc(16px*var(--fs));text-align:left}
   .modal{padding:14px}
-  .modal h2{font-size:21px}
+  .modal h2{font-size:calc(21px*var(--fs))}
   .footer .in{flex-direction:column;align-items:stretch;gap:6px}
   .footer .btn{width:100%}
   .rulers{grid-template-columns:1fr}
-  .ruler{padding:6px 10px;font-size:12.5px}
-  .ruler b{font-size:14.5px}
-  .fc{font-size:13.5px}
+  .ruler{padding:6px 10px;font-size:calc(12.5px*var(--fs))}
+  .ruler b{font-size:calc(14.5px*var(--fs))}
+  .fc{font-size:calc(13.5px*var(--fs))}
 }
 
 /* ---- Византийское оформление: двойные золотые рамки, ромбы, мозаика, срезанные углы ---- */
@@ -303,7 +303,7 @@ body[data-color] .footer{background:var(--bg2)}
 .dust{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .dust i{position:absolute;bottom:0;width:3px;height:3px;border-radius:50%;background:#f0d78c;box-shadow:0 0 6px #f0d78c;animation:rise linear infinite;opacity:0}
 .stat{overflow:visible}
-.stat .float{position:absolute;right:12px;top:8px;font-size:15px;font-weight:bold;animation:floatup 1.8s ease-out forwards;pointer-events:none}
+.stat .float{position:absolute;right:12px;top:8px;font-size:calc(15px*var(--fs));font-weight:bold;animation:floatup 1.8s ease-out forwards;pointer-events:none}
 .stat .float.up{color:var(--good)} .stat .float.down{color:var(--bad)}
 .bar i{transition:width .8s ease-out}
 .top .title,.modal h2{animation:shimmer 4s ease-in-out infinite}
@@ -367,24 +367,24 @@ body[data-color="black"]{background-image:radial-gradient(circle at 50% -10%, #2
   url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='150'><path d='M-4 20 Q12 34 18 60 T44 96 M10 -6 Q20 30 42 40 M-4 96 Q14 104 22 156 M28 60 Q34 84 28 110' fill='none' stroke='%23f0d9c0' stroke-width='1' opacity='.32'/><path d='M4 70 l3 3 M30 18 l2 4 M14 126 l4 2 M34 138 l2 -3 M8 40 l2 2' stroke='%23f0d9c0' stroke-width='1.6' opacity='.35'/></svg>"),
   linear-gradient(var(--purple),var(--purple))}
 .col.r{left:auto;right:4.69%}
-.gate .kicker{font-size:14px;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:12px;justify-content:center}
+.gate .kicker{font-size:calc(14px*var(--fs));color:var(--gold);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:12px;justify-content:center}
 .gate .kicker::before,.gate .kicker::after{content:'';flex:1;max-width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
 .gate .kicker::after{transform:scaleX(-1)}
-.gate h1{margin:8px 0 10px;font-weight:normal;font-size:35px;line-height:1.12;letter-spacing:.03em;color:var(--gold2);
+.gate h1{margin:8px 0 10px;font-weight:normal;font-size:calc(35px*var(--fs));line-height:1.12;letter-spacing:.03em;color:var(--gold2);
   background:linear-gradient(100deg,#c99a3e 0,#fbe9b0 28%,#d8b45a 48%,#fff3c9 62%,#c08f36 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-position:35% 0}
-.gate p{margin:0 0 16px;font-size:16px;line-height:1.5}
+.gate p{margin:0 0 16px;font-size:calc(16px*var(--fs));line-height:1.5}
 .gate .sub{color:var(--gold);margin:-4px 0 12px}
 .gate .main-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .gate .main-btns .btn{padding:12px 10px}
-.gate .main-btns .big{grid-column:1/-1;font-size:20px;padding:14px;position:relative;overflow:hidden}
+.gate .main-btns .big{grid-column:1/-1;font-size:calc(20px*var(--fs));padding:14px;position:relative;overflow:hidden}
 .gate .main-btns .big::after{content:'';position:absolute;inset:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.28),transparent);animation:sweep 5.5s ease-in-out infinite}
 .gate .btn.ghost{background:rgba(18,8,24,.55)}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;align-items:start}
-.tile{background:none;border:0;padding:4px 0;color:var(--muted);font-size:13.5px;line-height:1.25}
-.tile .ic{display:flex;align-items:center;justify-content:center;width:46px;height:46px;margin:0 auto 6px;border-radius:50%;font-size:20px;border:1px solid var(--gold);
+.tile{background:none;border:0;padding:4px 0;color:var(--muted);font-size:calc(13.5px*var(--fs));line-height:1.25}
+.tile .ic{display:flex;align-items:center;justify-content:center;width:46px;height:46px;margin:0 auto 6px;border-radius:50%;font-size:calc(20px*var(--fs));border:1px solid var(--gold);
   background:radial-gradient(circle at 35% 28%,var(--panel2),var(--bg));box-shadow:0 0 0 3px var(--bg2),0 0 0 4px rgba(216,180,90,.4);transition:transform .15s,box-shadow .15s}
 .tile .flag{width:27px;height:18px;margin:0;vertical-align:0}
-.tile small{display:block;color:var(--gold);font-size:12.5px}
+.tile small{display:block;color:var(--gold);font-size:calc(12.5px*var(--fs))}
 .tile:hover,.tile:focus-visible{color:var(--gold2)}
 .tile:hover .ic,.tile:focus-visible .ic{transform:translateY(-2px);box-shadow:0 0 0 3px var(--bg2),0 0 0 4px var(--gold),0 0 16px rgba(240,215,140,.45)}
 .gate-head{position:relative}
@@ -395,13 +395,13 @@ body[data-color="black"]{background-image:radial-gradient(circle at 50% -10%, #2
 .glint{width:2.6%;aspect-ratio:1;margin:-1.3% 0 0 -1.3%;background:#fffbe6;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);opacity:0;animation:tw2 3.6s ease-in-out infinite}
 @keyframes tw2{0%,70%,100%{opacity:0;transform:scale(.6)}85%{opacity:1;transform:scale(1)}}
 .gate .ins{font-size:18px;letter-spacing:6px;fill:#f0d78c}
-@media (max-width:600px){.gate-body{padding:2px 12.6% 10px}.gate h1{font-size:25px}.gate p{font-size:15px}.gate .main-btns{gap:8px}.gate .main-btns .btn{font-size:15px;padding:11px 6px}.gate .main-btns .big{font-size:18px}
-  .tiles{gap:4px}.tile{font-size:12px}.tile .ic{width:42px;height:42px}.gate .kicker{font-size:12px;gap:8px}.wrap.out .overlay{padding-left:0;padding-right:0}}
+@media (max-width:600px){.gate-body{padding:2px 12.6% 10px}.gate h1{font-size:calc(25px*var(--fs))}.gate p{font-size:calc(15px*var(--fs))}.gate .main-btns{gap:8px}.gate .main-btns .btn{font-size:calc(15px*var(--fs));padding:11px 6px}.gate .main-btns .big{font-size:calc(18px*var(--fs))}
+  .tiles{gap:4px}.tile{font-size:calc(12px*var(--fs))}.tile .ic{width:42px;height:42px}.gate .kicker{font-size:calc(12px*var(--fs));gap:8px}.wrap.out .overlay{padding-left:0;padding-right:0}}
 @media (max-width:440px){.tiles{grid-template-columns:1fr 1fr;gap:8px 4px}}
 /* окна: узор и мягкий свет сверху */
 .modal{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='6'><rect width='5' height='5' x='.5' y='.5' fill='%23d8b45a' opacity='.75'/><rect width='5' height='5' x='6.5' y='.5' fill='%238e3fae' opacity='.8'/></svg>"),radial-gradient(110% 260px at 50% 0,rgba(142,63,174,.26),transparent 75%);background-repeat:repeat-x,no-repeat;background-position:0 5px,0 0}
 
-.help h3{margin:18px 0 6px;font-weight:normal;font-size:18px;color:var(--gold2);border-bottom:1px solid rgba(216,180,90,.35);padding-bottom:4px}
+.help h3{margin:18px 0 6px;font-weight:normal;font-size:calc(18px*var(--fs));color:var(--gold2);border-bottom:1px solid rgba(216,180,90,.35);padding-bottom:4px}
 .help li{margin-bottom:7px}
 
 /* ---- Игровое окно 1.4: рамка-манускрипт ---- */
@@ -415,9 +415,9 @@ body[data-color="black"]{background-image:radial-gradient(circle at 50% -10%, #2
 .ruler{display:flex;gap:10px;align-items:center}
 .ruler .portrait{flex:none;border-radius:8px}
 .panel > h2{display:table;margin:-2px auto 12px;padding:4px 22px;background:linear-gradient(180deg,#3a1d4a,#24122e);border:1px solid var(--gold);
-  clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);font-size:17px}
+  clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);font-size:calc(17px*var(--fs))}
 .medal{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin-right:8px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#3a2148,#1a0e22);border:1px solid var(--gold);box-shadow:0 0 0 2px rgba(18,10,24,.8),0 0 8px rgba(216,180,90,.25);font-size:15px;vertical-align:middle}
+  background:radial-gradient(circle at 35% 30%,#3a2148,#1a0e22);border:1px solid var(--gold);box-shadow:0 0 0 2px rgba(18,10,24,.8),0 0 8px rgba(216,180,90,.25);font-size:calc(15px*var(--fs));vertical-align:middle}
 .act .n{display:flex;align-items:center}
 .stats .stat{background:linear-gradient(180deg,var(--panel),rgba(20,10,28,.9))}
 .footer{border-top:none;background-image:linear-gradient(90deg,transparent,var(--gold),transparent);background-size:100% 1px;background-repeat:no-repeat;background-color:var(--bg2)}
@@ -508,38 +508,38 @@ body[data-color="black"]{background-image:radial-gradient(circle at 50% -10%, #2
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44'><path d='M22 9 l3 10 10 3 -10 3 -3 10 -3 -10 -10 -3 10 -3 z' fill='none' stroke='%23d8b45a' stroke-width='.7' opacity='.11'/></svg>"),radial-gradient(110% 320px at 50% 0,rgba(142,63,174,.3),transparent 75%);background-repeat:repeat,no-repeat;background-position:0 0,0 0}
 .kiot .modal::before,.kiot .modal::after{display:none}
 .kiot .kicker{text-align:center}
-.kiot .modal h2{text-align:center;font-size:28px;line-height:1.15;margin:4px 0 12px}
+.kiot .modal h2{text-align:center;font-size:calc(28px*var(--fs));line-height:1.15;margin:4px 0 12px}
 .kiot .modal h2::after{content:'';display:block;height:9px;margin:9px auto 0;max-width:260px;background:
   url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='9' height='9'><path d='M4.5 0 L9 4.5 4.5 9 0 4.5 Z' fill='%23d8b45a'/></svg>") center no-repeat,linear-gradient(90deg,transparent,var(--gold) 45%,transparent 46%,transparent 54%,var(--gold) 55%,transparent) center/100% 1px no-repeat}
 .evt>p::first-letter{float:left;font-size:3.1em;line-height:.8;padding:5px 9px 0 0;color:var(--gold2);text-shadow:0 2px 0 #5a2a14,0 0 14px rgba(240,215,140,.35)}
 .evt .note{position:relative;border:1px solid rgba(216,180,90,.32);border-left:3px solid var(--gold);border-radius:4px;background:rgba(10,5,14,.36);padding:10px 14px 11px;margin:14px 0}
-.evt .note::before{content:attr(data-h);display:block;font-style:normal;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+.evt .note::before{content:attr(data-h);display:block;font-style:normal;font-size:calc(12px*var(--fs));letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
 .evt .mini{justify-content:center;border-top:1px solid rgba(216,180,90,.25);border-bottom:1px solid rgba(216,180,90,.25);padding:8px 0;margin:12px 0}
 .kiot .opts{gap:10px}
 .kiot .opt{padding:12px 14px 12px 60px;min-height:62px;border-color:rgba(216,180,90,.4);background:linear-gradient(100deg,var(--panel2),var(--panel));box-shadow:inset 0 0 0 3px rgba(18,10,24,.55),inset 0 0 0 4px rgba(216,180,90,.14)}
-.opt .num{position:absolute;left:13px;top:12px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--gold2);border:1px solid var(--gold);background:radial-gradient(circle at 35% 28%,#a32338,#5c1020);box-shadow:0 0 0 3px rgba(18,10,24,.7);transition:transform .15s}
+.opt .num{position:absolute;left:13px;top:12px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:calc(18px*var(--fs));color:var(--gold2);border:1px solid var(--gold);background:radial-gradient(circle at 35% 28%,#a32338,#5c1020);box-shadow:0 0 0 3px rgba(18,10,24,.7);transition:transform .15s}
 .kiot .opt:hover:not(:disabled){border-color:var(--gold2);background:linear-gradient(100deg,#4a2a5c,var(--panel2))}
 body[data-color]:not([data-color="purple"]) .kiot .opt:hover:not(:disabled){background:var(--panel2)}
 .opt:hover:not(:disabled) .num{transform:scale(1.1)}
-.kiot .result{border:1px solid rgba(127,207,138,.45);border-left:3px solid var(--good);border-radius:4px;background:rgba(30,60,38,.45);padding:12px 14px;font-size:16px}
+.kiot .result{border:1px solid rgba(127,207,138,.45);border-left:3px solid var(--good);border-radius:4px;background:rgba(30,60,38,.45);padding:12px 14px;font-size:calc(16px*var(--fs))}
 .overlay.arrive .kiot{transform-origin:50% 0;animation:unroll .65s cubic-bezier(.2,.9,.3,1)}
 .overlay.arrive .kiot .modal{animation:none}
 /* указы: медальон, мозаичная кромка, ценник */
 .act{border-top-width:7px;background-image:linear-gradient(170deg,var(--panel2),var(--panel)),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='7'><rect width='28' height='7' fill='%23160b1e'/><rect x='1' y='1' width='5' height='5' fill='%23d8b45a'/><rect x='8' y='1' width='5' height='5' fill='%238e1c2c'/><rect x='15' y='1' width='5' height='5' fill='%23f0d78c'/><rect x='22' y='1' width='5' height='5' fill='%232e6e8e'/></svg>");background-repeat:no-repeat,repeat-x;border-color:transparent rgba(216,180,90,.38) rgba(216,180,90,.38);padding:12px 12px 32px}
 body[data-color] .act.sel{background-image:linear-gradient(170deg,var(--panel2),var(--purple) 160%),linear-gradient(90deg,#d8b45a,#f0d78c,#d8b45a);border-color:transparent var(--gold) var(--gold)}
 .act .h{align-items:center}
-.act .medal{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin-right:10px;border-radius:50%;font-size:19px;border:1px solid var(--gold);background:radial-gradient(circle at 35% 28%,var(--purple),var(--bg));box-shadow:0 0 0 3px rgba(18,10,24,.75),0 0 0 4px rgba(216,180,90,.3)}
+.act .medal{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin-right:10px;border-radius:50%;font-size:calc(19px*var(--fs));border:1px solid var(--gold);background:radial-gradient(circle at 35% 28%,var(--purple),var(--bg));box-shadow:0 0 0 3px rgba(18,10,24,.75),0 0 0 4px rgba(216,180,90,.3)}
 .act .n{line-height:1.15}
-.act .c{position:absolute;top:-15px;right:12px;padding:2px 10px;border:1px solid var(--gold);border-radius:999px;background:var(--bg);font-size:13px}
+.act .c{position:absolute;top:-15px;right:12px;padding:2px 10px;border:1px solid var(--gold);border-radius:999px;background:var(--bg);font-size:calc(13px*var(--fs))}
 .actions{row-gap:20px;padding-top:8px}
 .act .sign{height:24px}
-.act .ds{font-size:13.5px;line-height:1.35}
+.act .ds{font-size:calc(13.5px*var(--fs));line-height:1.35}
 .act .chips{margin-top:auto;padding-top:8px;border-top:1px solid rgba(216,180,90,.18)}
 .stat{display:flex;flex-direction:column;border-color:rgba(216,180,90,.3)}
 .stat .bar{margin-top:auto}
 .stat .sub{margin-bottom:5px}
-@media (max-width:600px){.kiot-m{margin:-1px 1.5%}.kiot-m>.pil{width:9px}.overlay:has(.kiot){padding:8px 4px}.kiot{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}.overlay .kiot .modal{padding:10px 13px 14px}.kiot .modal h2{font-size:23px}
-  .kiot .opt{padding:11px 11px 11px 50px}.opt .num{left:9px;top:11px;width:31px;height:31px;font-size:16px}}
+@media (max-width:600px){.kiot-m{margin:-1px 1.5%}.kiot-m>.pil{width:9px}.overlay:has(.kiot){padding:8px 4px}.kiot{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}.overlay .kiot .modal{padding:10px 13px 14px}.kiot .modal h2{font-size:calc(23px*var(--fs))}
+  .kiot .opt{padding:11px 11px 11px 50px}.opt .num{left:9px;top:11px;width:31px;height:31px;font-size:calc(16px*var(--fs))}}
 
 /* ---- 1.8: быстродействие ----
    Фон на весь экран браузер перерисовывал целиком на каждом кадре из-за мелких анимаций внутри SVG. Теперь фон рисуется один раз
@@ -555,6 +555,32 @@ body:has(.overlay .modal) .bgart .scene,body:has(.overlay .modal) .dust i{animat
 .overlay.arrive .modal{animation:unroll .65s cubic-bezier(.2,.9,.3,1)}
 .footer .btn:not(:disabled){animation:none}
 .act.sel{will-change:transform}
+/* ---- 1.9: размер текста (--fs) и окна (--ww — партия, --mw — окна) ---- */
+:root{--fs:1.15;--ww:1280px;--mw:840px}
+body[data-fs="s"]{--fs:1}body[data-fs="l"]{--fs:1.3}body[data-fs="xl"]{--fs:1.5}
+body[data-ws="s"]{--ww:1100px;--mw:720px}body[data-ws="l"]{--ww:1560px;--mw:1000px}body[data-ws="full"]{--ww:none;--mw:1180px}
+.overlay .modal{max-width:var(--mw)}
+.kiot{max-width:min(var(--mw),max(640px,125vh))}
+.gate{max-width:min(calc(var(--mw)*.88),max(600px,84vh))}
+@media (min-width:601px) and (max-height:900px){.wrap.out>.overlay:has(.gate){padding-top:0}.gate p{font-size:calc(14px*var(--fs));line-height:1.38;margin:6px 0}.gate h1{font-size:calc(28px*var(--fs));margin:4px 0}}
+.wrap.out{max-width:max(1100px,var(--ww))}
+body[data-ws="full"] .wrap.out{max-width:none}
+@media (min-width:601px){.actions{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){body:not([data-fs="l"]):not([data-fs="xl"]) .actions{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:1250px){body[data-fs="l"]:not([data-ws="s"]) .actions,body[data-fs="xl"][data-ws="l"] .actions,body[data-fs="xl"][data-ws="full"] .actions{grid-template-columns:repeat(4,1fr)}}
+.overlay>.modal.center{max-width:min(var(--mw),calc(560px*var(--fs)))}
+.wrap.out .overlay>.modal.center{max-width:var(--mw)}
+.act .medal{width:calc(36px*var(--fs));height:calc(36px*var(--fs))}
+.opt .num{width:calc(31px*var(--fs));height:calc(31px*var(--fs))}
+.kiot .opt{padding-left:calc(24px + 32px*var(--fs))}
+.stat .tip{width:calc(230px*var(--fs))}
+.hall{grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(145px*var(--fs))),1fr))}
+.achs{grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(215px*var(--fs))),1fr))}
+@media (min-width:601px){.ruler .portrait{width:calc(54px*var(--fs));height:auto}}
+@media (min-width:601px) and (max-width:1250px){body[data-fs="l"] .stats,body[data-fs="xl"] .stats{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:601px){body[data-fs="xl"]:not([data-ws="l"]):not([data-ws="full"]) .stats{grid-template-columns:repeat(4,1fr)}}
+.tab .aa{color:var(--gold2);margin-right:7px;line-height:1}
+@media (max-width:600px){.ws-set{display:none}.kiot .opt{padding-left:calc(18px + 30px*var(--fs))}}
 </style>
 </head>
 <body>
@@ -2185,7 +2211,7 @@ var ENDINGS = {
 };
 
 root.Game = {
-  armySize: armySize, minorOutcomes: minorOutcomes, EPILOGUES: EPILOGUES, VERSION: '1.8.0', LAST_TURN: LAST_TURN, STATS: STATS, ACTIONS: ACTIONS, HIST: HIST, RANDOM: RANDOM, ENDINGS: ENDINGS,
+  armySize: armySize, minorOutcomes: minorOutcomes, EPILOGUES: EPILOGUES, VERSION: '1.9.0', LAST_TURN: LAST_TURN, STATS: STATS, ACTIONS: ACTIONS, HIST: HIST, RANDOM: RANDOM, ENDINGS: ENDINGS,
   DIFFS: DIFFS, RULERS: RULERS, forecast: forecast, untilSiege: untilSiege,
   rewind: rewind, rewindsLeft: rewindsLeft, canRewind: canRewind, omen: omen, councilOpen: councilOpen,
   SPEEDS: SPEEDS, lastTurn: lastTurn, H: H, P: P, urbanChance: urbanChance, dateOf: function (s) { return dateLabel(s.t, s.speed); },
@@ -2207,7 +2233,9 @@ var G = window.Game;
 var SAVE_KEY = 'constantinople-save-v3';
 var SOUND_KEY = 'constantinople-sound';
 var SETTINGS_KEY = 'constantinople-settings';
-var SETTINGS = { title: 'panorama', music: true, volume: 0.5, track: 'auto', bg: 'auto', ambience: true, anim: true, color: 'purple', lang: 'ru' };
+var SETTINGS = { title: 'panorama', music: true, volume: 0.5, track: 'auto', bg: 'auto', ambience: true, anim: true, color: 'purple', lang: 'ru', fs: 'm', ws: 'm' };
+var FONT_SIZES = { s: tx('Мелкий','Small'), m: tx('Обычный','Normal'), l: tx('Крупный','Large'), xl: tx('Очень крупный','Very Large') };
+var WINDOW_SIZES = { s: tx('Компактное','Compact'), m: tx('Обычное','Normal'), l: tx('Широкое','Wide'), full: tx('На весь экран','Full Width') };
 var COLORS = { purple: tx('Пурпур','Purple'), crimson: tx('Имперский багрянец','Imperial Crimson'), azure: tx('Лазурь Босфора','Azure of the Bosphorus'), emerald: tx('Изумруд Мореи','Emerald of Morea'), black: tx('Чёрное золото','Black Gold') };
 var TRACKS = { auto: tx('Авто — по ходу игры','Auto – follows the game'), varangian: tx('Варяжская стража','The Varangian Guard'), constantine: tx('Василевс','Basileus'), ottomans: tx('Полумесяц','Crescent'), mehmed: tx('Завоеватель','Conqueror'), festive: tx('Праздник','Festival'), march: tx('Марш Ромеев','March of the Romans'), heroic: tx('Героическая (осада)','Heroic (Siege)'), peace: tx('Глас','Voice'), liturgy: tx('Литургия','Liturgy'), morea: tx('Песни Мореи','Songs of Morea'), siege: tx('Плач о Городе','Lament for the City'), drums: tx('Барабаны осады','Drums of the Siege') };
 try { var _st = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null'); if (_st) for (var _k in _st) SETTINGS[_k] = _st[_k]; } catch (e) {}
@@ -3902,7 +3930,7 @@ function renderSetup() {
   ['dream', 'reality', 'nightmare'].forEach(function (k) {
     var d = G.DIFFS[k];
     h += '<button class="diff ' + (k === pendingDiff ? 'main' : '') + '" data-diff="' + k + '"><span class="t">' + (k === pendingDiff ? '◉ ' : '○ ') + d.icon + ' ' + d.name +
-      (k === 'reality' ? tx(' <small style="color:var(--muted);font-size:13px">— рекомендуется</small>',' <small style="color:var(--muted);font-size:13px">— recommended</small>') : '') + '</span><span class="d">' + d.desc + '</span></button>';
+      (k === 'reality' ? tx(' <small style="color:var(--muted);font-size:calc(13px*var(--fs))">— рекомендуется</small>',' <small style="color:var(--muted);font-size:calc(13px*var(--fs))">— recommended</small>') : '') + '</span><span class="d">' + d.desc + '</span></button>';
   });
   h += tx('</div><div class="lh" style="margin-top:8px"><span>ВЫБРАННАЯ СКОРОСТЬ ИГРЫ</span></div><div class="speeds">','</div><div class="lh" style="margin-top:8px"><span>SELECTED GAME PACE</span></div><div class="speeds">');
   ['half', 'season', 'chronicle'].forEach(function (k) {
@@ -4034,7 +4062,7 @@ function renderGame() {
   // Летопись
   var left = G.rewindsLeft(s);
   h += '<details class="log panel" id="chronicle" ' + (done || s.openLog ? 'open' : '') + tx('><summary>📖 Летопись','><summary>📖 Chronicle') +
-    (left > 0 ? tx(' <small style="color:var(--muted);font-size:13px">· можно вернуться в прошлое: ',' <small style="color:var(--muted);font-size:13px">· returns to the past: ') + (left === Infinity ? tx('без ограничений','unlimited') : tx('осталось ' + left, left + ' remaining')) + '</small>' : '') + '</summary>';
+    (left > 0 ? tx(' <small style="color:var(--muted);font-size:calc(13px*var(--fs))">· можно вернуться в прошлое: ',' <small style="color:var(--muted);font-size:calc(13px*var(--fs))">· returns to the past: ') + (left === Infinity ? tx('без ограничений','unlimited') : tx('осталось ' + left, left + ' remaining')) + '</small>' : '') + '</summary>';
   var groups = [], cur = null;
   s.log.forEach(function (l) {
     var key = l.t === undefined ? l.d : l.t;
@@ -4137,7 +4165,7 @@ function resultModal() {
     (r.delta && r.delta.length ? '<table class="tbl delta">' + r.delta.map(function (d) {
       var st = G.STATS[d.k], diff = d.to - d.from, good = st.inverse ? diff < 0 : diff > 0;
       return '<tr><td>' + st.icon + ' ' + st.name + (d.k === 'income' ? tx(' за ход',' per turn') : '') + '</td><td>' + d.from + ' → <b>' + d.to + '</b> <span class="' + (good ? 'up' : 'down') + '">(' + (diff > 0 ? '+' : '−') + Math.abs(diff) + ')</span></td></tr>';
-    }).join('') + '</table>' : tx('<p style="color:var(--muted);font-size:14px">Ресурсы не изменились.</p>','<p style="color:var(--muted);font-size:14px">Resources unchanged.</p>')) + tx('<div class="row"><button class="btn" data-a="ack">Далее</button></div></div></div>','<div class="row"><button class="btn" data-a="ack">Next</button></div></div></div>');
+    }).join('') + '</table>' : tx('<p style="color:var(--muted);font-size:calc(14px*var(--fs))">Ресурсы не изменились.</p>','<p style="color:var(--muted);font-size:calc(14px*var(--fs))">Resources unchanged.</p>')) + tx('<div class="row"><button class="btn" data-a="ack">Далее</button></div></div></div>','<div class="row"><button class="btn" data-a="ack">Next</button></div></div></div>');
 }
 
 function siegeModal() {
@@ -4162,7 +4190,7 @@ function siegeModal() {
   for (var i = 0; i < n; i++) {
     var st = sg.stages[i];
     h += '<div class="stage ' + (st.ok ? 'ok' : 'fail') + '">' + (i === n - 1 ? sceneSVG(['cannon', 'chainClose', 'mine', 'battle'][i]) : '') + '<div class="st"><span>' + st.title + '</span><span>' + (st.ok ? tx('✔ успех','✔ success') : tx('✘ неудача','✘ failure')) + '</span></div>' +
-      '<div style="font-size:12.5px;color:var(--muted)">' + st.when + '</div><p>' + st.text + '</p></div>';
+      '<div style="font-size:calc(12.5px*var(--fs));color:var(--muted)">' + st.when + '</div><p>' + st.text + '</p></div>';
   }
   h += '<div class="row"><button class="btn" data-a="siege">' + (n === 0 ? tx('Начать осаду','Begin the Siege') : n < sg.stages.length ? tx('Далее','Next') : tx('Чем всё закончилось?','What Was the Outcome?')) + '</button></div>';
   return h + '</div></div>';
@@ -4202,7 +4230,7 @@ function renderPopup() {
       tx('<p>Список достижений и настройки доступны как на главном экране, так и в игровом меню. Вы можете включить музыкальное сопровождение и изменить оформление главного экрана по своему вкусу.</p>','<p>Achievements and settings are accessible from both the main screen and the in-game menu. You can enable the musical accompaniment and customise the appearance of the main screen to your liking.</p>') +
       tx('<h3>Возвращение в прошлое</h3>','<h3>Returning to the Past</h3>') +
       tx('<p>Если вы пожелаете изменить ход истории и пересмотреть одно из своих решений, откройте летопись и воспользуйтесь кнопкой «Вернуться сюда» напротив нужного хода. На сложности «Сон» возвращаться в прошлое можно сколько угодно раз, причем события могут сложиться иначе. На «Реальности» такая возможность предоставляется лишь дважды, а течение событий остается неизменным. На «Кошмаре» возвращение в прошлое недоступно: каждое принятое решение окончательно.</p>','<p>If you wish to change the course of history and reconsider a decision, open the Chronicle and select "Return here" beside the turn you wish to revisit. On Dream difficulty, you may travel back in time as often as you like, and events may unfold differently. On Reality, you can do so only twice, and the course of events remains unchanged. On Nightmare, returning to the past is unavailable: every decision is final.</p>') +
-      tx('<p style="color:var(--muted);font-size:14px">Игра сохраняется автоматически в этом браузере.</p>','<p style="color:var(--muted);font-size:14px">The game automatically saves in this browser.</p>') +
+      tx('<p style="color:var(--muted);font-size:calc(14px*var(--fs))">Игра сохраняется автоматически в этом браузере.</p>','<p style="color:var(--muted);font-size:calc(14px*var(--fs))">The game automatically saves in this browser.</p>') +
       tx('<div class="row"><button class="btn" data-a="close-popup">Понятно</button></div></div></div>','<div class="row"><button class="btn" data-a="close-popup">Understood</button></div></div></div>');
   }
   if (popup === 'menu') {
@@ -4247,7 +4275,7 @@ function renderPopup() {
     });
     opened = HALL.filter(function (x) { return hallOpen(x, seen); }).length;
     return tx('<div class="overlay"><div class="modal"><div class="kicker">Открыто ','<div class="overlay"><div class="modal"><div class="kicker">Unlocked ') + opened + tx(' из ',' of ') + HALL.length + tx('</div><h2>🏛 Исторический зал</h2>','</div><h2>🏛 History Hall</h2>') +
-      tx('<p style="color:var(--muted);font-size:14px">Статьи Исторического зала открываются при знакомстве с людьми и событиями в ходе игры. Однажды открытая статья остается доступной во всех последующих партиях.</p>','<p style="color:var(--muted);font-size:14px">History Hall articles are unlocked as you encounter people and events in the game. Once unlocked, they remain available in all subsequent playthroughs.</p>') + hh +
+      tx('<p style="color:var(--muted);font-size:calc(14px*var(--fs))">Статьи Исторического зала открываются при знакомстве с людьми и событиями в ходе игры. Однажды открытая статья остается доступной во всех последующих партиях.</p>','<p style="color:var(--muted);font-size:calc(14px*var(--fs))">History Hall articles are unlocked as you encounter people and events in the game. Once unlocked, they remain available in all subsequent playthroughs.</p>') + hh +
       tx('<div class="row"><button class="btn" data-a="close-popup">Закрыть</button></div></div></div>','<div class="row"><button class="btn" data-a="close-popup">Close</button></div></div></div>');
   }
   if (popup === 'council') {
@@ -4262,7 +4290,7 @@ function renderPopup() {
       ch += '<div class="stage"><div class="st"><span>' + st.name + '</span><span style="color:' + col + '">' + st.level + '</span></div><p>' + st.need + '</p></div>';
     });
     return tx('<div class="overlay"><div class="modal"><div class="kicker">🛡 Военный совет · ','<div class="overlay"><div class="modal"><div class="kicker">🛡 War Council · ') + G.dateOf(S) + tx('</div><h2>Готовы ли мы к осаде?</h2>','</div><h2>Are We Ready for the Siege?</h2>') +
-      tx('<p style="font-size:14px;color:var(--muted)">Совет оценивает шансы по нынешнему положению дел. Не забывайте, что время идет: стены постепенно ветшают, а султан продолжает свои приготовления.</p>','<p style="font-size:14px;color:var(--muted)">The council estimates your chances based on present circumstances. Remember that time passes: the walls gradually deteriorate, and the Sultan continues his preparations.</p>') + ch +
+      tx('<p style="font-size:calc(14px*var(--fs));color:var(--muted)">Совет оценивает шансы по нынешнему положению дел. Не забывайте, что время идет: стены постепенно ветшают, а султан продолжает свои приготовления.</p>','<p style="font-size:calc(14px*var(--fs));color:var(--muted)">The council estimates your chances based on present circumstances. Remember that time passes: the walls gradually deteriorate, and the Sultan continues his preparations.</p>') + ch +
       (function () {
         var m = [];
         if (S.flags.westMax) m.push(tx('⛵ Помощь Запада достигла предела: приближение союзников укрепляет решимость защитников во время штурма','⛵ Western Aid at maximum: the approach of allies bolsters the defenders\' resolve during the assault'));
@@ -4283,7 +4311,7 @@ function renderPopup() {
       tx('<tr><td>Доход / жалованье / рост угрозы</td><td>','<tr><td>Income / wages / Threat growth</td><td>') + G.income(S) + ' / ' + G.upkeep(S) + ' / ' + G.threatGrowth(S) + '</td></tr>' +
       tx('<tr><td>Осада: обстрел / флот / подкопы / штурм</td><td>','<tr><td>Siege: bombardment / fleet / mines / assault</td><td>') + round(sc.bombard) + ' / ' + round(sc.naval) + ' / ' + round(sc.mines) + ' / ' + round(sc.assault) + '</td></tr>' +
       tx('<tr><td>Ожидаемый итог осады (без случайности)</td><td>','<tr><td>Projected siege outcome (without randomness)</td><td>') + round(omd.total) + '</td></tr>' +
-      tx('<tr><td>Флаги</td><td style="font-size:12px">','<tr><td>Flags</td><td style="font-size:12px">') + Object.keys(S.flags).filter(function (k) { return S.flags[k]; }).join(', ') + '</td></tr>' +
+      tx('<tr><td>Флаги</td><td style="font-size:calc(12px*var(--fs))">','<tr><td>Flags</td><td style="font-size:calc(12px*var(--fs))">') + Object.keys(S.flags).filter(function (k) { return S.flags[k]; }).join(', ') + '</td></tr>' +
       tx('<tr><td>Очередь событий</td><td>','<tr><td>Event queue</td><td>') + (S.queue.join(', ') || '—') + '</td></tr>' +
       '</table>' +
       tx('<div class="row"><button class="btn ghost" data-dev="gold">+50 золота</button><button class="btn ghost" data-dev="west">+20 Запад</button>','<div class="row"><button class="btn ghost" data-dev="gold">+50 gold</button><button class="btn ghost" data-dev="west">+20 Western Aid</button>') +
@@ -4295,21 +4323,21 @@ function renderPopup() {
       tx('<button class="btn ghost" data-dev="ending">Показать концовку</button></div>','<button class="btn ghost" data-dev="ending">Show ending</button></div>') +
       tx('<div class="row"><button class="btn ghost" data-a="devref">📋 Справочник: все события и формула осады</button></div>','<div class="row"><button class="btn ghost" data-a="devref">📋 Reference: all events and siege formula</button></div>') +
       tx('<div class="row"><button class="btn ghost" data-dev="t17">Прыгнуть в 1452 год</button><button class="btn ghost" data-dev="siege">Сразу к осаде</button></div>','<div class="row"><button class="btn ghost" data-dev="t17">Skip to 1452</button><button class="btn ghost" data-dev="siege">Skip to the siege</button></div>') +
-      tx('<p style="font-size:13px;color:var(--muted)">Ожидаемый итог: больше 0 — скорее победа. Концовки: меньше −20 падение, −20…0 героическая оборона, 0 и выше — отбитая осада, 25 и выше при Западе ≥ 60 и единстве ≥ 30 — альтернативная история. Случайность в осаде ±20–30.</p>','<p style="font-size:13px;color:var(--muted)">Projected outcome: above 0 means likely victory. Endings: below −20 fall of the city, −20…0 heroic defence, 0 and above siege repelled, 25 and above with Western Aid ≥ 60 and Unity ≥ 30 alternate history. Randomness during the siege: ±20–30.</p>') +
+      tx('<p style="font-size:calc(13px*var(--fs));color:var(--muted)">Ожидаемый итог: больше 0 — скорее победа. Концовки: меньше −20 падение, −20…0 героическая оборона, 0 и выше — отбитая осада, 25 и выше при Западе ≥ 60 и единстве ≥ 30 — альтернативная история. Случайность в осаде ±20–30.</p>','<p style="font-size:calc(13px*var(--fs));color:var(--muted)">Projected outcome: above 0 means likely victory. Endings: below −20 fall of the city, −20…0 heroic defence, 0 and above siege repelled, 25 and above with Western Aid ≥ 60 and Unity ≥ 30 alternate history. Randomness during the siege: ±20–30.</p>') +
       tx('<div class="row"><button class="btn" data-a="close-popup">Закрыть</button></div></div></div>','<div class="row"><button class="btn" data-a="close-popup">Close</button></div></div></div>');
   }
   if (popup === 'devref') {
     var block = function (title, list, when) {
       var out = '<div class="lh" style="margin-top:14px"><span>' + title + ' (' + list.length + ')</span></div>';
       list.forEach(function (e) {
-        out += '<div class="stage"><div class="st"><span>' + e.title + '</span><span style="font-size:12px;color:var(--muted)">' + e.id + '</span></div>' +
-          '<div style="font-size:12.5px;color:var(--gold)">' + when(e) + '</div>' +
-          '<div style="font-size:12.5px">' + status(e) + '</div>';
+        out += '<div class="stage"><div class="st"><span>' + e.title + '</span><span style="font-size:calc(12px*var(--fs));color:var(--muted)">' + e.id + '</span></div>' +
+          '<div style="font-size:calc(12.5px*var(--fs));color:var(--gold)">' + when(e) + '</div>' +
+          '<div style="font-size:calc(12.5px*var(--fs))">' + status(e) + '</div>';
         e.options(S).forEach(function (o) {
           var eff = G.describeEff(o.eff).map(function (c) { return c.text; }).join(', ');
           out += '<p style="margin:4px 0 0">• ' + o.text + (eff ? ' — <span style="color:var(--muted)">' + eff + '</span>' : '') +
-            (o.req ? ' <span style="color:var(--bad);font-size:12px">[' + (o.reqText || tx('есть условие','conditional')) + ']</span>' : '') +
-            (o.fn ? tx(' <span style="color:var(--warn);font-size:12px">[особый эффект]</span>',' <span style="color:var(--warn);font-size:12px">[special effect]</span>') : '') + '</p>';
+            (o.req ? ' <span style="color:var(--bad);font-size:calc(12px*var(--fs))">[' + (o.reqText || tx('есть условие','conditional')) + ']</span>' : '') +
+            (o.fn ? tx(' <span style="color:var(--warn);font-size:calc(12px*var(--fs))">[особый эффект]</span>',' <span style="color:var(--warn);font-size:calc(12px*var(--fs))">[special effect]</span>') : '') + '</p>';
         });
         out += '</div>';
       });
@@ -4330,7 +4358,7 @@ function renderPopup() {
       }) +
       block(tx('СОЮЗНИКИ И БОНУСЫ','ALLIES AND BONUSES'), G.ALLY_EVENTS, function (e) { return tx('Условие: ','Condition: ') + (G.WHEN[e.id] || '—'); }) +
       block(tx('СЛУЧАЙНЫЕ','RANDOM EVENTS'), G.RANDOM, function (e) { return tx('Условие: ','Condition: ') + (G.WHEN[e.id] || tx('в любое время','any time')) + tx(' · вес ',' · weight ') + e.w + tx(' (чем больше, тем чаще выпадает среди доступных)',' (higher weight means more frequent selection among eligible events)'); });
-    var formula = tx('<div class="lh" style="margin-top:14px"><span>ФОРМУЛА ОСАДЫ</span></div><div class="stage" style="font-size:13.5px">','<div class="lh" style="margin-top:14px"><span>SIEGE FORMULA</span></div><div class="stage" style="font-size:13.5px">') +
+    var formula = tx('<div class="lh" style="margin-top:14px"><span>ФОРМУЛА ОСАДЫ</span></div><div class="stage" style="font-size:calc(13.5px*var(--fs))">','<div class="lh" style="margin-top:14px"><span>SIEGE FORMULA</span></div><div class="stage" style="font-size:calc(13.5px*var(--fs))">') +
       tx('<p><b>Обстрел</b> = стены × 0,8 + 15 (Урбан у вас) − 15 (Урбан у султана) + (единство − 50) × 0,3, если единство выше 50 + 5 (пушки на стенах) − 65</p>','<p><b>Bombardment</b> = Walls × 0.8 + 15 (Urban on your side) − 15 (Urban with the Sultan) + (Unity − 50) × 0.3, if Unity above 50 + 5 (guns on the walls) − 65</p>') +
       tx('<p><b>Золотой Рог</b> = Запад × 0,8 + 20 (цепь) + 15 (венецианские галеры) + 10 (Лоредан охраняет гавань) + 8 (критяне) + 6 (снаряжённые галеры) − 62</p>','<p><b>Golden Horn</b> = Western Aid × 0.8 + 20 (chain) + 15 (Venetian galleys) + 10 (Loredan guards harbour) + 8 (Cretans) + 6 (equipped galleys) − 62</p>') +
       tx('<p><b>Подкопы</b> = гарнизон ÷ 100 + 25 (Грант; 12, если опоздал) + 8 (Бранкович тянет время) − 82</p>','<p><b>Mines</b> = Garrison ÷ 100 + 25 (Grant; 12 if late) + 8 (Branković delays) − 82</p>') +
@@ -4340,7 +4368,7 @@ function renderPopup() {
       tx('<p><b>Итог</b> = обстрел × 0,5 + Рог × 0,4 + подкопы × 0,4 + штурм × 1,2. Сигнальные огни: +3. Меньше −20 — падение; от −20 до 0 — героическая оборона; 0 и больше — осада отбита; 25 и больше при Западе ≥ 60, единстве ≥ 30 и удачном штурме — альтернативная история. Досрочная осада: −10 и ещё −10 за каждое недостающее полугодие. В «Сказании» к итогу +2, в «Летописи» +8 (поправка на округление указов).</p>','<p><b>Outcome</b> = bombardment × 0.5 + Horn × 0.4 + mines × 0.4 + assault × 1.2. Signal fires: +3. Below −20 – fall; −20 to 0 – heroic defence; 0 or above – siege repelled; 25 or above with Western Aid ≥ 60, Unity ≥ 30 and successful assault – alternate history. Early siege: −10 and another −10 per missing half-year. "Tale" adds +2, "Chronicle" adds +8 (adjustment for decree rounding).</p>') +
       tx('<p>Перед осадой Морея 60+ присылает 500 воинов, Морея 100 — 1000; албанские стратиоты добавляют 300.</p></div>','<p>Before the siege, Morea 60+ sends 500 soldiers, Morea 100 sends 1000; Albanian stratiots add 300.</p></div>');
     return tx('<div class="overlay"><div class="modal"><div class="kicker">⚙ Только для автора</div><h2>📋 Справочник</h2>','<div class="overlay"><div class="modal"><div class="kicker">⚙ Author only</div><h2>📋 Reference</h2>') +
-      tx('<p style="font-size:13.5px;color:var(--muted)">Всего событий: ','<p style="font-size:13.5px;color:var(--muted)">Total events: ') + (G.HIST.length + G.ALLY_EVENTS.length + G.RANDOM.length) +
+      tx('<p style="font-size:calc(13.5px*var(--fs));color:var(--muted)">Всего событий: ','<p style="font-size:calc(13.5px*var(--fs));color:var(--muted)">Total events: ') + (G.HIST.length + G.ALLY_EVENTS.length + G.RANDOM.length) +
       tx('. Случайные события не приходят в первый ход; дальше случайное событие выпадает, если в ходу меньше двух событий; из доступных выбирается по весу. Эффекты показаны для нынешнего положения дел. В «Сказании» указы делятся на два хода, события — нет. За ход — не больше двух событий, кроме сюжетных, которые не могут ждать.</p>','. Random events do not occur on the first turn. Thereafter, a random event occurs if there are fewer than two events in the turn; eligible events are selected by weight. Effects are shown for the current state of the game. In "Tale", decrees are divided across two turns, events are not. Maximum two events per turn, except story events that cannot wait.</p>') +
       formula + body + tx('<div class="row"><button class="btn ghost" data-a="dev">← Назад</button><button class="btn" data-a="close-popup">Закрыть</button></div></div></div>','<div class="row"><button class="btn ghost" data-a="dev">← Back</button><button class="btn" data-a="close-popup">Close</button></div></div></div>');
   }
@@ -4348,7 +4376,7 @@ function renderPopup() {
     var lft = G.rewindsLeft(S), rr = G.DIFFS[S.diff].reroll;
     return tx('<div class="overlay"><div class="modal center"><div class="kicker">↺ Возвращение в прошлое</div><h2>Вернуться в ','<div class="overlay"><div class="modal center"><div class="kicker">↺ Return to the past</div><h2>Return to ') + G.dateLabel(rewindTarget, S.speed) + '?</h2>' +
       tx('<p>Игра вернется к началу выбранного хода. Все решения и события, произошедшие после него, будут отменены.</p>','<p>The game will return to the beginning of the selected turn. All subsequent decisions and events will be undone.</p>') +
-      '<p style="color:var(--muted);font-size:14px">' + (rr ? tx('На сложности «Сон» события перемешаются заново, и судьба империи может сложиться иначе.','On "Dream" difficulty, events are reshuffled and the Empire\'s fate may unfold differently.') : tx('На сложности «Реальность» сохранятся те же события и исходная случайность осады. Изменить можно лишь собственные решения.','On "Reality" difficulty, events and the siege\'s random outcomes remain the same. You can change only your own decisions.')) +
+      '<p style="color:var(--muted);font-size:calc(14px*var(--fs))">' + (rr ? tx('На сложности «Сон» события перемешаются заново, и судьба империи может сложиться иначе.','On "Dream" difficulty, events are reshuffled and the Empire\'s fate may unfold differently.') : tx('На сложности «Реальность» сохранятся те же события и исходная случайность осады. Изменить можно лишь собственные решения.','On "Reality" difficulty, events and the siege\'s random outcomes remain the same. You can change only your own decisions.')) +
       ' ' + (lft === Infinity ? tx('Возвращения не ограничены.','Returns are unlimited.') : tx('После этого останется возвращений: ','Returns remaining after this: ') + (lft - 1) + '.') + '</p>' +
       tx('<div class="row"><button class="btn" data-a="do-rewind">Вернуться</button><button class="btn ghost" data-a="close-popup">Отмена</button></div></div></div>','<div class="row"><button class="btn" data-a="do-rewind">Return</button><button class="btn ghost" data-a="close-popup">Cancel</button></div></div></div>');
   }
@@ -4357,6 +4385,8 @@ function renderPopup() {
     var tv = Object.keys(TITLE_VARIANTS).map(function (k) { return '<button class="diff ' + (SETTINGS.title === k ? 'main' : '') + '" data-title="' + k + '"><span class="t">' + (SETTINGS.title === k ? '◉ ' : '○ ') + TITLE_VARIANTS[k] + '</span></button>'; }).join('');
     return tx('<div class="overlay"><div class="modal"><div class="kicker">Настройки</div><h2>⚙ Настройки</h2>','<div class="overlay"><div class="modal"><div class="kicker">Settings</div><h2>⚙ Settings</h2>') +
       tx('<div class="lh"><span>ЯЗЫК</span></div><div class="tabs"><button class="tab ','<div class="lh"><span>LANGUAGE</span></div><div class="tabs"><button class="tab ') + (SETTINGS.lang !== 'en' ? 'on' : '') + '" data-lang="ru">' + flag('ru', 'flag-s') + 'Русский</button><button class="tab ' + (SETTINGS.lang === 'en' ? 'on' : '') + '" data-lang="en">' + flag('en', 'flag-s') + 'English</button></div>' +
+      '<div class="lh" style="margin-top:12px"><span>' + tx('РАЗМЕР ТЕКСТА','TEXT SIZE') + '</span></div><div class="tabs">' + Object.keys(FONT_SIZES).map(function (k, i) { return '<button class="tab ' + (SETTINGS.fs === k ? 'on' : '') + '" data-fs="' + k + '"><span class="aa" style="font-size:' + (14 + i * 4) + 'px">' + tx('А','A') + '</span>' + FONT_SIZES[k] + '</button>'; }).join('') + '</div>' +
+      '<div class="ws-set"><div class="lh" style="margin-top:12px"><span>' + tx('РАЗМЕР ОКНА','WINDOW SIZE') + '</span></div><div class="tabs">' + Object.keys(WINDOW_SIZES).map(function (k) { return '<button class="tab ' + (SETTINGS.ws === k ? 'on' : '') + '" data-ws="' + k + '">' + WINDOW_SIZES[k] + '</button>'; }).join('') + '</div></div>' +
       tx('<div class="lh"><span>ЗВУК</span></div><div class="row" style="justify-content:flex-start">','<div class="lh"><span>SOUND</span></div><div class="row" style="justify-content:flex-start">') +
       '<button class="btn ghost" data-a="sound">' + (Sound.isOn() ? tx('🔊 Звуки: включены','🔊 Sound effects: on') : tx('🔇 Звуки: выключены','🔇 Sound effects: off')) + '</button>' +
       (typeof Music !== 'undefined' ? '<button class="btn ghost" data-a="music">' + (SETTINGS.music ? tx('🎵 Музыка: включена','🎵 Music: on') : tx('🎵 Музыка: выключена','🎵 Music: off')) + '</button>' +
@@ -4373,6 +4403,7 @@ function renderPopup() {
       tx('<p><b style="color:var(--gold2);font-weight:normal">«Последние годы Константинополя»</b> — пошаговая историческая стратегия.</p>','<p><b style="color:var(--gold2);font-weight:normal">The Last Years of Constantinople</b> is a turn-based historical strategy game.</p>') +
       tx('<p>© 2026 Craiden_x. Все права защищены.<br>Идея, геймдизайн и историческая редактура — Craiden_x.<br>Код, тексты и иллюстрации созданы с помощью ИИ.</p>','<p>© 2026 Craiden_x. All rights reserved.<br>Concept, game design and historical editing – Craiden_x.<br>Code, text and illustrations created with the assistance of AI.</p>') +
       tx('<div class="lh" style="margin-top:12px"><span>ЧТО НОВОГО</span></div><ul>','<div class="lh" style="margin-top:12px"><span>WHAT\'S NEW</span></div><ul>') +
+      tx('<li><b>1.9.0</b> — текст и игровое окно стали крупнее; в настройках можно выбрать размер текста и окна.</li>','<li><b>1.9.0</b> – larger text and game window; text and window size can be chosen in the settings.</li>') +
       tx('<li><b>1.8.0</b> — новое главное меню: врата с мозаикой, колоннами и лампадами; новая тема «Варяжская стража»; переписан раздел «Как играть»; новый вид событий и указов, игра работает заметно быстрее.</li>','<li><b>1.8.0</b> – new main menu: a gate with mosaics, columns and oil lamps; new theme "The Varangian Guard"; rewritten "How to Play" section; redesigned events and decrees, much smoother performance.</li>') +
       tx('<li><b>1.7.1</b> — выбор языка при первом запуске.</li>','<li><b>1.7.1</b> – language selection on first launch.</li>') +
       tx('<li><b>1.7.0</b> — полный перевод игры на английский: события, концовки, Исторический зал. Язык можно сменить посреди партии.</li>','<li><b>1.7.0</b> – complete English translation: events, endings and the History Hall. You can switch languages mid-game.</li>') +
@@ -4412,6 +4443,8 @@ function renderInner() {
   if (view !== 'game' || !S) setBackdrop(SETTINGS.bg === 'none' ? null : TITLE_PICK === 'panorama' ? 'walls' : 'panorama', '');
   document.body.classList.toggle('noanim', !SETTINGS.anim);
   document.body.setAttribute('data-color', SETTINGS.color || 'purple');
+  document.body.setAttribute('data-fs', SETTINGS.fs);
+  document.body.setAttribute('data-ws', SETTINGS.ws);
   if (view === 'setup') return renderSetup();
   if (view === 'intro') return renderIntro();
   if (view === 'title' || !S) return SETTINGS.langChosen ? renderTitle() : renderLang();
@@ -4480,6 +4513,8 @@ app.addEventListener('click', function (e) {
   var a = b.getAttribute('data-a');
   var before = S ? S.phase : null;
   if (b.hasAttribute('data-lang')) { SETTINGS.langChosen = true; saveSettings(); Sound.click(); if (b.getAttribute('data-lang') === LANG) render(); else switchLang(b.getAttribute('data-lang')); return; }
+  if (b.hasAttribute('data-fs')) { SETTINGS.fs = b.getAttribute('data-fs'); saveSettings(); Sound.select(); render(); return; }
+  if (b.hasAttribute('data-ws')) { SETTINGS.ws = b.getAttribute('data-ws'); saveSettings(); Sound.select(); render(); return; }
   if (b.hasAttribute('data-color')) { SETTINGS.color = b.getAttribute('data-color'); saveSettings(); Sound.select(); render(); return; }
   if (b.hasAttribute('data-bg')) { SETTINGS.bg = b.getAttribute('data-bg'); saveSettings(); Sound.click(); render(); return; }
   if (b.hasAttribute('data-track')) { SETTINGS.track = b.getAttribute('data-track'); SETTINGS.music = true; saveSettings(); render(); Music.sync(); return; }
