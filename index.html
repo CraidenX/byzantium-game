@@ -215,6 +215,12 @@ details.log > .lg:first-of-type{margin-top:12px}
 .diff .t{display:block;color:var(--gold2);font-size:18px}
 .diff .d{display:block;font-size:14px;color:var(--muted)}
 .diff.main{border-color:var(--gold)}
+.langs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 6px}
+.lang{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--gold2);font-size:20px;text-align:center;transition:border-color .15s,transform .15s}
+.lang:hover,.lang:focus-visible{border-color:var(--gold);transform:translateY(-2px)}
+.lang .flag{display:block;width:100%;height:auto;margin-bottom:12px}
+.flag{border-radius:4px;box-shadow:0 0 0 1px rgba(216,180,90,.55)}
+.flag.flag-s{width:21px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:7px}
 .dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
 .dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
 .dots i.on{background:var(--gold)}
@@ -2071,7 +2077,7 @@ var ENDINGS = {
 };
 
 root.Game = {
-  armySize: armySize, minorOutcomes: minorOutcomes, EPILOGUES: EPILOGUES, VERSION: '1.7.0', LAST_TURN: LAST_TURN, STATS: STATS, ACTIONS: ACTIONS, HIST: HIST, RANDOM: RANDOM, ENDINGS: ENDINGS,
+  armySize: armySize, minorOutcomes: minorOutcomes, EPILOGUES: EPILOGUES, VERSION: '1.7.1', LAST_TURN: LAST_TURN, STATS: STATS, ACTIONS: ACTIONS, HIST: HIST, RANDOM: RANDOM, ENDINGS: ENDINGS,
   DIFFS: DIFFS, RULERS: RULERS, forecast: forecast, untilSiege: untilSiege,
   rewind: rewind, rewindsLeft: rewindsLeft, canRewind: canRewind, omen: omen, councilOpen: councilOpen,
   SPEEDS: SPEEDS, lastTurn: lastTurn, H: H, P: P, urbanChance: urbanChance, dateOf: function (s) { return dateLabel(s.t, s.speed); },
@@ -3688,6 +3694,23 @@ function screen(inner) {
     '<div class="modal center">' + inner + '</div></div></div>';
 }
 
+// Флаги нарисованы кодом: эмодзи-флаги в Windows не показываются
+function flag(lang, cls) {
+  return '<svg class="flag ' + (cls || '') + '" viewBox="0 0 60 40" aria-hidden="true">' + (lang === 'ru'
+    ? '<path fill="#fff" d="M0 0h60v14H0z"/><path fill="#0039a6" d="M0 13.33h60v13.34H0z"/><path fill="#d52b1e" d="M0 26.67h60V40H0z"/>'
+    : '<path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/>' +
+      '<path fill="#c8102e" d="M0 0L30 20h-4.8L0 3.2zM60 0L30 20V16.8L55.2 0zM60 40L30 20h4.8L60 36.8zM0 40L30 20v3.2L4.8 40z"/>' +
+      '<path stroke="#fff" stroke-width="13.4" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/>') + '</svg>';
+}
+// Первый запуск: выбор языка. Подписи сразу на двух языках, поэтому без tx(…)
+function renderLang() {
+  app.innerHTML = screen(
+    '<div class="title-art">' + sceneSVG(TITLE_PICK) + '</div>' +
+    '<h2>Последние годы Константинополя</h2><p style="color:var(--gold);margin-top:-4px">The Last Years of Constantinople</p>' +
+    '<div class="kicker">Выберите язык · Choose your language</div>' +
+    '<div class="langs"><button class="lang" data-lang="ru" lang="ru">' + flag('ru') + 'Русский</button>' +
+    '<button class="lang" data-lang="en" lang="en">' + flag('en') + 'English</button></div>');
+}
 function renderTitle() {
   var saved = load();
   var canContinue = saved && saved.phase !== 'over' && saved.phase !== 'done';
@@ -3701,7 +3724,7 @@ function renderTitle() {
     '<button class="btn ' + (canContinue ? 'ghost' : '') + tx('" data-a="setup">Новая игра</button>','" data-a="setup">New Game</button>') +
     tx('<button class="btn ghost" data-a="help">Как играть</button>','<button class="btn ghost" data-a="help">How to Play</button>') +
     '<button class="btn ghost" data-a="hall">' + hallBtnLabel() + '</button>' +
-    tx('</div><div class="row"><button class="icon-btn" data-a="ach">🏆 Достижения ','</div><div class="row"><button class="icon-btn" data-a="ach">🏆 Achievements ') + achGot().length + '/' + ACHIEVEMENTS.length + tx('</button><button class="icon-btn" data-a="about">ℹ️ Об игре</button><button class="icon-btn" data-a="settings">⚙ Настройки</button><button class="icon-btn" data-a="lang">','</button><button class="icon-btn" data-a="about">ℹ️ About the Game</button><button class="icon-btn" data-a="settings">⚙ Settings</button><button class="icon-btn" data-a="lang">') + (SETTINGS.lang === 'en' ? '🌐 Русский' : '🌐 English') + '</button></div>'
+    tx('</div><div class="row"><button class="icon-btn" data-a="ach">🏆 Достижения ','</div><div class="row"><button class="icon-btn" data-a="ach">🏆 Achievements ') + achGot().length + '/' + ACHIEVEMENTS.length + tx('</button><button class="icon-btn" data-a="about">ℹ️ Об игре</button><button class="icon-btn" data-a="settings">⚙ Настройки</button><button class="icon-btn" data-a="lang">','</button><button class="icon-btn" data-a="about">ℹ️ About the Game</button><button class="icon-btn" data-a="settings">⚙ Settings</button><button class="icon-btn" data-a="lang">') + (SETTINGS.lang === 'en' ? flag('ru', 'flag-s') + 'Русский' : flag('en', 'flag-s') + 'English') + '</button></div>'
   ) + renderPopup();
 }
 
@@ -4141,7 +4164,7 @@ function renderPopup() {
   if (popup === 'settings') {
     var tv = Object.keys(TITLE_VARIANTS).map(function (k) { return '<button class="diff ' + (SETTINGS.title === k ? 'main' : '') + '" data-title="' + k + '"><span class="t">' + (SETTINGS.title === k ? '◉ ' : '○ ') + TITLE_VARIANTS[k] + '</span></button>'; }).join('');
     return tx('<div class="overlay"><div class="modal"><div class="kicker">Настройки</div><h2>⚙ Настройки</h2>','<div class="overlay"><div class="modal"><div class="kicker">Settings</div><h2>⚙ Settings</h2>') +
-      tx('<div class="lh"><span>ЯЗЫК</span></div><div class="tabs"><button class="tab ','<div class="lh"><span>LANGUAGE</span></div><div class="tabs"><button class="tab ') + (SETTINGS.lang !== 'en' ? 'on' : '') + '" data-lang="ru">Русский</button><button class="tab ' + (SETTINGS.lang === 'en' ? 'on' : '') + '" data-lang="en">English</button></div>' +
+      tx('<div class="lh"><span>ЯЗЫК</span></div><div class="tabs"><button class="tab ','<div class="lh"><span>LANGUAGE</span></div><div class="tabs"><button class="tab ') + (SETTINGS.lang !== 'en' ? 'on' : '') + '" data-lang="ru">' + flag('ru', 'flag-s') + 'Русский</button><button class="tab ' + (SETTINGS.lang === 'en' ? 'on' : '') + '" data-lang="en">' + flag('en', 'flag-s') + 'English</button></div>' +
       tx('<div class="lh"><span>ЗВУК</span></div><div class="row" style="justify-content:flex-start">','<div class="lh"><span>SOUND</span></div><div class="row" style="justify-content:flex-start">') +
       '<button class="btn ghost" data-a="sound">' + (Sound.isOn() ? tx('🔊 Звуки: включены','🔊 Sound effects: on') : tx('🔇 Звуки: выключены','🔇 Sound effects: off')) + '</button>' +
       (typeof Music !== 'undefined' ? '<button class="btn ghost" data-a="music">' + (SETTINGS.music ? tx('🎵 Музыка: включена','🎵 Music: on') : tx('🎵 Музыка: выключена','🎵 Music: off')) + '</button>' +
@@ -4158,6 +4181,7 @@ function renderPopup() {
       tx('<p><b style="color:var(--gold2);font-weight:normal">«Последние годы Константинополя»</b> — пошаговая историческая стратегия.</p>','<p><b style="color:var(--gold2);font-weight:normal">The Last Years of Constantinople</b> is a turn-based historical strategy game.</p>') +
       tx('<p>© 2026 Craiden_x. Все права защищены.<br>Идея, геймдизайн и историческая редактура — Craiden_x.<br>Код, тексты и иллюстрации созданы с помощью ИИ.</p>','<p>© 2026 Craiden_x. All rights reserved.<br>Concept, game design and historical editing – Craiden_x.<br>Code, text and illustrations created with the assistance of AI.</p>') +
       tx('<div class="lh" style="margin-top:12px"><span>ЧТО НОВОГО</span></div><ul>','<div class="lh" style="margin-top:12px"><span>WHAT\'S NEW</span></div><ul>') +
+      tx('<li><b>1.7.1</b> — выбор языка при первом запуске.</li>','<li><b>1.7.1</b> – language selection on first launch.</li>') +
       tx('<li><b>1.7.0</b> — полный перевод игры на английский: события, концовки, Исторический зал. Язык можно сменить посреди партии.</li>','<li><b>1.7.0</b> – complete English translation: events, endings and the History Hall. You can switch languages mid-game.</li>') +
       tx('<li><b>1.6.0</b> — новые портреты, сцены, фоны и гербы, музыка с живыми инструментами, полностью переписанные тексты событий и Исторического зала.</li>','<li><b>1.6.0</b> – new portraits, scenes, backgrounds and coats of arms, music with live instruments, fully rewritten event and History Hall texts.</li>') +
       tx('<li><b>1.5.0</b> — английский интерфейс (часть 1 перевода), плавная печать, ровные карточки указов, подсказки ресурсов поверх панелей.</li>','<li><b>1.5.0</b> – English interface (translation part 1), smooth text animation, aligned decree cards, resource tooltips above panels.</li>') +
@@ -4197,7 +4221,7 @@ function renderInner() {
   document.body.setAttribute('data-color', SETTINGS.color || 'purple');
   if (view === 'setup') return renderSetup();
   if (view === 'intro') return renderIntro();
-  if (view === 'title' || !S) return renderTitle();
+  if (view === 'title' || !S) return SETTINGS.langChosen ? renderTitle() : renderLang();
   renderGame();
 }
 
@@ -4262,7 +4286,7 @@ app.addEventListener('click', function (e) {
   if (!b || b.disabled) { Music.sync(); return; }
   var a = b.getAttribute('data-a');
   var before = S ? S.phase : null;
-  if (b.hasAttribute('data-lang')) { switchLang(b.getAttribute('data-lang')); return; }
+  if (b.hasAttribute('data-lang')) { SETTINGS.langChosen = true; saveSettings(); Sound.click(); if (b.getAttribute('data-lang') === LANG) render(); else switchLang(b.getAttribute('data-lang')); return; }
   if (b.hasAttribute('data-color')) { SETTINGS.color = b.getAttribute('data-color'); saveSettings(); Sound.select(); render(); return; }
   if (b.hasAttribute('data-bg')) { SETTINGS.bg = b.getAttribute('data-bg'); saveSettings(); Sound.click(); render(); return; }
   if (b.hasAttribute('data-track')) { SETTINGS.track = b.getAttribute('data-track'); SETTINGS.music = true; saveSettings(); render(); Music.sync(); return; }
