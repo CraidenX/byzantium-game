@@ -2471,108 +2471,216 @@ var Sound = (function () {
 // Мотивы трёх тем — оммаж музыке к фильму «Агония Византии» (1913), заново сыгранные синтезатором игры
 var MOTIFS = {"constantine":[[58,1],[63,1],[66,2],[67,1],[65,1],[60,2],[62,1],[64,1],[60,2],[65,1],[60,2],[62,1],[67,2],[63,1],[66,1],[62,2],[65,1],[60,2],[62,1],[67,1],[63,2],[65,1],[60,1],[62,1],[58,1],[57,2],[57,2],[57,1],[62,1],[65,2],[62,1],[65,4],[67,1],[65,1],[64,1],[67,1]],"ottomans":[[63,3],[62,1],[66,2],[63,2],[66,1],[63,4],[62,1],[66,1],[68,1],[63,1],[66,1],[63,2],[64,1],[62,1],[64,1],[62,4],[64,2],[62,2],[65,1],[62,4],[65,1],[62,2],[63,3],[62,1],[66,2],[70,2],[66,2],[63,1],[62,1],[62,2],[62,1],[66,1],[65,2],[63,1],[65,1],[66,2]],"mehmed":[[62,1],[67,1],[72,3],[74,2],[71,1],[68,2],[69,4],[72,2],[76,1],[71,2],[74,1],[70,1],[68,1],[69,4],[72,2],[76,2],[72,1],[73,1],[71,1],[72,1],[77,2],[71,1],[73,1],[67,2],[72,1],[71,1],[73,1],[71,1],[72,4],[73,1],[68,1],[67,2],[62,1],[58,1],[56,1],[57,2]]};
 var Music = (function () {
-  var ctx = null, master = null, wet = null, timer = null, theme = null, nextTime = 0, drones = [], gestured = false;
-  var THEMES = {
-    peace: { beat: 0.62, base: 146.83, scale: [0, 2, 3, 5, 7, 8, 10, 12, 14], drone: [73.42, 110], drum: false, rest: 0.25 },
-    drums: { beat: 0.42, base: 146.83, scale: [0, 1, 4, 5, 7, 8, 10, 12, 13], drone: [73.42, 77.78], drum: true, rest: 0.15 },
-    siege: { beat: 0.75, base: 146.83, scale: [-2, 0, 1, 4, 5, 7, 8, 11, 12], drone: [73.42, 110], drum: false, rest: 0.18, lament: true },
-    liturgy: { beat: 0.85, base: 130.81, scale: [0, 2, 4, 5, 7, 9, 11, 12, 14], drone: [65.41, 98], drum: false, rest: 0.3 },
-    morea: { beat: 0.5, base: 196, scale: [0, 2, 4, 7, 9, 12, 14, 16], drone: [98, 146.83], drum: false, rest: 0.2 },
-    constantine: { beat: 0.46, motif: 'constantine', drone: [73.42, 110], drum: false, rest: 0, bellLoop: true },
-    ottomans: { beat: 0.36, motif: 'ottomans', drone: [73.42, 77.78], drum: true, zurna: true, rest: 0 },
-    mehmed: { beat: 0.5, motif: 'mehmed', drone: [65.41, 73.42], drum: true, dark: true, rest: 0 },
-    festive: { beat: 0.26, base: 220, scale: [0, 2, 4, 5, 7, 9, 11, 12, 14], drone: [110, 164.81], drum: true, light: true, rest: 0.05, rhythm: [1, 1, 2, 1, 1, 2, 2, 1, 1, 1, 1, 2] },
-    march: { beat: 0.32, base: 196, scale: [0, 2, 4, 5, 7, 9, 10, 12, 14], drone: [98, 146.83], drum: true, snare: true, rest: 0.04, rhythm: [2, 1, 1, 2, 2, 1, 1, 1, 1, 4] },
-    heroic: { beat: 0.24, base: 146.83, scale: [0, 2, 3, 5, 7, 8, 10, 12, 14, 15], drone: [73.42, 110], drum: true, snare: true, brass: true, rest: 0.03, rhythm: [1, 1, 2, 1, 1, 2, 1, 1, 1, 1, 4], climb: true }
+  var ctx = null, master = null, send = null, bus = null, timer = null, theme = null, gestured = false, queue = [], qi = 0, passNo = 0, passAt = 0, noiseBuf = null, strings = {};
+  // Мелодии остальных тем: «ступень лада . длительность в долях»; четыре строки — запев, ответ, подъём, возвращение
+  var TUNES = {
+    peace: '4.2 5.1 4.1 3.2 2.1 3.1 4.3 2.1 1.2 0.2 4.2 5.1 6.1 7.3 6.1 5.1 4.1 3.1 2.1 1.2 0.2 7.2 8.1 7.1 6.2 5.1 6.1 7.3 5.1 4.4 3.1 4.1 5.2 4.1 3.1 2.2 1.1 2.1 3.1 1.1 0.4',
+    drums: '0.2 1.1 2.1 1.2 0.2 2.1 3.1 4.2 3.1 2.1 1.2 4.2 5.1 4.1 3.1 2.1 3.2 2.1 1.1 2.2 1.1 0.3 7.3 6.1 5.1 4.1 5.2 6.1 7.1 8.1 7.1 6.2 5.1 4.1 4.1 5.1 4.1 3.1 2.2 1.2 2.1 3.1 2.1 1.1 0.4',
+    siege: '5.3 6.1 5.2 4.2 3.2 4.1 3.1 2.4 5.2 6.1 7.1 8.4 7.2 6.1 5.1 6.4 8.3 7.1 6.2 5.2 6.1 5.1 4.1 3.1 4.4 3.2 4.1 3.1 2.2 3.1 2.1 1.1 0.1 1.6',
+    liturgy: '0.2 1.1 2.1 2.4 3.1 2.1 1.2 2.4 4.3 5.1 4.2 3.2 2.1 3.1 4.2 2.4 4.2 5.1 6.1 7.4 6.1 5.1 4.2 5.4 4.2 3.1 2.1 3.2 1.2 2.1 1.1 1.2 0.4',
+    morea: '4.1 3.1 2.1 3.1 4.2 5.2 4.1 3.1 2.1 1.1 2.4 5.1 6.1 5.1 4.1 3.2 4.2 5.1 4.1 3.1 2.1 0.4 5.2 7.1 6.1 5.2 4.1 5.1 6.2 5.1 4.1 3.4 2.1 3.1 4.1 2.1 3.2 1.2 2.1 1.1 2.1 1.1 0.4',
+    festive: '4.3 5.2 4.2 3.2 2.1 3.2 4.2 5.1 6.1 5.1 4.2 3.2 2.3 2.4 4.3 5.2 6.2 7.2 6.1 5.2 4.2 5.1 4.1 3.1 2.2 1.2 0.3 0.4 7.3 8.2 7.2 6.2 7.1 6.2 5.2 6.1 5.1 4.1 5.2 4.2 3.3 4.4 5.2 4.1 3.2 4.2 3.2 2.1 1.2 2.2 1.1 2.1 3.1 2.2 1.2 0.3 0.4',
+    march: '0.2 0.1 1.1 2.2 4.2 5.1 4.1 3.1 2.1 4.4 4.2 4.1 5.1 6.2 5.2 4.1 3.1 2.1 1.1 2.4 7.2 7.1 6.1 5.2 4.2 5.1 6.1 5.1 4.1 5.4 4.2 3.1 2.1 3.2 1.2 2.1 1.1 0.1 1.1 0.4',
+    heroic: '0.2 2.1 3.1 4.4 5.1 4.1 3.1 4.1 2.4 4.2 5.1 6.1 7.4 8.1 7.1 6.1 5.1 4.4 7.2 8.1 9.1 8.2 7.2 6.1 7.1 6.1 5.1 4.4 5.2 4.1 3.1 4.2 2.2 3.1 2.1 1.1 2.1 0.4'
   };
-  var deg = 0, rpos = 0, mpos = 0;
-  function snare(t, v) {
-    var len = Math.floor(ctx.sampleRate * 0.12), b = ctx.createBuffer(1, len, ctx.sampleRate), d = b.getChannelData(0);
-    for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
-    var src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-    src.buffer = b; f.type = 'highpass'; f.frequency.value = 1500; g.gain.value = v; src.connect(f); f.connect(g); g.connect(master._in); src.start(t);
-  }
+  // Аранжировка: каждый проход темы играет другой состав. lead — мелодия (инструмент и сдвиг в полутонах), ison — тянущийся бас хора,
+  // bass — уд, arp — перебор псалтири, sub — подголосок, perc — ритм (D — низкий удар, T — звонкий, t — тихий, z — бубенцы, S — малый барабан, K — литавра)
+  var THEMES = {
+    constantine: { beat: 0.46, motif: 1, bar: 4, open: 'bell', arr: [
+      { lead: [['ney', 0]], ison: 1, arp: 1, orn: .5 }, { lead: [['lyra', 0], ['oud', -12]], ison: 1, sub: 'lyra', perc: 'D...t.t.D.t.t...' },
+      { lead: [['choir', 0]], ison: 1, arp: 1, bell: 1 }, { lead: [['lyra', 0], ['ney', 12]], ison: 1, bass: 1, arp: 1, sub: 'choir', perc: 'D..tT.t.D.t.T.tt', orn: .4 }] },
+    ottomans: { beat: 0.36, motif: 1, bar: 4, arr: [
+      { lead: [['zurna', 0]], ison: 1, perc: 'D.TtD.T.', orn: .5 }, { lead: [['oud', 0], ['ney', 12]], ison: 1, perc: 'D..tT.t.', bass: 1, orn: .3 },
+      { lead: [['zurna', 0], ['zurna', 12]], ison: 1, bass: 1, perc: 'DzTtDtTz', orn: .6 }, { lead: [['oud', 0]], sub: 'ney', ison: 1, perc: 'D...T...' }] },
+    mehmed: { beat: 0.5, motif: 1, bar: 4, low: 1, arr: [
+      { lead: [['lyra', -12]], ison: 1, perc: 'K.......K..k....' }, { lead: [['brass', -12], ['lyra', 0]], ison: 1, bass: 1, perc: 'K..kD.t.K.k.D.tt' },
+      { lead: [['ney', 0]], ison: 1, arp: 1, sub: 'lyra', orn: .5, perc: 'D.......t...D...' }, { lead: [['brass', -12], ['zurna', 0]], sub: 'choir', ison: 1, bass: 1, perc: 'K.ktD.tkK.ktDtTt' }] },
+    peace: { beat: 0.62, base: 50, scale: [0, 2, 3, 5, 7, 8, 10, 12, 14], bar: 4, arr: [
+      { lead: [['ney', 12]], ison: 1, orn: .4 }, { lead: [['choir', 0]], ison: 1, arp: 1 }, { lead: [['lyra', 12], ['oud', 0]], ison: 1, sub: 'ney', perc: 'D.....t.D...t...', orn: .3 }] },
+    drums: { beat: 0.42, base: 50, scale: [0, 1, 4, 5, 7, 8, 10, 12, 13], bar: 4, low: 1, arr: [
+      { lead: [['oud', 0]], ison: 1, perc: 'D.TtD.T.' }, { lead: [['zurna', 12], ['oud', 0]], ison: 1, bass: 1, perc: 'DtTtDDT.', orn: .5 }, { lead: [['lyra', 0], ['oud', 12]], ison: 1, bass: 1, perc: 'KtTtDkTz', orn: .3 }] },
+    siege: { beat: 0.75, base: 50, scale: [-2, 0, 1, 4, 5, 7, 8, 11, 12], bar: 4, open: 'bell', low: 1, arr: [
+      { lead: [['lyra', 0]], ison: 1, orn: .4 }, { lead: [['choir', 0]], sub: 'lyra', ison: 1, bell: 1 }, { lead: [['ney', 12], ['lyra', 0]], ison: 1, arp: 1, sub: 'choir', perc: 'K...............', orn: .5 }] },
+    liturgy: { beat: 0.85, base: 48, scale: [0, 2, 4, 5, 7, 9, 11, 12, 14], bar: 4, open: 'bell', low: 1, arr: [
+      { lead: [['choir', 0]], ison: 1 }, { lead: [['choir', 0], ['choir', 12]], sub: 'choir', ison: 1 }, { lead: [['choir', 12]], ison: 1, sub: 'choir', bell: 1, orn: .2 }] },
+    morea: { beat: 0.5, base: 55, scale: [0, 2, 4, 7, 9, 12, 14, 16], bar: 4, arr: [
+      { lead: [['ney', 12]], arp: 1, ison: 1, orn: .4 }, { lead: [['oud', 0], ['psaltery', 12]], bass: 1, perc: 'D..tT.t.' }, { lead: [['lyra', 0], ['ney', 12]], bass: 1, arp: 1, ison: 1, perc: 'D.ttT.tz', orn: .4 }] },
+    festive: { beat: 0.26, base: 57, scale: [0, 2, 4, 5, 7, 9, 11, 12, 14], bar: 7, arr: [
+      { lead: [['lyra', 0]], bass: 1, perc: 'D.t.t.T.t.T.t.' }, { lead: [['psaltery', 12], ['oud', 0]], bass: 1, ison: 1, perc: 'D.t.z.T.z.T.z.' }, { lead: [['ney', 12], ['lyra', 0]], bass: 1, arp: 1, ison: 1, perc: 'D.ttz.T.z.T.zz', orn: .3 }] },
+    march: { beat: 0.32, base: 55, scale: [0, 2, 4, 5, 7, 9, 10, 12, 14], bar: 4, arr: [
+      { lead: [['brass', 0]], ison: 1, perc: 'D.S.D.SS' }, { lead: [['zurna', 0], ['brass', -12]], bass: 1, perc: 'D.SsDsSs', orn: .2 }, { lead: [['brass', 0], ['choir', 0]], sub: 'brass', bass: 1, ison: 1, perc: 'K.SsK.SS' }] },
+    heroic: { beat: 0.24, base: 50, scale: [0, 2, 3, 5, 7, 8, 10, 12, 14, 15], bar: 4, low: 1, arr: [
+      { lead: [['brass', 0], ['lyra', 12]], ison: 1, bass: 1, perc: 'K...D.S.D.S.D.SS' }, { lead: [['lyra', 12], ['brass', 0]], sub: 'brass', bass: 1, perc: 'K.s.D.SsD.s.DsSS', ison: 1 }, { lead: [['choir', 0], ['choir', 12]], ison: 1, arp: 1, bass: 1, perc: 'K.......D.S.D.SS' }] }
+  };
+  function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  function rnd(seed) { var s = seed * 7919 + 17; return function () { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
   function setup() {
     ctx = Sound.context(); if (!ctx) return false;
-    master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
-    var conv = ctx.createConvolver(), len = ctx.sampleRate * 2.6, buf = ctx.createBuffer(2, len, ctx.sampleRate);
-    for (var c = 0; c < 2; c++) { var d = buf.getChannelData(c); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
-    conv.buffer = buf; wet = ctx.createGain(); wet.gain.value = 0.55; conv.connect(wet); wet.connect(master);
-    master._in = ctx.createGain(); master._in.connect(master); master._in.connect(conv);
+    master = ctx.createGain(); master.gain.value = 0;
+    var lim = ctx.createDynamicsCompressor(); lim.threshold.value = -16; lim.ratio.value = 5; lim.attack.value = 0.005; lim.release.value = 0.2;
+    var mk = ctx.createGain(); mk.gain.value = 1.3; lim.connect(mk); mk.connect(master); master.connect(ctx.destination);
+    var sr = ctx.sampleRate, len = Math.floor(sr * 2.8), buf = ctx.createBuffer(2, len, sr), i, d;
+    // отзвук каменного храма: ранние отражения и хвост, который постепенно темнеет
+    for (var c = 0; c < 2; c++) { d = buf.getChannelData(c); var lp = 0; for (i = 0; i < len; i++) { var x = i / len, k = 0.75 - 0.62 * x; lp += k * ((Math.random() * 2 - 1) - lp); d[i] = i < sr * 0.018 ? 0 : lp * Math.pow(1 - x, 3.2); }
+      [0.021, 0.034, 0.049, 0.071].forEach(function (t, n) { d[Math.floor(sr * (t + c * 0.004))] += 0.9 / (n + 1.5); }); }
+    var conv = ctx.createConvolver(); conv.buffer = buf; send = ctx.createGain(); send.gain.value = 0.5; send.connect(conv); conv.connect(lim);
+    master._in = lim;
+    noiseBuf = ctx.createBuffer(1, sr, sr); d = noiseBuf.getChannelData(0); for (i = 0; i < sr; i++) d[i] = Math.random() * 2 - 1;
     return true;
   }
-  function note(freq, t, dur, vol, type) {
-    var o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain();
-    o.type = type || 'triangle'; o.frequency.value = freq; o2.type = 'sine'; o2.frequency.value = freq * 2;
-    lfo.frequency.value = 5; lg.gain.value = freq * 0.006; lfo.connect(lg); lg.connect(o.frequency);
-    var g2 = ctx.createGain(); g2.gain.value = 0.25; o2.connect(g2); g2.connect(g); o.connect(g);
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.09);
-    g.gain.setValueAtTime(vol, t + dur * 0.7); g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.25);
-    g.connect(master._in);
-    [o, o2, lfo].forEach(function (x) { x.start(t); x.stop(t + dur + 0.3); });
+  // ---- инструменты ----
+  function filt(type, f, q, gain) { var b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; if (q) b.Q.value = q; if (gain) b.gain.value = gain; return b; }
+  function out(pan) { var g = ctx.createGain(); if (ctx.createStereoPanner && pan) { var p = ctx.createStereoPanner(); p.pan.value = pan; g.connect(p); p.connect(bus); } else g.connect(bus); return g; }
+  function osc(type, f, t, end, to) { var o = ctx.createOscillator(); o.type = type; o.frequency.value = f; o.connect(to); o.start(t); o.stop(end); return o; }
+  function gain(v, to) { var g = ctx.createGain(); g.gain.value = v; g.connect(to); return g; }
+  function env(g, t, a, v, dur, r) { g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.setTargetAtTime(v * 0.75, t + a, 0.25); g.gain.setTargetAtTime(0.0001, t + Math.max(a, dur), r / 3); return t + Math.max(a, dur) + r * 1.8; }
+  function hiss(t, end, to) { var s = ctx.createBufferSource(); s.buffer = noiseBuf; s.loop = true; s.connect(to); s.start(t, Math.random() * 0.5); s.stop(end); }
+  function vibrato(oscs, f, t, end, rate, depth, delay) { var l = ctx.createOscillator(), g = ctx.createGain(); l.frequency.value = rate; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0, t + delay); g.gain.linearRampToValueAtTime(f * depth, t + delay + 0.25); l.connect(g); oscs.forEach(function (o) { g.connect(o.frequency); }); l.start(t); l.stop(end); }
+  // Щипковая струна по Карплусу — Стронгу: считается один раз на высоту и хранится
+  function string(m, bright) {
+    var key = m + (bright ? 'b' : 'd'); if (strings[key]) return strings[key];
+    var sr = ctx.sampleRate, f = hz(m), P = sr / f - 0.5, N = Math.floor(P), fr = P - N, len = Math.floor(sr * (bright ? 2.2 : 1.6)), b = ctx.createBuffer(1, len, sr), d = b.getChannelData(0), y = new Float32Array(len), lp = 0, i;
+    var pick = Math.floor(N * (bright ? 0.13 : 0.23)), ex = new Float32Array(N + 1);
+    for (i = 0; i <= N; i++) { lp += (bright ? 0.8 : 0.34) * ((Math.random() * 2 - 1) - lp); ex[i] = lp; }
+    var damp = Math.pow(0.001, 1 / (f * (bright ? 2.6 : 1.5)));
+    for (i = 0; i < len; i++) { var e = i <= N ? ex[i] - (i >= pick ? ex[i - pick] : 0) : 0, a = i > N ? y[i - N] : 0, a1 = i > N + 1 ? y[i - N - 1] : 0, a2 = i > N + 2 ? y[i - N - 2] : 0, u = a * (1 - fr) + a1 * fr, w = a1 * (1 - fr) + a2 * fr; y[i] = e + damp * (u + w) / 2; }
+    var mx = 0.001; for (i = 0; i < len; i++) mx = Math.max(mx, Math.abs(y[i]));
+    for (i = 0; i < len; i++) d[i] = y[i] / mx * Math.min(1, (len - i) / (sr * 0.1));
+    return (strings[key] = b);
   }
-  function bellAt(t, f) {
-    [1, 2.4, 3].forEach(function (m, i) {
-      var o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = f * m;
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime([0.05, 0.02, 0.01][i], t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 3);
-      o.connect(g); g.connect(master._in); o.start(t); o.stop(t + 3.1);
+  function pluck(t, m, dur, v, bright, pan) {
+    [0, bright ? 5 : 3].forEach(function (cents, i) {
+      var s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = string(m, bright); s.playbackRate.value = Math.pow(2, cents / 1200);
+      g.gain.setValueAtTime(v * (i ? 0.6 : 1), t); g.gain.setTargetAtTime(0.0001, t + Math.max(dur, 0.25) + (bright ? 0.7 : 0.25), 0.18);
+      s.connect(g); if (bright) g.connect(out(pan)); else { var body = filt('peaking', 210, 1.2, 6); g.connect(body); body.connect(out(pan)); } s.start(t + i * 0.006);
     });
   }
-  function drum(t, v) {
-    var o = ctx.createOscillator(), g = ctx.createGain();
-    o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.3);
-    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
-    o.connect(g); g.connect(master._in); o.start(t); o.stop(t + 0.45);
+  var INS = {
+    oud: function (t, m, dur, v) { pluck(t, m, dur, v * 2.6, false, -0.25); },
+    psaltery: function (t, m, dur, v) { pluck(t, m, dur, v * 2, true, 0.35); },
+    ney: function (t, m, dur, v) {
+      var f = hz(m), g = out(0.15), end = env(g, t, 0.07, v * 0.85, dur, 0.22), o = osc('sine', f, t, end, g), o2 = osc('triangle', f, t, end, gain(0.35, g)), o3 = osc('sine', f * 2, t, end, gain(0.14, g));
+      [o, o2].forEach(function (x) { x.frequency.setValueAtTime(f * 0.972, t); x.frequency.exponentialRampToValueAtTime(f, t + 0.08); });
+      var bp = filt('bandpass', f * 2, 3); bp.connect(gain(0.34, g)); hiss(t, end, bp);   // дыхание
+      vibrato([o, o2, o3], f, t, end, 5.1, 0.007, Math.min(0.35, dur * 0.4));
+    },
+    lyra: function (t, m, dur, v) {
+      var f = hz(m), g = out(-0.12), end = env(g, t, 0.09, v * 1.9, dur, 0.24), lp = filt('lowpass', Math.min(5200, f * 6 + 700), 0.6), pk = filt('peaking', 950, 1.4, 6), pk2 = filt('peaking', 2700, 2, 4);
+      lp.connect(pk); pk.connect(pk2); pk2.connect(g);
+      var o = osc('sawtooth', f, t, end, gain(0.5, lp)), o2 = osc('sawtooth', f * 1.0035, t, end, gain(0.4, lp));
+      vibrato([o, o2], f, t, end, 5.6, 0.006, Math.min(0.22, dur * 0.35)); var bow = filt('bandpass', 3400, 0.8); bow.connect(gain(0.035, g)); hiss(t, end, bow);
+    },
+    zurna: function (t, m, dur, v) {
+      var f = hz(m), g = out(0.1), end = env(g, t, 0.025, v * 2, dur, 0.09), mix = ctx.createGain(), a = filt('peaking', 1250, 2.4, 11), b = filt('peaking', 2900, 3, 9), hp = filt('highpass', 420), lp = filt('lowpass', 5600);
+      mix.gain.value = 0.36; mix.connect(hp); hp.connect(a); a.connect(b); b.connect(lp); lp.connect(g);
+      var o = osc('sawtooth', f, t, end, gain(0.5, mix)), o2 = osc('square', f * 1.002, t, end, gain(0.22, mix));
+      [o, o2].forEach(function (x) { x.frequency.setValueAtTime(f * 0.965, t); x.frequency.exponentialRampToValueAtTime(f, t + 0.05); }); vibrato([o, o2], f, t, end, 6.2, 0.009, 0.16);
+    },
+    // мужской хор: несколько расстроенных голосов через форманты «а»
+    choir: function (t, m, dur, v) {
+      var f = hz(m), g = out(0), end = env(g, t, Math.min(0.28, dur * 0.35), v * 3.4, dur, 0.55), src = ctx.createGain(); src.gain.value = 0.3;
+      [[f > 330 ? 850 : 620, 5, 1], [1150, 7, 0.5], [2600, 9, 0.2]].forEach(function (F) { var b = filt('bandpass', F[0], F[1]); src.connect(b); b.connect(gain(F[2] * 1.6, g)); }); var warm = filt('lowpass', f * 1.6, 0.5); src.connect(warm); warm.connect(gain(0.55, g));
+      var os = [-7, 0, 6].map(function (c) { return osc('sawtooth', f * Math.pow(2, c / 1200), t, end, src); }); vibrato(os, f, t, end, 4.7, 0.0045, 0.3);
+    },
+    brass: function (t, m, dur, v) {
+      var f = hz(m), g = out(-0.2), end = env(g, t, 0.05, v * 2, dur, 0.16), lp = filt('lowpass', f * 2, 0.9); lp.connect(g);
+      lp.frequency.setValueAtTime(f * 1.5, t); lp.frequency.linearRampToValueAtTime(Math.min(4200, f * 7), t + 0.09); lp.frequency.setTargetAtTime(f * 3.6, t + 0.1, 0.2);
+      var o = osc('sawtooth', f, t, end, gain(0.42, lp)), o2 = osc('sawtooth', f * 0.996, t, end, gain(0.34, lp)); vibrato([o, o2], f, t, end, 5, 0.003, 0.3);
+    },
+    bell: function (t, m, dur, v) { var f = hz(m); [[0.5, 0.5, 5], [1, 1, 3.6], [1.19, 0.55, 2.8], [1.5, 0.3, 2.2], [2, 0.6, 2], [2.74, 0.28, 1.2], [3.76, 0.16, 0.7]].forEach(function (p) { var g = out(0.2); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v * p[1], t + 0.006); g.gain.setTargetAtTime(0.0001, t + 0.01, p[2] / 4); osc('sine', f * p[0], t, t + p[2] * 1.5, g); }); }
+  };
+  function skin(t, f0, f1, v, dec, pan) { var g = out(pan); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 0.004); g.gain.setTargetAtTime(0.0001, t + 0.01, dec / 4); var o = osc('sine', f0, t, t + dec * 1.6, g); o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + 0.09); }
+  function slap(t, type, f, q, v, dec, pan) { var g = out(pan), b = filt(type, f, q); b.connect(g); g.gain.setValueAtTime(v, t); g.gain.setTargetAtTime(0.0001, t, dec / 4); hiss(t, t + dec * 1.6, b); }
+  var PERC = {
+    D: function (t, v) { skin(t, 135, 62, 0.19 * v, 0.5, 0); slap(t, 'lowpass', 700, 0.7, 0.12 * v, 0.06, 0); },
+    T: function (t, v) { skin(t, 410, 330, 0.07 * v, 0.12, 0.25); slap(t, 'bandpass', 2300, 1.4, 0.26 * v, 0.1, 0.25); },
+    t: function (t, v) { slap(t, 'bandpass', 2700, 1.6, 0.13 * v, 0.07, -0.25); },
+    z: function (t, v) { slap(t, 'highpass', 7200, 0.8, 0.07 * v, 0.13, 0.3); slap(t, 'bandpass', 5200, 9, 0.12 * v, 0.2, 0.3); },
+    S: function (t, v) { slap(t, 'highpass', 1500, 0.7, 0.13 * v, 0.17, 0.1); skin(t, 220, 180, 0.08 * v, 0.1, 0.1); },
+    s: function (t, v) { slap(t, 'highpass', 1900, 0.7, 0.05 * v, 0.09, 0.1); },
+    K: function (t, v) { skin(t, 92, 73, 0.21 * v, 1.3, -0.1); slap(t, 'lowpass', 420, 0.7, 0.16 * v, 0.12, -0.1); },
+    k: function (t, v) { skin(t, 122, 110, 0.12 * v, 0.7, -0.1); }
+  };
+  // ---- сочинение прохода: из мотива получается список событий [доля, функция] ----
+  var CONS = [3, -3, 0, 1.4, 1.2, 1.2, -2, 2.2, 1, 1, 0, -2];
+  function melody(name) {
+    if (THEMES[name].motif) return MOTIFS[name];
+    var th = THEMES[name]; return TUNES[name].split(' ').map(function (x) { x = x.split('.'); return [th.base + th.scale[+x[0]], +x[1]]; });
   }
-  function startDrone(th) {
-    drones.forEach(function (d) { try { d.g.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.6); d.o.stop(ctx.currentTime + 3); } catch (e) {} });
-    drones = th.drone.map(function (f, i) {
-      var o = ctx.createOscillator(), g = ctx.createGain(); o.type = i ? 'sine' : 'triangle'; o.frequency.value = f;
-      g.gain.value = 0.0001; g.gain.setTargetAtTime(i ? 0.035 : 0.05, ctx.currentTime, 1.5);
-      o.connect(g); g.connect(master._in); o.start(); return { o: o, g: g };
+  function compose(name, n) {
+    var th = THEMES[name], M = melody(name), A = th.arr[n % th.arr.length], R = rnd(n + 3), ev = [], pos = 0, total = 0, pcs = {}, i;
+    M.forEach(function (x) { total += x[1]; pcs[x[0] % 12] = (pcs[x[0] % 12] || 0) + x[1]; });
+    var bars = Math.ceil(total / th.bar), len = bars * th.bar, scale = Object.keys(pcs).map(Number).sort(function (a, b) { return a - b; });
+    var inScale = function (m) { return pcs[((m % 12) + 12) % 12] > 0; }, up = function (m) { var k = m + 1; while (!inScale(k)) k++; return k; };
+    var add = function (b, ins, m, d, v) { ev.push([b, function (t) { INS[ins](t, m, d * th.beat, v); }]); };
+    var swell = function (b) { return 0.82 + 0.26 * Math.sin(Math.PI * b / len); };
+    // мелодия: ноты мотива не меняются, вокруг них — форшлаги и морденты
+    var timeline = [];
+    M.forEach(function (x) {
+      var b = pos, d = x[1], strong = b % th.bar === 0 ? 1.1 : 1, u = up(x[0]), r = R();
+      A.lead.forEach(function (L, li) {
+        var m = x[0] + L[1], v = (li ? 0.034 : 0.056) * swell(b) * strong, hold = L[0] === 'choir' || L[0] === 'lyra' ? d * 0.98 : d * 0.9, bb = b + (li ? 0.03 : 0);
+        if (!li && A.orn && d >= 2 && r < A.orn) { var q = 0.09 / th.beat; add(bb, L[0], m, q, v * 0.8); add(bb + q, L[0], u + L[1], q, v * 0.7); add(bb + 2 * q, L[0], m, hold - 2 * q, v); }
+        else if (!li && A.orn && b > 0 && r > 1 - A.orn * 0.5) { var gq = 0.07 / th.beat; add(bb, L[0], u + L[1], gq, v * 0.6); add(bb + gq, L[0], m, hold - gq, v); }
+        else if (L[0] === 'oud' && d >= 3) { for (var k = 0; k < d * 2; k++) add(bb + k / 2, 'oud', m, 0.5, v * (k ? 0.6 : 1)); }   // длинная нота на уде — тремоло
+        else add(bb, L[0], m, hold, v);
+      });
+      timeline.push([pos, pos + d, x[0]]); pos += d;
     });
+    // исон: на каждый такт выбирается опорный тон, который лучше всего звучит с мелодией
+    var roots = [], prev = null, last = M[M.length - 1][0] % 12, cands = scale.slice().sort(function (a, b) { return pcs[b] - pcs[a]; }).slice(0, 5); if (cands.indexOf(last) < 0) cands.push(last);
+    for (i = 0; i < bars; i++) {
+      var a = i * th.bar, z = a + th.bar, best = null, bs = -1e9;
+      cands.forEach(function (c) {
+        var s = c === prev ? 1.6 : 0; if (i === bars - 1 && c === last) s += 6;
+        timeline.forEach(function (n) { var o = Math.min(z, n[1]) - Math.max(a, n[0]); if (o > 0) s += o * CONS[((n[2] - c) % 12 + 12) % 12]; }); if (s > bs) { bs = s; best = c; }
+      }); roots.push(best); prev = best;
+    }
+    var lowOf = function (pc) { var m = 36 + pc; while (m < (th.low ? 38 : 43)) m += 12; return m > (th.low ? 49 : 54) ? m - 12 : m; };
+    var fifthOk = roots.map(function (r, i) { var bad = 0; timeline.forEach(function (n) { if (n[0] < (i + 1) * th.bar && n[1] > i * th.bar && CONS[((n[2] - r - 7) % 12 + 12) % 12] < -1) bad += Math.min(n[1], (i + 1) * th.bar) - Math.max(n[0], i * th.bar); }); return bad < 1.5; });
+    if (A.ison) for (i = 0; i < bars;) { var j = i; while (j < bars && roots[j] === roots[i] && fifthOk[j] === fifthOk[i] && j - i < 4) j++; var lm = lowOf(roots[i]), L = (j - i) * th.bar; add(i * th.bar, 'choir', lm, L * 1.02, 0.036); add(i * th.bar, 'choir', lm + (fifthOk[i] ? 7 : 12), L * 1.02, 0.02); i = j; }
+    var sp = null;
+    roots.forEach(function (r, i) {
+      var b0 = i * th.bar, lm = lowOf(r), five = fifthOk[i] ? 7 : 12, slow = th.beat > 0.55;
+      if (A.bass) (th.bar === 7 ? [[0, 0], [3, five], [5, 12]] : [[0, 0], [1.5, five], [2, 12], [3, five]]).forEach(function (p) { add(b0 + p[0], 'oud', lm + p[1], 1, p[0] ? 0.03 : 0.042); });
+      if (A.arp) { var pat = th.bar === 7 ? [0, five, 12, 24, 12, 12 + five, 12] : [0, five, 12, 12 + five, 24, 12 + five, 12, five], st = th.bar / pat.length; pat.forEach(function (p, k) { if (slow && k % 2 && R() < 0.35) return; add(b0 + k * st, 'psaltery', lm + 12 + p, st, (k ? 0.02 : 0.028) * (0.85 + R() * 0.3)); }); }
+      if (A.bell && i % 4 === 0) add(b0, 'bell', lm + 24, 4, 0.028);
+      // подголосок: длинные ноты ниже мелодии, движется плавно
+      if (A.sub) {
+        var bs = -1e9, bm = null, a = b0, z = b0 + th.bar, lo = 200; timeline.forEach(function (n) { if (n[0] < z && n[1] > a) lo = Math.min(lo, n[2]); });
+        for (var m = lo - 14; m <= lo - 2; m++) { if (!inScale(m)) continue; var s = -Math.abs(m - (sp || lo - 7)) * 0.35 + CONS[((m - r) % 12 + 12) % 12] * 1.5; timeline.forEach(function (n) { var o = Math.min(z, n[1]) - Math.max(a, n[0]); if (o > 0) s += o * CONS[((n[2] - m) % 12 + 12) % 12] * 0.8; }); if (m === sp) s -= 0.6; if (s > bs) { bs = s; bm = m; } }
+        sp = bm; if (bm) add(b0 + (i ? 0 : 0.5), A.sub, bm, th.bar * 0.96, 0.026);
+      }
+    });
+    if (A.perc) for (i = 0; i < len * 2; i++) { var c = A.perc.charAt(i % A.perc.length); if (i >= len * 2 - 4 && th.beat < 0.55) c = 'tTtT'.charAt(i - len * 2 + 4); if (PERC[c]) (function (c, v) { ev.push([i / 2, function (t) { PERC[c](t, v); }]); })(c, (0.8 + R() * 0.3) * (th.beat < 0.3 ? 0.75 : 0.95)); }
+    if (th.open === 'bell' && n % th.arr.length === 0) add(0, 'bell', 62, 4, 0.045);
+    ev.sort(function (a, b) { return a[0] - b[0]; });
+    return { ev: ev, beats: len + (th.beat > 0.4 ? th.bar / 2 : 0), beat: th.beat };   // дыхание между проходами
   }
   function tick() {
     if (!theme) return;
-    var th = THEMES[theme];
-    while (nextTime < ctx.currentTime + 0.4) {
-      if (th.motif) {
-        var M = MOTIFS[th.motif], st = M[mpos % M.length]; mpos++;
-        var fm = 440 * Math.pow(2, (st[0] - 69) / 12), dm = st[1] * th.beat;
-        if (th.bellLoop && mpos % M.length === 1) bellAt(nextTime, 293.66);
-        note(fm, nextTime, dm, 0.05, th.zurna ? 'sawtooth' : 'triangle');
-        note(fm / 2, nextTime, dm, th.dark ? 0.035 : 0.02, 'sine');
-        if (th.zurna) note(fm * 2, nextTime, dm, 0.012, 'square');
-        if (th.drum) { drum(nextTime, th.dark ? 0.3 : 0.2); if (st[1] > 1) drum(nextTime + th.beat, 0.1); }
-        if (mpos % M.length === 0) nextTime += th.beat * 2;          // дыхание между повторами
-        nextTime += dm; continue;
+    var now = ctx.currentTime, ahead = document.hidden ? 1.6 : 0.6;
+    while (true) {
+      if (!queue.ev || qi >= queue.ev.length) {
+        var next = queue.ev ? passAt + queue.beats * queue.beat : passAt;
+        if (next > now + ahead) return;
+        passAt = Math.max(next, now + 0.05); queue = compose(theme, passNo++); qi = 0;
       }
-      var beats = th.rhythm ? th.rhythm[(rpos++) % th.rhythm.length] : [1, 1, 1, 2, 2, 3][Math.floor(Math.random() * 6)], dur = beats * th.beat;
-      if (Math.random() < th.rest) { nextTime += th.beat; continue; }
-      deg = Math.max(0, Math.min(th.scale.length - 1, deg + (th.climb && Math.random() < 0.55 ? 1 : 0) + [-2, -1, -1, 1, 1, 2, 0][Math.floor(Math.random() * 7)]));
-      if (th.climb && deg >= th.scale.length - 1 && Math.random() < 0.5) deg = 2;
-      if (Math.random() < 0.12) deg = Math.random() < 0.5 ? 0 : 4;          // возврат к опорным ступеням
-      var f = th.base * Math.pow(2, th.scale[deg] / 12);
-      note(f, nextTime, Math.max(dur, th.beat * 0.9), th.light ? 0.04 : 0.045, (theme === 'drums' || th.brass) ? 'sawtooth' : 'triangle');
-      if (th.brass) note(f * 1.5, nextTime, dur, 0.018, 'sawtooth');
-      if (th.light && Math.random() < 0.3) note(f * 2, nextTime + th.beat / 2, th.beat, 0.02, 'sine');
-      if (th.snare && (rpos % 2 === 0)) snare(nextTime + th.beat * 0.5, 0.05);
-      if (th.lament) {
-        if (Math.random() < 0.35) note(f / 2, nextTime + th.beat * 0.5, dur, 0.03, 'sine');   // второй голос отвечает октавой ниже
-        if (deg === 0 && beats > 1 && Math.random() < 0.5) bellAt(nextTime, 293.66);          // далёкий колокол на опорной ноте
-        if (Math.random() < 0.08) { nextTime += dur + th.beat * 2; deg = 4; continue; }        // скорбная пауза
-      }
-      if (th.drum) { drum(nextTime, th.light ? 0.14 : 0.25); if (beats > 1) drum(nextTime + th.beat * (th.rhythm ? 1 : 0.5), 0.12); }
-      nextTime += dur;
+      var t = passAt + queue.ev[qi][0] * queue.beat;
+      if (t > now + ahead) return;
+      if (t < now - 0.05) { passAt += now + 0.05 - t; t = now + 0.05; }          // вкладка спала — продолжаем с того же места, а не играем всё разом
+      queue.ev[qi++][1](Math.max(now, t + (Math.random() - 0.5) * 0.012));
     }
   }
   function play(name) {
     if (theme === name) return;
     if (!ctx && !setup()) return;
     theme = name;
-    if (!name) { master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.8); drones.forEach(function (d) { try { d.g.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.6); d.o.stop(ctx.currentTime + 3); } catch (e) {} }); drones = []; return; }
-    master.gain.setTargetAtTime(SETTINGS.volume * 0.9, ctx.currentTime, 1.2);
-    startDrone(THEMES[name]); deg = 0; mpos = 0; nextTime = ctx.currentTime + 0.3;
+    if (bus) { var old = bus; old.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.5); setTimeout(function () { old.disconnect(); }, 6000); bus = null; }
+    if (!name) { master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.8); if (timer) { clearInterval(timer); timer = null; } return; }
+    bus = ctx.createGain(); bus.gain.value = 1; bus.connect(master._in); bus.connect(send);
+    master.gain.setTargetAtTime(SETTINGS.volume * 0.9, ctx.currentTime, 0.8);
+    queue = []; qi = 0; passNo = 0; passAt = ctx.currentTime + 0.3;
     if (!timer) timer = setInterval(tick, 120);
   }
   return {
@@ -3265,12 +3373,12 @@ function portraitBg(kind, g) {
   return '<g clip-path="url(#' + id + ')">' + inner() + '</g><path d="' + d + '" fill="none" stroke="' + SC.dark + '" stroke-width="5"/><path d="' + d + '" fill="none" stroke="' + g + '" stroke-width="2.4"/>' + line(d, SC.light, .7, '.8') +
     (ogee ? [[12, 12], [108, 12]].map(function (c) { return '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="5" fill="#8a2226" stroke="' + g + '" stroke-width=".8"/><circle cx="' + c[0] + '" cy="' + c[1] + '" r="1.6" fill="' + g + '"/>'; }).join('') : [[1, 9, 9], [-1, 111, 9]].map(function (c) { return '<g transform="translate(' + c[1] + ' ' + c[2] + ') scale(' + c[0] + ' 1)">' + line('M-3 14 Q-3 -3 14 -3 M0 10 q9 -1 9 -9 q-5 -3 -7 1 q-1 4 3 4', g, 1) + '</g>'; }).join(''));
 }
-function moodFace(m, skin, hl, d, brow, fem) {
+function moodFace(m, skin, hl, d, brow, fem, young) {
   m = m || 'calm';
   var B = { calm: ['M44.6 47.4 Q50 43.6 57 46.8', 'M63 46.8 Q70 43.6 75.4 47.4'], stern: ['M44.6 46 Q51 45.4 57.5 49.2', 'M62.5 49.2 Q69 45.4 75.4 46'],
     weary: ['M44.4 49.4 Q50 45.4 57 45.4', 'M63 45.4 Q70 45.4 75.6 49.4'], proud: ['M44.6 46.4 Q50.5 41.4 57 45.2', 'M63 45.2 Q69.5 41.4 75.4 46.4'],
     kind: ['M44.6 47.8 Q50.5 44.4 57 46.2', 'M63 46.2 Q69.5 44.4 75.4 47.8'], fierce: ['M44 44.6 Q51 46 58 50.8', 'M62 50.8 Q69 46 76 44.6'] }[m];
-  var lid = { calm: .35, stern: .5, weary: .62, proud: .55, kind: .3, fierce: .1 }[m], out = '';
+  var lid = { calm: .35, stern: .5, weary: .62, proud: .55, kind: .3, fierce: .1 }[m], out = ''; if (young) lid *= .45;
   // глазницы
   out += '<ellipse cx="51.5" cy="51.5" rx="6.4" ry="4.4" fill="#4a2018" opacity=".2"/><ellipse cx="68.5" cy="51.5" rx="6.4" ry="4.4" fill="#4a2018" opacity=".26"/>';
   [51.5, 68.5].forEach(function (x, i) {
@@ -3281,30 +3389,58 @@ function moodFace(m, skin, hl, d, brow, fem) {
     out += line('M' + (x - 3.6) + ' 56.6 Q' + x + ' ' + (m === 'weary' ? 59 : 58) + ' ' + (x + 3.6) + ' 56.4', '#7a4630', m === 'weary' ? 1 : .7, '.5');
     if (fem) out += line(i ? 'M73 52.6 l2.4 -1.6' : 'M47 52.6 l-2.4 -1.6', d, 1);
   });
-  B.forEach(function (b) { out += line(b, brow || hl, fem ? 1.5 : 2.7) + (fem ? '' : line(b, hl, .8, '.6')); });
+  B.forEach(function (b) { out += line(b, brow || hl, fem ? 1.5 : young ? 2 : 2.7) + (fem ? '' : line(b, hl, .8, '.6')); });
   if (m === 'stern' || m === 'fierce') out += line('M58.4 45 q.6 2 .2 4 M61.6 45 q-.6 2 -.2 4', '#6a3a28', .9, '.7');
   return out;
 }
+// Кисть, сжимающая древко: четыре пальца, большой палец и манжета
+function fist(x, y, g) {
+  return '<g transform="translate(' + x + ' ' + y + ')"><path d="M-9 9 L9 9 L13 26 L-13 26 Z" fill="#3a1c44" stroke="' + SC.dark + '" stroke-width=".8"/><path d="M-9.6 8 h19.2 v4.6 h-19.2 z" fill="' + g + '" stroke="' + SC.dark + '" stroke-width=".7"/>' + rep(4, function (i) { return '<circle cx="' + (-6 + i * 4) + '" cy="10.3" r="1" fill="' + (i % 2 ? '#fff4d8' : '#a8243a') + '"/>'; }) +
+    '<path d="M-6 9 Q-9 0 -6 -8 H6 Q9 0 6 9 Z" fill="#b98560" stroke="#4a2418" stroke-width=".8"/>' + rep(4, function (i) { return '<rect x="' + [-7.4, -8, -7.8, -7][i] + '" y="' + n1(-8.6 + i * 4.2) + '" width="' + [14, 15, 14.6, 13][i] + '" height="4.4" rx="2.2" fill="#cf9e76" stroke="#4a2418" stroke-width=".7"/>'; }) +
+    '<path d="M7.6 4 Q9 -4 3 -7.4 Q-1 -8.6 -1.4 -5.8 Q2 -4.4 2.6 1 Z" fill="#d8aa82" stroke="#4a2418" stroke-width=".7"/></g>';
+}
 function portraitAcc(kind, g) {
-  var hand = function (x, y) { return '<path d="M' + (x - 7) + ' ' + (y + 12) + ' Q' + (x - 9) + ' ' + (y - 3) + ' ' + x + ' ' + (y - 5) + ' Q' + (x + 8) + ' ' + (y - 3) + ' ' + (x + 7) + ' ' + (y + 12) + ' Z" fill="#c0906a" stroke="#4a2418" stroke-width=".7"/>' + line('M' + (x - 5) + ' ' + y + ' h9 M' + (x - 5.5) + ' ' + (y + 3) + ' h9.5 M' + (x - 5) + ' ' + (y + 6) + ' h8', '#6a3a28', .8, '.7'); };
+  var K = SC.dark;
+  // длинный клинок: остриё у плеча выше уровня глаз, дол, гарда и навершие
+  var blade = function (w) { return '<path d="M' + -w + ' 0 L' + -w * .82 + ' -84 L0 -97 L' + w * .82 + ' -84 L' + w + ' 0 Z" fill="url(#steel)" stroke="' + K + '" stroke-width="1.3" stroke-linejoin="round"/><path d="M0 -94 L' + w * .8 + ' -84 L' + w * .96 + ' 0 H0 Z" fill="#2a3040" opacity=".28"/>' + line('M0 -2 V-66', '#2a3040', 1.5, '.7') + line('M' + -w * .62 + ' -4 L' + -w * .5 + ' -82', '#fff', .9, '.8'); };
   return {
-    scroll: function () { return '<g transform="rotate(-24 28 122)"><rect x="22" y="102" width="12" height="38" rx="3" fill="#ead9ae" stroke="#7a5a2a"/><ellipse cx="28" cy="103" rx="6" ry="2.6" fill="#c9b07a" stroke="#7a5a2a"/><path d="M22 118 h12 v4 h-12 z" fill="#a02a2a"/></g>' + hand(28, 129); },
-    book: function () { return '<g transform="rotate(-8 30 120)"><rect x="14" y="104" width="30" height="38" rx="2" fill="#6a1a24" stroke="' + g + '" stroke-width="1.4"/><path d="M29 110 v24 M21 118 h16" stroke="' + g + '" stroke-width="2.4"/><circle cx="18" cy="108" r="1.6" fill="' + g + '"/><circle cx="40" cy="108" r="1.6" fill="' + g + '"/></g>' + hand(42, 132); },
-    rose: function () { return line('M30 132 Q31 118 27 108', '#3c6a38', 1.8) + '<path d="M29 120 q7 -5 9 0 q-5 4 -9 0" fill="#3c6a38"/><circle cx="26" cy="103" r="6.4" fill="#c23a4a" stroke="#5a0e1a" stroke-width=".7"/>' + line('M22 103 q4 -6 8 -1 q-1 5 -5 3 q-1 -3 2 -3 M20.5 105 q5 6 11 0', '#5a0e1a', .8) + hand(30, 128); },
-    hammer: function () { return '<g transform="rotate(16 26 118)"><rect x="24" y="92" width="4.4" height="50" fill="url(#wood)" stroke="' + SC.dark + '" stroke-width=".6"/><path d="M14 86 h20 l5 5 l-5 6 h-20 z" fill="url(#steel)" stroke="' + SC.dark + '"/></g>' + hand(25, 127); },
-    sword: function () { return '<path d="M26 142 V96 l3 -8 l3 8 V142 z" fill="url(#steel)" stroke="' + SC.dark + '" stroke-width=".7" transform="translate(-4 -8)"/>' + line('M25 90 V132', '#fff', .7, '.6') + '<path d="M14 126 h22 v4 h-22 z" fill="' + g + '" stroke="' + SC.dark + '" stroke-width=".6"/>' + hand(25, 134); },
-    cross: function () { return line('M26 134 V90 M17 100 h18 M20.5 95 h11', SC.dark, 5.6) + line('M26 134 V90 M17 100 h18 M20.5 95 h11', g, 3.2) + '<circle cx="26" cy="100" r="2.2" fill="#a02a2a"/>' + hand(26, 128); },
-    sceptre: function () { return line('M27 140 V73 M18 82 h18', SC.dark, 6) + line('M27 140 V92', g, 3) + '<path d="M27 74 v18 M19 82 h16" stroke="' + g + '" stroke-width="4"/><circle cx="27" cy="82" r="2.6" fill="#a02a2a"/><circle cx="27" cy="93" r="3" fill="' + SC.light + '"/>' + hand(27, 128); },
-    fleece: function () { return rep(13, function (i) { var t = i / 12, x = 34 + t * 52, y = 104 + Math.sin(t * Math.PI) * 20; return '<circle cx="' + n1(x) + '" cy="' + n1(y) + '" r="2.5" fill="' + (i % 2 ? '#2a4a7a' : g) + '" stroke="' + SC.dark + '" stroke-width=".5"/>'; }) + '<path d="M54 128 q6 -4 12 0 l2 7 l-3 -1 l-1 5 l-4 -5 l-4 5 l-1 -5 l-3 1 z" fill="' + g + '" stroke="' + SC.dark + '" stroke-width=".6"/>'; },
-    chain: function () { return rep(11, function (i) { var t = i / 10, x = 36 + t * 48, y = 106 + Math.sin(t * Math.PI) * 20; return '<circle cx="' + n1(x) + '" cy="' + n1(y) + '" r="2.8" fill="none" stroke="' + g + '" stroke-width="1.5"/>'; }) + '<circle cx="60" cy="131" r="5" fill="' + g + '" stroke="' + SC.dark + '" stroke-width=".7"/><circle cx="60" cy="131" r="2" fill="#a02a2a"/>'; },
-    compass: function () { return '<g transform="rotate(-14 28 118)">' + line('M28 94 L18 126 M28 94 L38 126', '#d8b45a', 2.6) + line('M22 113 q6 4 12 0', '#d8b45a', 1.4) + '<circle cx="28" cy="93" r="3" fill="' + g + '" stroke="' + SC.dark + '" stroke-width=".6"/></g>' + hand(28, 129); },
-    bow: function () { return line('M18 84 Q40 98 30 118 Q26 128 34 142', '#8a5a30', 3.6) + line('M18 84 L34 142', '#efe6d4', .8) + hand(31, 124); },
-    axe: function () { return '<g transform="rotate(-10 26 116)"><rect x="24" y="84" width="4" height="58" fill="url(#wood)" stroke="' + SC.dark + '" stroke-width=".6"/><path d="M28 88 q12 -7 16 -3 q-4 12 1 19 q-8 1 -17 -6 z" fill="url(#steel)" stroke="' + SC.dark + '" stroke-width=".8"/></g>' + hand(25, 128); }
+    scroll: function () { return '<g transform="rotate(-20 26 112)"><rect x="19" y="84" width="14" height="54" fill="#ead9ae" stroke="#5a3a1a"/><path d="M19 84 h5 v54 h-5 z" fill="#b89a62" opacity=".5"/><path d="M17 82 h18 v4 h-18 z" fill="#8a5a30" stroke="' + K + '" stroke-width=".7"/><circle cx="26" cy="79" r="3" fill="' + g + '" stroke="' + K + '" stroke-width=".7"/>' + line('M26 92 h5 M26 96 h5 M26 100 h5', '#7a5a2a', .8) + '<path d="M19 104 h14 v3 h-14 z" fill="#a02a2a"/><circle cx="26" cy="106" r="3.6" fill="#b8323a" stroke="#5a0e1a" stroke-width=".7"/></g>' + fist(32, 124, g); },
+    book: function () { return '<g transform="rotate(-8 28 112)"><path d="M12 92 h33 v44 h-33 z" fill="#efe2c0" stroke="' + K + '"/>' + line('M44 95 v38 M42.6 95 v38', '#a08a5a', .7) + '<rect x="9" y="90" width="33" height="48" rx="2" fill="#7a1c28" stroke="' + K + '" stroke-width="1.2"/><rect x="11.5" y="92.5" width="28" height="43" rx="1" fill="none" stroke="' + g + '" stroke-width="1.4"/><path d="M25.5 97 v26 M17 107 h17" stroke="' + g + '" stroke-width="3.4"/><circle cx="25.5" cy="107" r="3" fill="#2a6a9a" stroke="' + g + '"/>' + [[14.6, 95.6], [36.4, 95.6], [14.6, 132], [36.4, 132]].map(function (c) { return '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="1.9" fill="#fff4d8" stroke="' + K + '" stroke-width=".4"/>'; }).join('') + '</g>' + fist(43, 127, g); },
+    rose: function () { return line('M27 122 Q30 104 24 88', K, 3.4) + line('M27 122 Q30 104 24 88', '#4a7a42', 2) + '<path d="M28 104 q9 -8 13 -2 q-6 7 -13 2 M27 98 q-9 -4 -11 2 q6 4 11 -2" fill="#4a7a42" stroke="' + K + '" stroke-width=".6"/><g transform="translate(23 80)"><path d="M-9 1 Q-11 -8 -3 -10 Q4 -13 9 -6 Q12 2 6 7 Q-2 12 -9 1 Z" fill="#c8364a" stroke="#4a0a16"/><path d="M-9 1 Q-3 8 6 7 Q-2 12 -9 1 Z" fill="#8a1a2c"/>' + line('M-5 -3 Q-2 -9 4 -6 Q7 -1 2 2 Q-3 3 -3 -1 Q-1 -4 2 -2 M-9 0 Q-5 6 3 5 Q9 3 9 -4', '#4a0a16', .9) + line('M-5 -7 q3 -2 6 -2', '#f0909a', 1.1) + '</g>' + fist(28, 124, g); },
+    hammer: function () { return '<g transform="rotate(-3 24 118)"><rect x="21.4" y="66" width="5.2" height="74" fill="url(#wood)" stroke="' + K + '"/><path d="M9 54 h25 l9 6 v5 l-9 6 h-25 z" fill="url(#steel)" stroke="' + K + '" stroke-width="1.3" stroke-linejoin="round"/><path d="M9 54 h5 v17 h-5 z" fill="#4a5262" stroke="' + K + '" stroke-width=".6"/>' + line('M15 56.5 h18', '#fff', 1, '.7') + '<path d="M20.4 53 h7.2 v19 h-7.2 z" fill="#5a6272" stroke="' + K + '" stroke-width=".7"/></g>' + fist(24, 122, g); },
+    sword: function () { return '<g transform="translate(23 110) rotate(-4)">' + blade(5.2) + '<path d="M-15 -3 Q-17 -6 -14 -7 L-5 -2.6 H5 L14 -7 Q17 -6 15 -3 L7 3 H-7 Z" fill="' + g + '" stroke="' + K + '"/><circle cx="0" cy="0" r="2.2" fill="#a8243a" stroke="' + K + '" stroke-width=".4"/></g>' + fist(24, 122, g); },
+    kilij: function () { return '<g transform="translate(24 110)"><path d="M-3.6 0 Q-1 -34 -4 -56 Q-8 -78 -18 -90 Q0 -88 6 -62 Q10 -36 4 0 Z" fill="url(#steel)" stroke="' + K + '" stroke-width="1.3" stroke-linejoin="round"/>' + line('M.6 -4 Q4 -38 1 -58 Q-2 -74 -9 -84', '#2a3040', 1.3, '.6') + line('M-2 -6 Q1 -36 -2 -56 Q-5 -72 -12 -84', '#fff', .9, '.8') + '<path d="M-13 -3 h9 l4 -5 l4 5 h9 v5 h-26 z" fill="' + g + '" stroke="' + K + '" stroke-linejoin="round"/><circle cx="0" cy="-1" r="2" fill="#2a7a5a" stroke="' + K + '" stroke-width=".4"/></g>' + fist(24, 122, g); },
+    cross: function () { var p = 'M24 124 V70 M12 84 h24 M17 77 h14 M18 96 l12 -4'; return line(p, K, 6.6) + line(p, g, 4) + line('M23 122 V71 M13 83.2 h22', SC.light, .9, '.9') + '<circle cx="24" cy="84" r="3" fill="#a8243a" stroke="' + K + '" stroke-width=".6"/>' + fist(24, 122, g); },
+    sceptre: function () { var p = 'M23 126 V42 M12 54 h22'; return line(p, K, 6.6) + line(p, g, 4) + line('M22 124 V43 M13 53.2 h20', SC.light, .9, '.9') + [[23, 42], [12, 54], [34, 54]].map(function (c) { return '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="2.8" fill="#fff4d8" stroke="' + K + '" stroke-width=".8"/>'; }).join('') + '<circle cx="23" cy="54" r="3.6" fill="#a8243a" stroke="' + K + '" stroke-width=".7"/><circle cx="22" cy="53" r="1" fill="#fff"/><path d="M17.6 70 h10.8 l-2 5 h-6.8 z" fill="' + g + '" stroke="' + K + '" stroke-width=".8"/>' + fist(23, 122, g); },
+    fleece: function () { return line('M33 103 Q60 146 87 103', K, 7, '.35') + rep(13, function (i) { var t = i / 12, x = 34 + t * 52, y = 104 + Math.sin(t * Math.PI) * 19; return i % 2 ? '<path d="M' + n1(x - 2.6) + ' ' + n1(y) + ' l2.6 -3.4 l2.6 3.4 l-2.6 3.4 z" fill="#2a5a9a" stroke="' + K + '" stroke-width=".6"/>' : '<circle cx="' + n1(x) + '" cy="' + n1(y) + '" r="3" fill="none" stroke="' + K + '" stroke-width="2.4"/><circle cx="' + n1(x) + '" cy="' + n1(y) + '" r="3" fill="none" stroke="' + g + '" stroke-width="1.5"/>'; }) +
+      '<g transform="translate(60 128)" stroke="' + K + '" stroke-width=".7" stroke-linejoin="round"><path d="M-3 -4 h6 v3 h-6 z" fill="' + SC.light + '"/><path d="M-9 0 Q-6 -4 0 -2 Q6 -4 9 0 Q11 3 9 7 L11 11 L8 10 L7 6 Q0 8 -6 5 L-6 11 L-9 10 L-9 6 Q-12 8 -11 3 Z" fill="' + g + '"/></g>' + line('M-4 1 q2 2 4 0 q2 2 4 0', '#7a5418', .8).replace('<path', '<path transform="translate(60 129)"'); },
+    chain: function () { return rep(11, function (i) { var t = i / 10, x = 36 + t * 48, y = 106 + Math.sin(t * Math.PI) * 18; return '<circle cx="' + n1(x) + '" cy="' + n1(y) + '" r="3" fill="none" stroke="' + K + '" stroke-width="2.8"/><circle cx="' + n1(x) + '" cy="' + n1(y) + '" r="3" fill="none" stroke="' + g + '" stroke-width="1.7"/>'; }) + '<circle cx="60" cy="130" r="7" fill="' + g + '" stroke="' + K + '"/><circle cx="60" cy="130" r="5" fill="none" stroke="#7a5418" stroke-width=".7" stroke-dasharray="1 1.2"/><circle cx="60" cy="130" r="2.8" fill="#a8243a" stroke="' + K + '" stroke-width=".5"/><circle cx="59.2" cy="129.2" r=".8" fill="#fff"/>'; },
+    compass: function () { return '<g transform="rotate(-10 26 100)">' + line('M26 72 L13 116 M26 72 L39 116', K, 5.4) + line('M26 72 L13 116 M26 72 L39 116', g, 3.2) + line('M13.4 114 l-1.6 7 M38.6 114 l1.6 7', '#c8ced8', 1.8) + line('M17.5 98 q8.5 6 17 0', K, 3.4) + line('M17.5 98 q8.5 6 17 0', SC.light, 1.8) + '<circle cx="26" cy="71" r="4.6" fill="' + g + '" stroke="' + K + '"/><circle cx="26" cy="71" r="1.6" fill="' + K + '"/></g>' + fist(27, 126, g); },
+    // составной рекурсивный лук с тетивой и стрелой
+    bow: function () { var b = 'M31 34 Q23 36 22 46 Q8 66 11 88 Q13 100 20 112 Q22 126 14 146'; return line('M31 34 L31 146', K, 2.2) + line('M31 34 L31 146', '#fff4d8', 1.2) + line(b, K, 8) + line(b, '#a8432a', 5.4) + line(b, '#e8b868', 1.6) + [[22, 46, -14], [11.4, 74, 6], [13.6, 98, 22]].map(function (c) { return '<path d="M-4 -2.4 h8 v4.8 h-8 z" transform="translate(' + c[0] + ' ' + c[1] + ') rotate(' + -c[2] + ')" fill="' + g + '" stroke="' + K + '" stroke-width=".7"/>'; }).join('') + '<path d="M31 29 l3.4 5 l-3.4 3 l-3.4 -3 z" fill="' + g + '" stroke="' + K + '" stroke-width=".7"/>' + fist(20, 120, g); },
+    axe: function () { return '<g transform="rotate(-9 23 118)"><rect x="20.4" y="46" width="5" height="94" fill="url(#wood)" stroke="' + K + '"/><path d="M25 54 Q34 54 41 42 Q47 60 40 80 Q34 70 25 69 Z" fill="url(#steel)" stroke="' + K + '" stroke-width="1.3" stroke-linejoin="round"/>' + line('M40.6 46 Q44.6 61 39.6 76', '#fff', 1.6, '.85') + '<path d="M20.6 55 l-7 2.6 v7 l7 2.6 z" fill="#5a6272" stroke="' + K + '"/><path d="M19.4 52 h7 v19 h-7 z" fill="#7a8292" stroke="' + K + '" stroke-width=".8"/><circle cx="33" cy="61.6" r="2" fill="' + g + '" stroke="' + K + '" stroke-width=".5"/></g>' + fist(23, 122, g); }
   }[kind]();
+}
+// То, что за спиной: колчан со стрелами у лучников
+function portraitBack(kind, g) {
+  if (kind !== 'bow') return '';
+  return '<g transform="rotate(16 98 96)">' + rep(4, function (i) { var x = 91 + i * 4.4, y = 62 + (i % 2) * 5; return line('M' + x + ' ' + y + ' V100', '#c9a068', 1.6) + '<path d="M' + x + ' ' + (y - 3) + ' l-2.8 4 v9 l2.8 -3 l2.8 3 v-9 z" fill="' + (i % 2 ? '#efe6d4' : '#b8323a') + '" stroke="' + SC.dark + '" stroke-width=".6"/>'; }) + '<path d="M87 88 h22 l-3 50 h-16 z" fill="#6a3a22" stroke="' + SC.dark + '"/><path d="M86 87 h24 v6 h-24 z" fill="' + g + '" stroke="' + SC.dark + '" stroke-width=".7"/></g>';
+}
+// Лор — длинная лента, шитая золотом и камнями: сходится с плеч и спускается по груди
+function lorosBand(x, y, a, len, w, g) {
+  var n = Math.floor(len / 9), s = len / n;
+  return '<g transform="translate(' + x + ' ' + y + ') rotate(' + a + ')"><rect x="' + -w / 2 + '" width="' + w + '" height="' + len + '" fill="' + g + '" stroke="' + SC.dark + '" stroke-width="1"/><rect x="' + (-w / 2 + 1.7) + '" width="' + (w - 3.4) + '" height="' + len + '" fill="#5a1a4a" stroke="#7a5418" stroke-width=".5"/>' +
+    rep(n, function (i) { var cy = n1(s * (i + .5)); return (i ? line('M' + (-w / 2 + 1.7) + ' ' + n1(s * i) + ' H' + (w / 2 - 1.7), g, 1.1) : '') + (i % 2 ? '<path d="M0 ' + n1(cy - 3) + ' l3 3 l-3 3 l-3 -3 z"' : '<rect x="-2.6" y="' + n1(cy - 2.6) + '" width="5.2" height="5.2" rx=".6"') + ' fill="' + ['#c22a44', '#2a72aa', '#2a8a62'][i % 3] + '" stroke="' + SC.light + '" stroke-width=".8"/><circle cx="-.9" cy="' + n1(cy - .9) + '" r=".7" fill="#fff" opacity=".9"/>'; }) +
+    rep(n * 2, function (i) { var cy = n1(s * (i + .5) / 2); return '<circle cx="' + (-w / 2 + .9) + '" cy="' + cy + '" r=".85" fill="#fff4d8"/><circle cx="' + (w / 2 - .9) + '" cy="' + cy + '" r=".85" fill="#fff4d8"/>'; }) + '</g>';
+}
+function loros(g) {
+  return lorosBand(30, 103, -52, 38, 11, g) + lorosBand(90, 103, 52, 38, 11, g) + lorosBand(60, 118, 0, 27, 14, g) +
+    '<path d="M34 104 Q60 130 86 104 L78 97 Q60 112 42 97 Z" fill="' + g + '" stroke="' + SC.dark + '"/><path d="M38 103.6 Q60 124 82 103.6" fill="none" stroke="#5a1a4a" stroke-width="5"/>' +
+    rep(9, function (i) { var t = (i + .5) / 9, x = 40 + 40 * t, y = 105 + Math.sin(t * Math.PI) * 8.4; return i % 2 ? '<circle cx="' + n1(x) + '" cy="' + n1(y) + '" r="1.4" fill="#fff4d8" stroke="' + SC.dark + '" stroke-width=".3"/>' : '<circle cx="' + n1(x) + '" cy="' + n1(y) + '" r="2.3" fill="' + ['#c22a44', '#2a72aa', '#c22a44', '#2a8a62', '#c22a44'][i / 2] + '" stroke="' + SC.light + '" stroke-width=".7"/>'; });
 }
 function portrait(o, size) {
   var lite = size && size <= 40; // в списках мелкие портреты рисуются проще
-  var skin = o.skin || '#c99a6e', shade = '#8a5638', hair = o.grey ? '#cbc4ba' : (o.hair || '#3a261c'), hairLine = o.grey ? '#857c74' : '#170e0a', hairHi = o.grey ? '#f4efe8' : '#8a6040', fem = !!o.fem;
+  var skin = o.skin || '#c99a6e', shade = '#8a5638', hair = o.grey ? '#cbc4ba' : (o.hair || '#3a261c'), hairLine = o.grey ? '#857c74' : '#170e0a', hairHi = o.grey ? '#f4efe8' : '#8a6040', fem = !!o.fem, young = !!o.young;
   var robe = o.robe || '#5e2276', g = SC.gold, d = SC.dark, fw = o.fw || 1;
   var arch = portraitBg(lite ? '' : o.bg, g);
   var halo = o.halo ? '<circle cx="60" cy="48" r="38" fill="#e8c468" opacity=".5"/><circle cx="60" cy="48" r="38" fill="none" stroke="#7a2a1a" stroke-width="1.6"/><circle cx="60" cy="48" r="35" fill="none" stroke="' + SC.light + '" stroke-width="1"/>' +
@@ -3321,15 +3457,15 @@ function portrait(o, size) {
     bishop: function () { return base + rep(3, function (i) { return rep(4, function (j) { var x = 14 + j * 30 + (i % 2) * 6, y = 116 + i * 11; return x > 42 && x < 78 ? '' : line('M' + x + ' ' + (y - 3) + ' v6 M' + (x - 3) + ' ' + y + ' h6', g, 1.5, '.8'); }); }) + folds + '<path d="M30 104 Q60 132 90 104 L82 98 Q60 116 38 98 Z M50 116 h20 v26 h-20 z" fill="#efe6d4" stroke="' + g + '"/>' + line('M60 124 v14 M54 129 h12 M38 106 l5 5 M43 105 l-5 5 M77 106 l5 5 M82 105 l-5 5', '#8e1c2c', 2.2); }
   }[dr];
   body = '<g>' + (body ? body() : base + (dr && !lite ? '<path d="' + shape + '" fill="url(#' + dr + ')"/>' : '') + folds) + '<path d="' + shape + '" fill="url(#bshade)"/><path d="' + shape + '" fill="none" stroke="' + g + '" stroke-width="1.4"/>' +
-    (o.loros ? '<path d="M26 106 L84 142 L108 142 L38 101 Z" fill="' + g + '" stroke="' + d + '" stroke-width=".9"/><path d="M50 120 h20 v22 h-20 z" fill="' + g + '" stroke="' + d + '" stroke-width=".9"/>' + rep(3, function (i) { return '<rect x="56.5" y="' + (122 + i * 7) + '" width="5.4" height="5" fill="' + (i % 2 ? '#2a6a9a' : '#a8243a') + '" stroke="' + d + '" stroke-width=".4"/><circle cx="53" cy="' + (124.5 + i * 7) + '" r="1.1" fill="#fff4d8"/><circle cx="66" cy="' + (124.5 + i * 7) + '" r="1.1" fill="#fff4d8"/>'; }) + rep(6, function (i) { return i === 1 || i === 2 ? '' : '<rect x="' + (36 + i * 12) + '" y="' + (107 + i * 6.4) + '" width="5" height="5" fill="' + (i % 2 ? '#2a6a9a' : '#a8243a') + '" stroke="' + d + '" stroke-width=".4" transform="rotate(30 ' + (38 + i * 12) + ' ' + (109 + i * 6.4) + ')"/>'; }) : '') +
-    (dr === 'plate' || dr === 'mail' || dr === 'fur' || dr === 'kaftan' || dr === 'monk' || dr === 'bishop' ? '' : trim) + '</g>';
-  var neck = '<path d="M51 76 h18 v22 Q60 108 51 98 z" fill="' + skin + '"/><path d="M51 80 Q60 90 69 80 V98 Q64 104 60 104 Q62 92 51 87 Z" fill="#2a0c10" opacity=".32"/>';
-  var fshape = fem ? 'M60 28 Q80 30 80 54 Q79 70 66 79 Q60 82.5 54 79 Q41 70 40 54 Q40 30 60 28 Z' : 'M60 28 Q81 29 81 54 Q81 68 74 76 Q67 83 60 83 Q53 83 46 76 Q39 68 39 54 Q39 29 60 28 Z';
-  var nose = o.nose === 'hook' ? 'M61 50 Q64 56 62.6 60 Q63.4 65 59 67 Q56 67.4 55.4 64.6' : fem ? 'M60.5 52 Q60.6 59 58.4 63.4 Q60 65.4 63 64' : 'M60.6 51 Q60.4 59 57 63.6 Q56.4 66.6 59.6 66.6 Q63 67 64 64.6';
+    (o.loros ? (lite ? '<path d="M52 118 h16 v24 h-16 z M28 106 l8 -5 L60 122 L84 101 l8 5 L62 134 H58 Z" fill="' + g + '" stroke="' + d + '"/>' : loros(g)) : '') +
+    ((o.loros && !lite) || dr === 'plate' || dr === 'mail' || dr === 'fur' || dr === 'kaftan' || dr === 'monk' || dr === 'bishop' ? '' : trim) + '</g>';
+  var neck = (young ? '<g transform="translate(60 0) scale(.88 1) translate(-60 0)">' : '<g>') + '<path d="M51 76 h18 v22 Q60 108 51 98 z" fill="' + skin + '"/><path d="M51 80 Q60 90 69 80 V98 Q64 104 60 104 Q62 92 51 87 Z" fill="#2a0c10" opacity=".32"/></g>';
+  var fshape = young ? 'M60 28 Q80 29 80.4 53 Q80 67 71 76 Q65 82 60 82 Q55 82 49 76 Q40 67 39.6 53 Q40 29 60 28 Z' : fem ? 'M60 28 Q80 30 80 54 Q79 70 66 79 Q60 82.5 54 79 Q41 70 40 54 Q40 30 60 28 Z' : 'M60 28 Q81 29 81 54 Q81 68 74 76 Q67 83 60 83 Q53 83 46 76 Q39 68 39 54 Q39 29 60 28 Z';
+  var nose = young ? 'M61 51 Q63 56 61.6 60 Q62.6 64.6 59 65.6 Q56.6 66 56 63.8' : o.nose === 'hook' ? 'M61 50 Q64 56 62.6 60 Q63.4 65 59 67 Q56 67.4 55.4 64.6' : fem ? 'M60.5 52 Q60.6 59 58.4 63.4 Q60 65.4 63 64' : 'M60.6 51 Q60.4 59 57 63.6 Q56.4 66.6 59.6 66.6 Q63 67 64 64.6';
   var face = '<ellipse cx="39" cy="57" rx="3.6" ry="6.6" fill="' + skin + '"/><ellipse cx="81" cy="57" rx="3.6" ry="6.6" fill="' + skin + '"/>' + line('M38 54 q-1.6 3 .6 6 M82 54 q1.6 3 -.6 6', shade, .8, '.7') +
     '<path d="' + fshape + '" fill="' + skin + '"/><ellipse cx="48" cy="63" rx="5" ry="4" fill="#d0604a" opacity=".2"/><ellipse cx="72" cy="63" rx="5" ry="4" fill="#c05040" opacity=".2"/><path d="' + fshape + '" fill="url(#fshade)"/>' +
     (o.grey || o.mood === 'weary' ? line('M50 38.6 Q60 36.8 70 38.6 M49 42 Q60 40 71 42 M43.6 51 l-2.6 -1.4 M43.8 54.4 l-2.8 .8 M76.4 51 l2.6 -1.4 M76.2 54.4 l2.8 .8 M50 65 Q48.6 69 49.8 71.6 M70 65 Q71.4 69 70.2 71.6', shade, .8, '.55') : '') +
-    moodFace(o.mood, skin, hairLine, d, o.grey ? '#b8b0a6' : hair, fem) + line(nose, shade, 1.4) + line('M59 49 Q58.8 57 57.8 61', '#ffe8c8', 1.6, '.4') + '<circle cx="58" cy="65.4" r=".7" fill="#4a2018" opacity=".7"/><circle cx="62" cy="65.4" r=".7" fill="#4a2018" opacity=".7"/>' + (o.scar ? line('M70 58 L75 69 M71 62 l3 -1 M73 66 l3 -1', '#8a3a2a', 1.1, '.8') : '');
+    moodFace(o.mood, skin, hairLine, d, o.grey ? '#b8b0a6' : hair, fem, young) + line(nose, shade, 1.4) + line('M59 49 Q58.8 57 57.8 61', '#ffe8c8', 1.6, '.4') + '<circle cx="58" cy="65.4" r=".7" fill="#4a2018" opacity=".7"/><circle cx="62" cy="65.4" r=".7" fill="#4a2018" opacity=".7"/>' + (o.scar ? line('M70 58 L75 69 M71 62 l3 -1 M73 66 l3 -1', '#8a3a2a', 1.1, '.8') : '');
   var mp = { calm: 'M54.5 72.5 Q60 73.8 65.5 72.5', stern: 'M54.5 73 Q60 72.4 65.5 73', weary: 'M54.5 73.8 Q60 72 65.5 73.8', proud: 'M54.5 72.8 Q60 73.6 66 71.4', kind: 'M54 71.8 Q60 75.4 66 71.8', fierce: 'M54.5 74.2 Q60 71.6 65.5 74.2' }[o.mood] || 'M54.5 72.5 Q60 73.8 65.5 72.5';
   var mouth = '<path d="' + mp + ' Q60 ' + (fem ? 78 : 77) + ' 54.5 72.5 Z" fill="' + (fem ? '#b04a4a' : '#a5604c') + '"/>' + (fem ? '<path d="M55 72.6 Q57.6 70.2 60 71.4 Q62.4 70.2 65 72.6 Q60 73.6 55 72.6 Z" fill="#a03e42"/>' : '') + line(mp, '#5a261e', 1.2);
   var strands = function (x1, x2, y1, y2, n) { return rep(lite ? 3 : n || 9, function (i) { var N = lite ? 3 : n || 9, t = (i + .5) / N, x = x1 + (x2 - x1) * t, e = y2 - Math.abs(t - .5) * (y2 - y1) * .8, dx = (.5 - t) * 12, w = i % 2 ? 3 : -3; return line('M' + n1(x) + ' ' + y1 + ' C' + n1(x + w) + ' ' + n1(y1 + (e - y1) * .35) + ' ' + n1(x + dx * .5 - w) + ' ' + n1(y1 + (e - y1) * .7) + ' ' + n1(x + dx) + ' ' + n1(e), i % 3 === 1 ? hairHi : hairLine, i % 3 === 1 ? .8 : 1, i % 3 === 1 ? '.6' : '.55'); }); };
@@ -3340,12 +3476,13 @@ function portrait(o, size) {
     forked: '<path d="M39.6 56 Q36 82 44 98 Q48 110 55 113 Q57 104 60 98 Q63 104 65 113 Q72 110 76 98 Q84 82 80.4 56 Q78 70 70 73.4 Q66 68.6 60 69.6 Q54 68.6 50 73.4 Q42 70 39.6 56 Z" fill="' + hair + '"/>' + strands(44, 58, 78, 108, 6) + strands(62, 76, 78, 108, 6),
     short: '<path d="M39.8 57 Q41 77 48 85 Q54 91 60 91 Q66 91 72 85 Q79 77 80.2 57 Q77 70 70 73 Q66 68.6 60 69.6 Q54 68.6 50 73 Q43 70 39.8 57 Z" fill="' + hair + '"/>' + strands(46, 74, 77, 89, 9) + (lite ? '' : rep(6, function (i) { return line('M' + (47 + i * 4.6) + ' ' + (80 + (i % 3)) + ' q2 -2.6 4 0 q-1 3 -3 1', hairHi, .7, '.45'); })),
     mustache: '<path d="M38 77 Q43 77 48 72 Q54 66.6 60 70 Q66 66.6 72 72 Q77 77 82 77 Q76 82 69 76.4 Q64 72.6 60 73.4 Q56 72.6 51 76.4 Q44 82 38 77 Z" fill="' + hair + '" stroke="' + hairLine + '" stroke-width=".4"/>' + line('M44 77 Q51 75 57 71 M76 77 Q69 75 63 71', hairHi, .7, '.6') + '<path d="M46 77 Q60 90 74 77 Q68 83.4 60 83.4 Q52 83.4 46 77 Z" fill="' + hair + '" opacity=".28"/>',
+    down: line('M53 71.4 Q56.6 69.4 59.4 70 M67 71.4 Q63.4 69.4 60.6 70', hair, 1.5, '.55'),
     none: ''
   }[o.beard || 'short'];
-  var bearded = o.beard !== 'none' && o.beard !== 'mustache';
+  var bearded = o.beard !== 'none' && o.beard !== 'down' && o.beard !== 'mustache';
   beard = (bearded ? beard + mouth + stache : mouth + beard);
   var covered = /hood|turban|veil|diadem|chaperon/.test(o.hat);
-  var sideHair = covered ? '' : '<path d="M42 38 Q35 48 37 66 Q38 74 42 77 L44 60 Z M78 38 Q85 48 83 66 Q82 74 78 77 L76 60 Z" fill="' + hair + '"/>' + (lite ? '' : line('M40 46 q-3 12 0 26 M80 46 q3 12 0 26', hairHi, .8, '.45'));
+  var sideHair = young ? '<path d="M41 40 Q36 52 39 66 Q42 68 43 63 L45 48 Z M79 40 Q84 52 81 66 Q78 68 77 63 L75 48 Z" fill="' + hair + '"/>' : covered ? '' : '<path d="M42 38 Q35 48 37 66 Q38 74 42 77 L44 60 Z M78 38 Q85 48 83 66 Q82 74 78 77 L76 60 Z" fill="' + hair + '"/>' + (lite ? '' : line('M40 46 q-3 12 0 26 M80 46 q3 12 0 26', hairHi, .8, '.45'));
   var jewel = function (x, y, c) { return '<circle cx="' + x + '" cy="' + y + '" r="3.4" fill="' + g + '" stroke="' + d + '" stroke-width=".6"/><circle cx="' + x + '" cy="' + y + '" r="1.9" fill="' + (c || '#a8243a') + '"/><circle cx="' + (x - .6) + '" cy="' + (y - .7) + '" r=".6" fill="#fff"/>'; };
   var pend = function (y) { return [38, 82].map(function (x) { return line('M' + x + ' ' + y + ' V66', g, .8) + rep(5, function (i) { return '<circle cx="' + x + '" cy="' + (y + 3 + i * 4.4) + '" r="1.4" fill="#fff4d8" stroke="' + d + '" stroke-width=".3"/>'; }) + '<path d="M' + x + ' 64 l-2.6 4 l2.6 4 l2.6 -4 z" fill="#a8243a" stroke="' + g + '" stroke-width=".6"/>'; }).join(''); };
   var cc = o.capColor, H = {
@@ -3374,7 +3511,7 @@ function portrait(o, size) {
   var hatShade = covered && !/turban|chaperon/.test(o.hat) ? '' : '<path d="M40 44 Q60 34 80 44 L80 46.4 Q60 38 40 46.4 Z" fill="#2a0c10" opacity=".3"/>';
   var head = sideHair + face + hatShade + beard + (fem ? '<circle cx="39" cy="67" r="1.8" fill="' + g + '"/><path d="M39 69 l-2 4 l2 3 l2 -3 z" fill="#2a7a5a"/><circle cx="81" cy="67" r="1.8" fill="' + g + '"/><path d="M81 69 l-2 4 l2 3 l2 -3 z" fill="#2a7a5a"/>' : '');
   return '<svg class="portrait" viewBox="0 0 120 140" width="' + (size || 120) + '" aria-hidden="true">' +
-    '<rect width="120" height="140" rx="10" fill="#1a0e24"/><g clip-path="url(#pclip)">' + arch + halo + body + neck + (fw === 1 ? head : '<g transform="translate(60 0) scale(' + fw + ' 1) translate(-60 0)">' + head + '</g>') + (H[o.hat] || H.none)() +
+    '<rect width="120" height="140" rx="10" fill="#1a0e24"/><g clip-path="url(#pclip)">' + arch + halo + (o.acc && !lite ? portraitBack(o.acc, g) : '') + body + neck + (fw === 1 ? head : '<g transform="translate(60 0) scale(' + fw + ' 1) translate(-60 0)">' + head + '</g>') + (H[o.hat] || H.none)() +
     (o.acc && !lite ? portraitAcc(o.acc, g) : '') + '</g>' +
     '<rect x="1.5" y="1.5" width="117" height="137" rx="9" fill="none" stroke="' + d + '" stroke-width="3"/><rect x="1" y="1" width="118" height="138" rx="10" fill="none" stroke="' + g + '" stroke-width="2"/><rect x="4" y="4" width="112" height="132" rx="7" fill="none" stroke="' + g + '" stroke-width=".6" opacity=".6"/></svg>';
 }
@@ -3382,7 +3519,7 @@ var PORTRAITS = {
   john8:      { mood: 'weary', hat: 'skiadion', beard: 'pointed', robe: '#5e2276', halo: true, loros: true, bg: 'gold', nose: 'hook', fw: .95, dress: 'silk' },
   const11:    { mood: 'stern', hat: 'stemma', beard: 'short', robe: '#6d2a86', halo: true, loros: true, bg: 'gold', dress: 'silk', acc: 'sceptre' },
   murad2:     { mood: 'weary', hat: 'turban', beard: 'short', robe: '#2f5a3a', bg: 'iznik', dress: 'fur', big: true, fw: 1.04, hair: '#5a3a26', acc: 'bow' },
-  mehmed2:    { mood: 'proud', hat: 'turban', beard: 'short', robe: '#8a2a2a', bg: 'iznik', dress: 'fur', big: true, nose: 'hook', fw: .94, hair: '#5a2e1a', fur: '#c9a070', acc: 'rose', pat: 'pomegr' },
+  mehmed2:    { mood: 'proud', hat: 'turban', beard: 'down', young: true, robe: '#a02a34', bg: 'iznik', dress: 'fur', big: true, fw: .93, hair: '#6a3a20', skin: '#d8aa80', fur: '#e8dcc4', acc: 'rose', pat: 'pomegr' }, // ему 16–18 лет
   hunyadi:    { mood: 'stern', hat: 'fur', beard: 'mustache', robe: '#3a4a7a', bg: 'mount', dress: 'plate', capColor: '#2a3a6a', acc: 'sword' },
   skanderbeg: { mood: 'fierce', hat: 'goathelm', beard: 'long', robe: '#8a1a1a', bg: 'mount', dress: 'mail', nose: 'hook', hair: '#6a5a50', acc: 'sword' },
   orhan:      { mood: 'calm', hat: 'turban', beard: 'pointed', robe: '#3a2a6a', bg: 'silk', dress: 'kaftan', wrap: '#d8c8e0', capColor: '#5a2a6a' },
@@ -3414,31 +3551,59 @@ var PORTRAITS = {
   palamas:    { mood: 'kind', hat: 'hood', beard: 'long', robe: '#1d1622', bg: 'gold', halo: true, dress: 'bishop', acc: 'book' },
   fruzhin:    { mood: 'fierce', hat: 'fur', beard: 'short', robe: '#2a5a34', bg: 'mount', dress: 'mail', capColor: '#2a4a2a', feather: '#c8a050', acc: 'axe' },
   stanko:     { mood: 'fierce', hat: 'fur', beard: 'mustache', robe: '#6a4a2a', bg: 'mount', dress: 'fur', capColor: '#4a3a2a', furHat: '#4a3626', scar: true, acc: 'axe', hair: '#2a1a14' },
-  zaganos:    { mood: 'fierce', hat: 'turban', beard: 'pointed', robe: '#7a4a1a', bg: 'camp', dress: 'kaftan', capColor: '#1f4a5a', acc: 'sword', skin: '#c08a60' },
+  zaganos:    { mood: 'fierce', hat: 'turban', beard: 'pointed', robe: '#7a4a1a', bg: 'camp', dress: 'kaftan', capColor: '#1f4a5a', acc: 'kilij', skin: '#c08a60' },
   vlad2:      { mood: 'stern', hat: 'fur', beard: 'mustache', robe: '#6a1a2a', bg: 'camp', dress: 'fur', capColor: '#8a1a2a', furHat: '#2e2430', feather: '#d8b45a', nose: 'hook', fw: .93, acc: 'chain' },
   isidore:    { mood: 'weary', hat: 'cardinal', beard: 'pointed', robe: '#a32020', bg: 'icon', grey: true, dress: 'bishop', fw: .95, acc: 'cross' },
   thomas:     { mood: 'calm', hat: 'circlet', beard: 'short', robe: '#2a4a7a', bg: 'mount', dress: 'silk', hair: '#6a4026', acc: 'sceptre' },
   helena_cy:  { mood: 'proud', hat: 'diadem', beard: 'none', robe: '#7a1a2a', veilColor: '#8a2a3a', fem: true, bg: 'lagoon', dress: 'pomegr', hair: '#2a1814', fw: .94 }
 };
 
-// ---------- Гербы государств (упрощённые, для Исторического зала) ----------
-function eagleC(cx, cy, k, col) { return eagle(cx, cy, k).replace(/fill="#d8b45a"/g, 'fill="' + col + '"'); }
+// ---------- Гербы государств (для Исторического зала) ----------
+function mir(half) { return half + '<g transform="translate(80 0) scale(-1 1)">' + half + '</g>'; }
+// Двуглавый орёл, рисуется половиной и зеркалится
+function eagleH(c, ln, beak) {
+  var st = ' stroke="' + ln + '" stroke-width=".8" stroke-linejoin="round"';
+  var f = rep(6, function (i) { var a = [-14, 6, 26, 46, 66, 84][i], L = [27, 29, 29, 26, 22, 17][i]; return '<path d="M0 -2.6 Q' + -L * .6 + ' -4 ' + -L + ' 0 Q' + -L * .6 + ' 4.4 0 2.8 Z" transform="translate(31 36) rotate(' + -(a - 32) + ')" fill="' + c + '"' + st + '/>'; });
+  return mir(f + '<path d="M36 42 Q26 42 19 31 Q15 25 17 18 Q22 25 29 27 Q36 29 38 36 Z" fill="' + c + '"' + st + '/>' + line('M20 25 Q26 32 35 34 M22 30 Q28 36 36 38', ln, .7, '.8') +
+    '<path d="M34 60 L26 66 L22 63 M26 66 L21 69 M26 66 L26 72" fill="none" stroke="' + beak + '" stroke-width="2.2" stroke-linecap="round"/><path d="M40 60 Q34 64 31 78 L35 75 L37 81 L40 77 Z" fill="' + c + '"' + st + '/>' + line('M37 66 L35 74', ln, .7) +
+    '<path d="M40 34 Q36 30 35.4 24 Q35.6 20 33 19 Q29 18 27 21 L22 22.4 L27 24.6 Q30 25 30.6 27 Q31 33 35 38 L40 42 Z" fill="' + c + '"' + st + '/><path d="M27 21 L21 22.4 L27 24.4 Z" fill="' + beak + '"' + st + '/><circle cx="30" cy="21.4" r="1" fill="' + ln + '"/><path d="M28 17 l-1 -5 l2.6 2 l1.6 -3 l1.8 3 l2.6 -2 l-.6 5 z" fill="' + beak + '" stroke="' + ln + '" stroke-width=".5"/>') +
+    '<path d="M40 32 Q49 38 48.6 48 Q48 58 40 64 Q32 58 31.4 48 Q31 38 40 32 Z" fill="' + c + '"' + st + '/>' + line('M35 50 q2 3 5 0 q3 3 5 0 M35 55 q2 3 5 0 q3 3 5 0 M36.6 45 q1.7 2.6 3.4 0 q1.7 2.6 3.4 0', ln, .7, '.8');
+}
+// Огниво (бета) с крестов Палеологов
+function beta(x, y, flip, c) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + (flip ? -1 : 1) + ' 1)"><path d="M-5 -9.5 H1 Q7 -9 6.6 -4.6 Q6.3 -1.4 3 -.4 Q7.4 .6 7.4 5 Q7 9.6 1 9.7 H-5 V7 H-3.2 V-7 H-5 Z M.2 -6.8 V-1.7 Q3.6 -2 3.6 -4.4 Q3.4 -6.6 .2 -6.8 Z M.2 1.2 V6.9 Q4 6.7 4.1 4 Q4 1.5 .2 1.2 Z" fill="' + c + '" fill-rule="evenodd" stroke="#3a0a0a" stroke-width=".7"/></g>'; }
+function lily(x, y, k) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')" fill="#e8c468" stroke="#5a3a10" stroke-width=".5"><path d="M0 -8 Q4 -3 1.6 2 H-1.6 Q-4 -3 0 -8 Z M-2 2 Q-3 -4 -6.4 -3.6 Q-9 -2 -7 1 Q-5.4 0 -5 2 Z M2 2 Q3 -4 6.4 -3.6 Q9 -2 7 1 Q5.4 0 5 2 Z M-5.6 2 h11.2 v2 h-11.2 z M-1.4 4 h2.8 l1.4 4 l-2.8 1.4 l-2.8 -1.4 z M-2 4 q-1 3 -4 3 l1 -3 z M2 4 q1 3 4 3 l-1 -3 z"/></g>'; }
 function emblem(kind, size) {
-  var sh = 'M6 6 H74 V44 Q74 74 40 86 Q6 74 6 44 Z', inner = '';
-  var red = '#8e1c1c', gold = '#d8b45a';
-  if (kind === 'byz') inner = '<rect width="80" height="92" fill="' + red + '"/><path d="M36 6 h8 v80 h-8 z M6 40 h68 v8 h-68 z" fill="' + gold + '"/>' +
-    [[22, 30], [58, 30], [22, 68], [58, 68]].map(function (c, i) { return '<text x="' + c[0] + '" y="' + c[1] + '" font-size="16" font-weight="bold" fill="' + gold + '" text-anchor="middle" font-family="serif"' + (i % 2 ? '' : ' transform="scale(-1 1) translate(' + (-2 * c[0]) + ' 0)"') + '>Β</text>'; }).join('');
-  if (kind === 'ottoman') inner = '<rect width="80" height="92" fill="#b02020"/><circle cx="36" cy="44" r="18" fill="#f2ead8"/><circle cx="43" cy="42" r="15" fill="#b02020"/>';
-  if (kind === 'venice') inner = '<rect width="80" height="92" fill="' + red + '"/><circle cx="40" cy="30" r="10" fill="none" stroke="' + gold + '" stroke-width="2.5"/><path d="M14 44 Q26 30 36 44 M66 44 Q54 30 44 44" stroke="' + gold + '" stroke-width="3" fill="none"/><rect x="28" y="44" width="24" height="18" fill="' + gold + '"/><path d="M40 44 v18" stroke="' + red + '" stroke-width="1.5"/>';
-  if (kind === 'genoa') inner = '<rect width="80" height="92" fill="#f2ead8"/><path d="M33 6 h14 v80 h-14 z M6 37 h68 v14 h-68 z" fill="#c02020"/>';
-  if (kind === 'papacy') inner = '<rect width="80" height="92" fill="' + red + '"/><g stroke-width="4" fill="none"><path d="M22 70 L58 26" stroke="' + gold + '"/><path d="M58 70 L22 26" stroke="#d8d8e0"/></g><circle cx="22" cy="70" r="6" fill="none" stroke="' + gold + '" stroke-width="3"/><circle cx="58" cy="70" r="6" fill="none" stroke="#d8d8e0" stroke-width="3"/><path d="M58 26 l6 -2 M55 30 l6 -2 M22 26 l-6 -2 M25 30 l-6 -2" stroke-width="3" stroke="' + gold + '"/>';
-  if (kind === 'hungary') inner = rep(8, function (i) { return '<rect y="' + (i * 11.5) + '" width="80" height="11.5" fill="' + (i % 2 ? '#f2ead8' : '#b02020') + '"/>'; });
-  if (kind === 'serbia') inner = '<rect width="80" height="92" fill="#b02020"/>' + eagleC(40, 48, .5, '#f2ead8');
-  if (kind === 'aragon') inner = '<rect width="80" height="92" fill="' + gold + '"/>' + rep(4, function (i) { return '<rect x="' + (12 + i * 16) + '" width="8" height="92" fill="#c02020"/>'; });
-  if (kind === 'burgundy') inner = '<rect width="80" height="92" fill="' + gold + '"/>' + rep(4, function (i) { return '<path d="M' + (-40 + i * 30) + ' 0 l15 0 l80 92 l-15 0 z" fill="#1e3a8a"/>'; }) + '<path d="' + sh + '" fill="none" stroke="#c02020" stroke-width="7"/>';
-  if (kind === 'albania') inner = '<rect width="80" height="92" fill="#c02020"/>' + eagleC(40, 48, .5, '#141014');
-  return '<svg class="emblem" viewBox="0 0 80 92" width="' + (size || 80) + '" aria-hidden="true"><defs><clipPath id="sh-' + kind + '"><path d="' + sh + '"/></clipPath></defs>' +
-    '<g clip-path="url(#sh-' + kind + ')">' + inner + '</g><path d="' + sh + '" fill="none" stroke="' + gold + '" stroke-width="2.5"/></svg>';
+  var sh = 'M6 6 H74 V44 Q74 74 40 86 Q6 74 6 44 Z', small = size && size <= 40, id = 'sh-' + kind + (small ? '-s' : '');
+  var red = '#9a1c22', gold = '#dcb452', pale = '#f2ead8', K = '#1a0c10', silver = '#dfe2ea';
+  var field = function (c) { return '<rect width="80" height="92" fill="' + c + '"/>'; };
+  // тонкий узор поля, чтобы щит не был плоским; в мелких значках не рисуется
+  var diaper = function (c, op) { return small ? '' : '<g fill="none" stroke="' + c + '" stroke-width=".6" opacity="' + op + '">' + rep(8, function (r) { return rep(6, function (q) { var x = 4 + q * 14 + (r % 2) * 7, y = 6 + r * 11; return '<path d="M' + x + ' ' + (y - 5.5) + ' l7 5.5 l-7 5.5 l-7 -5.5 z"/><circle cx="' + x + '" cy="' + y + '" r="1.3"/>'; }); }) + '</g>'; };
+  var edge = function (d, c, w) { return '<path d="' + d + '" fill="' + c + '" stroke="' + K + '" stroke-width="' + (w || .9) + '" stroke-linejoin="round"/>'; };
+  var I = {
+    byz: function () { return field(red) + diaper(gold, .28) + edge('M35.5 0 h9 v36.5 H80 v9 H44.5 V92 h-9 V45.5 H0 v-9 h35.5 z', gold, 1.2) + line('M37.6 0 V38.6 H0 M42.4 0 V38.6 H80 M37.6 92 V43.4 H0 M42.4 92 V43.4 H80', '#7a5418', .6, '.8') + beta(23, 23, true, gold) + beta(57, 23, false, gold) + beta(25, 59, true, gold) + beta(55, 59, false, gold) + '<circle cx="40" cy="41" r="3.4" fill="#a8243a" stroke="' + K + '" stroke-width=".7"/>'; },
+    ottoman: function () { return field('#a81c24') + diaper(gold, .32) + '<path d="M50 20 A23 23 0 1 0 50 62 A18.4 18.4 0 1 1 50 20 Z" fill="' + pale + '" stroke="' + K + '" stroke-width="1.1"/>' + line('M44 21.4 A20.6 20.6 0 1 0 44 60.6', gold, .9) + (small ? '' : rep(9, function (i) { var a = (110 + i * 17.5) * Math.PI / 180; return '<circle cx="' + n1(40 + Math.cos(a) * 20.4) + '" cy="' + n1(41 + Math.sin(a) * 20.4) + '" r=".9" fill="#a81c24"/>'; })) + '<g transform="translate(51 41)"><path d="M0 -9 Q2 -4 6 -6 Q4 -2 9 0 Q4 2 6 6 Q2 4 0 9 Q-2 4 -6 6 Q-4 2 -9 0 Q-4 -2 -6 -6 Q-2 -4 0 -9 Z" fill="' + gold + '" stroke="' + K + '" stroke-width=".8"/><circle r="2.4" fill="#1f6a5a" stroke="' + K + '" stroke-width=".5"/></g>'; },
+    // лев святого Марка «в краба»: анфас, крылья кольцом, книга в лапах
+    venice: function () { return field(red) + diaper(gold, .25) + mir(rep(6, function (i) { return '<path d="M0 -2.6 Q-15 -5 -25 0 Q-14 5 0 3 Z" transform="translate(30 45) rotate(' + (72 - i * 23) + ')" fill="' + (i % 2 ? '#c89a3c' : gold) + '" stroke="' + K + '" stroke-width=".8"/>'; })) + '<circle cx="40" cy="31" r="18" fill="none" stroke="' + K + '" stroke-width="3.6"/><circle cx="40" cy="31" r="18" fill="#7a1820" stroke="' + SC.light + '" stroke-width="2"/>' +
+      '<g>' + rep(14, function (i) { return '<path d="M-3.4 0 Q-3 -13 0 -15.6 Q3 -13 3.4 0 Z" transform="translate(40 33) rotate(' + (i * 25.7) + ')" fill="' + (i % 2 ? '#b07e2c' : '#c8963a') + '" stroke="' + K + '" stroke-width=".6"/>'; }) + '</g>' + mir('<path d="M32 27 Q28 24 30 20.6 Q34 20 35.6 24 Z" fill="' + gold + '" stroke="' + K + '" stroke-width=".8"/>') + edge('M40 22 Q49 22 49 31 Q48 37 45 40 Q40 44 35 40 Q32 37 31 31 Q31 22 40 22 Z', '#e8c468') +
+      mir(line('M34 28.4 q2.4 -2 4.4 0', K, 1.2) + '<circle cx="36" cy="30.6" r="1.3" fill="' + K + '"/>' + line('M40 36.6 q-2 2.4 -4.4 .8', K, 1)) + edge('M37 33 h6 l-3 3.6 z', '#5a2a1a', .5) + line('M40 27 V33', '#9a6a20', .9) +
+      edge('M23 53 L40 56 L57 53 V71 L40 75 L23 71 Z', pale, 1.1) + line('M40 56 V75', K, 1) + line('M27 58 l9 1.6 M27 62 l9 1.6 M27 66 l9 1.6 M53 58 l-9 1.6 M53 62 l-9 1.6 M53 66 l-9 1.6', '#7a4a3a', 1.1) + mir('<path d="M27 56 Q26 48 31 47 Q36 47 35.4 57 Q31 60 27 56 Z" fill="' + gold + '" stroke="' + K + '" stroke-width=".8"/>' + line('M29.8 53.6 v4 M32.6 54 v4', K, .7)); },
+    genoa: function () { return field(pale) + diaper('#8a7a5a', .3) + edge('M32 0 h16 v32 H80 v16 H48 V92 H32 V48 H0 V32 H32 z', '#bc2028', 1.1) + line('M34.6 0 V34.6 H0 M45.4 0 V34.6 H80 M34.6 92 V45.4 H0 M45.4 92 V45.4 H80', gold, 1) + (small ? '' : [[40, 40], [40, 18], [40, 62], [17, 40], [63, 40]].map(function (c) { return '<path d="M' + c[0] + ' ' + (c[1] - 4) + ' l1.2 2.8 l2.8 1.2 l-2.8 1.2 l-1.2 2.8 l-1.2 -2.8 l-2.8 -1.2 l2.8 -1.2 z" fill="' + gold + '"/>'; }).join('')); },
+    papacy: function () {
+      var key = function (c, d) { return '<g stroke="' + K + '" stroke-width=".9" stroke-linejoin="round" fill="' + c + '"><path d="M-2.2 -24 h4.4 V20 h-4.4 z"/><path d="M2 -24 h12 v5 h-3 v3 h3 v5 h-12 z M7 -21 v7" /><path d="M-3.6 13 h7.2 v3 h-7.2 z"/><path fill-rule="evenodd" d="M0 17 a8 8 0 1 0 .1 0 z M0 21 a4 4 0 1 1 -.1 0 z"/></g>' + line('M-.8 -22 V12', d, .8, '.8'); };
+      return field(red) + diaper(gold, .25) + '<g transform="translate(40 50) rotate(38)">' + key(silver, '#fff') + '</g><g transform="translate(40 50) rotate(-38) scale(-1 1)">' + key(gold, '#fff4d8') + '</g>' + edge('M31 31 Q29 14 40 9 Q51 14 49 31 Z', pale) + rep(3, function (i) { var y = 28.6 - i * 6.6, w = 10 - i * 1.5; return '<path d="M' + (40 - w) + ' ' + y + ' q' + w + ' 3 ' + 2 * w + ' 0 v-3 l-2 1 l-2 -2.4 l-2 2.4 l' + n1(-(w - 6)) + ' .4 l' + n1(-(w - 6)) + ' -.4 l-2 -2.4 l-2 2.4 l-2 -1 z" fill="' + gold + '" stroke="' + K + '" stroke-width=".6"/>'; }) + line('M40 9 V3.4 M37.6 5.4 h4.8', gold, 1.4); },
+    // половина — полосы Арпадов, половина — двойной крест на трёх холмах
+    hungary: function () { return rep(8, function (i) { return '<rect y="' + (6 + i * 10) + '" width="40" height="10" fill="' + (i % 2 ? silver : '#b32028') + '"/>'; }) + '<rect x="40" width="40" height="92" fill="#b32028"/>' + (small ? '' : rep(7, function (i) { return line('M0 ' + (16 + i * 10) + ' h40', K, .5, '.6'); })) + edge('M40 78 V66 Q45 58 50 64 Q56 54 62 63 Q68 58 76 66 V92 H40 Z', '#2f7a46') + edge('M54.4 58 V36.4 H46 v-4.4 h8.4 V26 H49 v-4 h5.4 v-7 h4.4 v7 H64 v4 h-5.2 v6 H67 v4.4 h-8.2 V58 Z', silver) + edge('M50 60 l-1 -5.4 l3.6 2 l4 -3.4 l4 3.4 l3.6 -2 l-1 5.4 z', gold, .7) + line('M40 0 V92', gold, 1.6); },
+    serbia: function () { return field('#b02028') + diaper(gold, .2) + '<g transform="translate(4.8 4.6) scale(.88)">' + eagleH(pale, '#4a1a1a', gold) + '<path d="M33.6 42 h12.8 v9 q0 6 -6.4 8.4 q-6.4 -2.4 -6.4 -8.4 z" fill="#b02028" stroke="' + K + '" stroke-width=".8"/>' + line('M40 42.6 V58.6 M34 48.6 h12', pale, 1.8) + '</g>'; },
+    aragon: function () { return field(gold) + diaper('#8a5a18', .3) + rep(4, function (i) { return '<rect x="' + (13.6 + i * 15.1) + '" width="7.6" height="92" fill="#bc2028" stroke="' + K + '" stroke-width=".7"/>' + line('M' + n1(15.4 + i * 15.1) + ' 0 V92', '#f08a7a', .8, '.6'); }); },
+    // четверти: французские лилии и старая Бургундия
+    burgundy: function () {
+      var q1 = function (x, y, w, h) { return '<g><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="#1f3f8f"/>' + [[.3, .32], [.7, .32], [.5, .68]].map(function (c) { return lily(n1(x + w * c[0]), n1(y + h * c[1]), .78); }).join('') + '<rect x="' + (x + 1.6) + '" y="' + (y + 1.6) + '" width="' + (w - 3.2) + '" height="' + (h - 3.2) + '" fill="none" stroke="' + silver + '" stroke-width="3.2"/><rect x="' + (x + 1.6) + '" y="' + (y + 1.6) + '" width="' + (w - 3.2) + '" height="' + (h - 3.2) + '" fill="none" stroke="#bc2028" stroke-width="3.2" stroke-dasharray="5 5"/></g>'; };
+      var q2 = function (x, y, w, h, n) { return '<clipPath id="' + id + n + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '"/></clipPath><g clip-path="url(#' + id + n + ')"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + gold + '"/>' + rep(5, function (i) { return line('M' + (x - 40 + i * 17) + ' ' + (y - 2) + ' l48 48', '#1f3f8f', 6); }) + '<rect x="' + (x + 1.4) + '" y="' + (y + 1.4) + '" width="' + (w - 2.8) + '" height="' + (h - 2.8) + '" fill="none" stroke="#bc2028" stroke-width="2.8"/></g>'; };
+      return q1(6, 6, 34, 36) + q2(40, 6, 34, 36, 'a') + q2(6, 42, 34, 46, 'b') + q1(40, 42, 34, 46) + line('M40 0 V92 M0 42 H80', K, 1); },
+    albania: function () { return field('#b81e26') + diaper('#5a0a10', .4) + '<g transform="translate(4.8 9) scale(.88)">' + eagleH('#17121a', '#8a5a5a', gold) + '</g>' + '<path d="M40 9 l1.5 3.6 l3.9 -.5 l-2.4 3.1 l2.4 3.1 l-3.9 -.5 l-1.5 3.6 l-1.5 -3.6 l-3.9 .5 l2.4 -3.1 l-2.4 -3.1 l3.9 .5 z" fill="' + gold + '" stroke="' + K + '" stroke-width=".6"/>'; }
+  };
+  return '<svg class="emblem" viewBox="2 2 76 88" width="' + (size || 80) + '" aria-hidden="true"><defs><clipPath id="' + id + '"><path d="' + sh + '"/></clipPath></defs>' +
+    '<g clip-path="url(#' + id + ')">' + (I[kind] ? I[kind]() : field(red)) + '<path d="M0 0 H34 Q14 34 26 92 H0 Z" fill="#fff" opacity=".1"/><path d="M80 0 V92 H30 Q66 70 68 0 Z" fill="#000" opacity=".16"/></g><path d="' + sh + '" fill="none" stroke="' + K + '" stroke-width="5"/><path d="' + sh + '" fill="none" stroke="' + gold + '" stroke-width="2.8"/>' + line('M6.6 6.4 H73.4 M6.4 7 V44', SC.light, .8, '.9') + '</svg>';
 }
 var EMBLEMS = { st_byz: 'byz', st_ottoman: 'ottoman', st_venice: 'venice', st_genoa: 'genoa', st_papacy: 'papacy', st_hungary: 'hungary', st_serbia: 'serbia', st_aragon: 'aragon', st_burgundy: 'burgundy', st_albania: 'albania' };
 
