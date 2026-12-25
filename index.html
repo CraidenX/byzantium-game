@@ -355,7 +355,7 @@ body[data-color="black"]{background-image:radial-gradient(circle at 50% -10%, #2
 .wrap.out{background:rgba(20,10,28,.12)}
 
 /* ---- 1.8: главное меню — Золотые ворота ---- */
-.gate{position:relative;width:100%;max-width:660px;margin:auto;text-align:center;filter:drop-shadow(0 18px 34px rgba(0,0,0,.65));animation:pop .4s ease-out}
+.gate{position:relative;width:100%;max-width:660px;margin:auto;text-align:center;animation:pop .4s ease-out}
 .gate-top,.gate-base{display:block;width:100%;height:auto;position:relative;z-index:1}
 .gate-top{margin-bottom:-1px}.gate-base{margin-top:-1px}
 .gate-body{position:relative;padding:4px 13.4% 14px}
@@ -371,8 +371,7 @@ body[data-color="black"]{background-image:radial-gradient(circle at 50% -10%, #2
 .gate .kicker::before,.gate .kicker::after{content:'';flex:1;max-width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
 .gate .kicker::after{transform:scaleX(-1)}
 .gate h1{margin:8px 0 10px;font-weight:normal;font-size:35px;line-height:1.12;letter-spacing:.03em;color:var(--gold2);
-  background:linear-gradient(100deg,#c99a3e 0,#fbe9b0 28%,#d8b45a 48%,#fff3c9 62%,#c08f36 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:goldrun 9s ease-in-out infinite alternate}
-@keyframes goldrun{from{background-position:0 0}to{background-position:100% 0}}
+  background:linear-gradient(100deg,#c99a3e 0,#fbe9b0 28%,#d8b45a 48%,#fff3c9 62%,#c08f36 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-position:35% 0}
 .gate p{margin:0 0 16px;font-size:16px;line-height:1.5}
 .gate .sub{color:var(--gold);margin:-4px 0 12px}
 .gate .main-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -388,11 +387,13 @@ body[data-color="black"]{background-image:radial-gradient(circle at 50% -10%, #2
 .tile small{display:block;color:var(--gold);font-size:12.5px}
 .tile:hover,.tile:focus-visible{color:var(--gold2)}
 .tile:hover .ic,.tile:focus-visible .ic{transform:translateY(-2px);box-shadow:0 0 0 3px var(--bg2),0 0 0 4px var(--gold),0 0 16px rgba(240,215,140,.45)}
-.gate-top .fl{transform-box:fill-box;transform-origin:50% 100%;animation:lampf 1.7s ease-in-out infinite alternate}
-.gate-top .fl.b{animation-duration:2.3s}
-@keyframes lampf{0%{transform:scale(1,1)}35%{transform:scale(.9,1.12)}70%{transform:scale(1.06,.93)}100%{transform:scale(.95,1.08)}}
-.gate-top .tw{animation:tw 3.6s ease-in-out infinite}
-@keyframes tw{0%,70%,100%{opacity:0}85%{opacity:1}}
+.gate-head{position:relative}
+.gate-head i{position:absolute;z-index:2;will-change:transform,opacity;pointer-events:none}
+.flame{left:22.19%;top:61.2%;width:1.7%;height:6%;margin-left:-.85%;border-radius:50% 50% 45% 45%/72% 72% 28% 28%;background:radial-gradient(circle at 50% 78%,#fffbe0,#ffd98a 45%,#f09a3c);transform-origin:50% 100%;animation:lampf 1.7s ease-in-out infinite alternate}
+.flame.b{left:77.81%;animation-duration:2.3s}
+@keyframes lampf{0%{transform:scale(1,1)}35%{transform:scale(.9,1.14)}70%{transform:scale(1.06,.93)}100%{transform:scale(.95,1.1)}}
+.glint{width:2.6%;aspect-ratio:1;margin:-1.3% 0 0 -1.3%;background:#fffbe6;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);opacity:0;animation:tw2 3.6s ease-in-out infinite}
+@keyframes tw2{0%,70%,100%{opacity:0;transform:scale(.6)}85%{opacity:1;transform:scale(1)}}
 .gate .ins{font-size:18px;letter-spacing:6px;fill:#f0d78c}
 @media (max-width:600px){.gate-body{padding:2px 12.6% 10px}.gate h1{font-size:25px}.gate p{font-size:15px}.gate .main-btns{gap:8px}.gate .main-btns .btn{font-size:15px;padding:11px 6px}.gate .main-btns .big{font-size:18px}
   .tiles{gap:4px}.tile{font-size:12px}.tile .ic{width:42px;height:42px}.gate .kicker{font-size:12px;gap:8px}.wrap.out .overlay{padding-left:0;padding-right:0}}
@@ -496,6 +497,64 @@ body[data-color="black"]{background-image:radial-gradient(circle at 50% -10%, #2
 .act.sel{animation:sway 3.4s ease-in-out infinite}
 .turnin{animation:turnin .5s ease-out}
 @keyframes turnin{from{opacity:.6}to{opacity:1}}
+/* ---- 1.8: окна событий — киот с карнизом и колоннами ---- */
+.kiot{display:flex;flex-direction:column;width:100%;max-width:720px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);animation:pop .28s ease-out}
+.kiot-top,.kiot-base{display:block;width:100%;height:auto;flex:none;position:relative;z-index:1}
+.kiot-m{display:flex;flex:0 1 auto;min-height:0;margin:-1px 3.2%}
+.kiot-m>.pil{flex:none;width:20px;border:solid rgba(10,5,14,.8);border-width:0 1px;background:
+  linear-gradient(90deg,rgba(0,0,0,.6),rgba(255,235,200,.34) 34%,rgba(0,0,0,0) 56%,rgba(0,0,0,.65)),
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='120'><path d='M-4 14 Q10 34 14 58 T24 96 M6 -6 Q12 24 24 34 M-4 84 Q8 96 12 126' fill='none' stroke='%23f0d9c0' stroke-width='.9' opacity='.32'/></svg>"),linear-gradient(var(--purple),var(--purple))}
+.overlay .kiot .modal{flex:1;min-width:0;max-width:none;max-height:none;border:0;border-radius:0;box-shadow:none;animation:none;padding:14px 22px 18px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44'><path d='M22 9 l3 10 10 3 -10 3 -3 10 -3 -10 -10 -3 10 -3 z' fill='none' stroke='%23d8b45a' stroke-width='.7' opacity='.11'/></svg>"),radial-gradient(110% 320px at 50% 0,rgba(142,63,174,.3),transparent 75%);background-repeat:repeat,no-repeat;background-position:0 0,0 0}
+.kiot .modal::before,.kiot .modal::after{display:none}
+.kiot .kicker{text-align:center}
+.kiot .modal h2{text-align:center;font-size:28px;line-height:1.15;margin:4px 0 12px}
+.kiot .modal h2::after{content:'';display:block;height:9px;margin:9px auto 0;max-width:260px;background:
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='9' height='9'><path d='M4.5 0 L9 4.5 4.5 9 0 4.5 Z' fill='%23d8b45a'/></svg>") center no-repeat,linear-gradient(90deg,transparent,var(--gold) 45%,transparent 46%,transparent 54%,var(--gold) 55%,transparent) center/100% 1px no-repeat}
+.evt>p::first-letter{float:left;font-size:3.1em;line-height:.8;padding:5px 9px 0 0;color:var(--gold2);text-shadow:0 2px 0 #5a2a14,0 0 14px rgba(240,215,140,.35)}
+.evt .note{position:relative;border:1px solid rgba(216,180,90,.32);border-left:3px solid var(--gold);border-radius:4px;background:rgba(10,5,14,.36);padding:10px 14px 11px;margin:14px 0}
+.evt .note::before{content:attr(data-h);display:block;font-style:normal;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+.evt .mini{justify-content:center;border-top:1px solid rgba(216,180,90,.25);border-bottom:1px solid rgba(216,180,90,.25);padding:8px 0;margin:12px 0}
+.kiot .opts{gap:10px}
+.kiot .opt{padding:12px 14px 12px 60px;min-height:62px;border-color:rgba(216,180,90,.4);background:linear-gradient(100deg,var(--panel2),var(--panel));box-shadow:inset 0 0 0 3px rgba(18,10,24,.55),inset 0 0 0 4px rgba(216,180,90,.14)}
+.opt .num{position:absolute;left:13px;top:12px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--gold2);border:1px solid var(--gold);background:radial-gradient(circle at 35% 28%,#a32338,#5c1020);box-shadow:0 0 0 3px rgba(18,10,24,.7);transition:transform .15s}
+.kiot .opt:hover:not(:disabled){border-color:var(--gold2);background:linear-gradient(100deg,#4a2a5c,var(--panel2))}
+body[data-color]:not([data-color="purple"]) .kiot .opt:hover:not(:disabled){background:var(--panel2)}
+.opt:hover:not(:disabled) .num{transform:scale(1.1)}
+.kiot .result{border:1px solid rgba(127,207,138,.45);border-left:3px solid var(--good);border-radius:4px;background:rgba(30,60,38,.45);padding:12px 14px;font-size:16px}
+.overlay.arrive .kiot{transform-origin:50% 0;animation:unroll .65s cubic-bezier(.2,.9,.3,1)}
+.overlay.arrive .kiot .modal{animation:none}
+/* указы: медальон, мозаичная кромка, ценник */
+.act{border-top-width:7px;background-image:linear-gradient(170deg,var(--panel2),var(--panel)),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='7'><rect width='28' height='7' fill='%23160b1e'/><rect x='1' y='1' width='5' height='5' fill='%23d8b45a'/><rect x='8' y='1' width='5' height='5' fill='%238e1c2c'/><rect x='15' y='1' width='5' height='5' fill='%23f0d78c'/><rect x='22' y='1' width='5' height='5' fill='%232e6e8e'/></svg>");background-repeat:no-repeat,repeat-x;border-color:transparent rgba(216,180,90,.38) rgba(216,180,90,.38);padding:12px 12px 32px}
+body[data-color] .act.sel{background-image:linear-gradient(170deg,var(--panel2),var(--purple) 160%),linear-gradient(90deg,#d8b45a,#f0d78c,#d8b45a);border-color:transparent var(--gold) var(--gold)}
+.act .h{align-items:center}
+.act .medal{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin-right:10px;border-radius:50%;font-size:19px;border:1px solid var(--gold);background:radial-gradient(circle at 35% 28%,var(--purple),var(--bg));box-shadow:0 0 0 3px rgba(18,10,24,.75),0 0 0 4px rgba(216,180,90,.3)}
+.act .n{line-height:1.15}
+.act .c{position:absolute;top:-15px;right:12px;padding:2px 10px;border:1px solid var(--gold);border-radius:999px;background:var(--bg);font-size:13px}
+.actions{row-gap:20px;padding-top:8px}
+.act .sign{height:24px}
+.act .ds{font-size:13.5px;line-height:1.35}
+.act .chips{margin-top:auto;padding-top:8px;border-top:1px solid rgba(216,180,90,.18)}
+.stat{display:flex;flex-direction:column;border-color:rgba(216,180,90,.3)}
+.stat .bar{margin-top:auto}
+.stat .sub{margin-bottom:5px}
+@media (max-width:600px){.kiot-m{margin:-1px 1.5%}.kiot-m>.pil{width:9px}.overlay:has(.kiot){padding:8px 4px}.kiot{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}.overlay .kiot .modal{padding:10px 13px 14px}.kiot .modal h2{font-size:23px}
+  .kiot .opt{padding:11px 11px 11px 50px}.opt .num{left:9px;top:11px;width:31px;height:31px;font-size:16px}}
+
+/* ---- 1.8: быстродействие ----
+   Фон на весь экран браузер перерисовывал целиком на каждом кадре из-за мелких анимаций внутри SVG. Теперь фон рисуется один раз
+   и только сдвигается видеокартой; бесконечные анимации теней и фильтров убраны, под открытым окном фон стоит. */
+.bgart .scene *{animation:none!important}
+.bgart .scene{will-change:transform}
+.dust i{box-shadow:none;will-change:transform,opacity}
+body:has(.overlay .modal) .bgart .scene,body:has(.overlay .modal) .dust i{animation-play-state:paused}
+.scene .kbg{animation:none}
+.top .title,.modal h2{animation:none}
+.overlay .modal h2{animation:dropin .4s ease-out backwards .05s}
+.overlay .modal{animation:pop .28s ease-out}
+.overlay.arrive .modal{animation:unroll .65s cubic-bezier(.2,.9,.3,1)}
+.footer .btn:not(:disabled){animation:none}
+.act.sel{will-change:transform}
 </style>
 </head>
 <body>
@@ -3780,10 +3839,10 @@ function gate(inner) {
   var arc = function (rx, ry, c, w, o) { return '<path d="M' + (320 - rx) + ' 250 A' + rx + ' ' + ry + ' 0 0 1 ' + (320 + rx) + ' 250" fill="none" stroke="' + c + '" stroke-width="' + w + '" opacity="' + (o || 1) + '"/>'; };
   var cap = function (x) { return '<g transform="translate(' + x + ' 0)"><path d="M-27 250 h54 l-5 9 h-44 z" fill="#e6d3a4" stroke="' + dk + '"/><path d="M-22 259 h44 q-2 14 -5 19 h-34 q-3 -5 -5 -19 z" fill="#cdb27a" stroke="' + dk + '"/>' +
     '<path d="M-15 276 q-6 -8 -3 -15 q7 4 6 15 M0 276 q-6 -8 0 -16 q6 8 0 16 M15 276 q6 -8 3 -15 q-7 4 -6 15" fill="#8a6c3a" stroke="#5c4522" stroke-width=".8"/><rect x="-21" y="278" width="42" height="4" fill="' + G1 + '" stroke="' + dk + '" stroke-width=".8"/></g>'; };
-  var lamp = function (x, b) { return '<g transform="translate(' + x + ' 0)"><path d="M0 128 V172 M0 172 L-9 190 M0 172 L9 190" stroke="' + G1 + '" stroke-width="1" fill="none"/><circle cy="186" r="30" fill="url(#gt-gl)"/>' +
-    '<path class="fl ' + b + '" d="M0 172 q6 9 0 17 q-6 -8 0 -17" fill="#ffd98a"/><path d="M-10 189 h20 q-1 12 -10 14 q-9 -2 -10 -14 z" fill="#8e1c2c" stroke="' + G2 + '" stroke-width="1.2"/><circle cy="205.500" r="2" fill="' + G2 + '"/></g>'; };
-  var star = function (x, y, d) { return '<path class="tw" style="animation-delay:' + d + 's" d="M0 -8 L1.300 -1.300 8 0 1.300 1.300 0 8 -1.300 1.300 -8 0 -1.300 -1.300 z" fill="#fffbe6" transform="translate(' + x + ' ' + y + ')"/>'; };
-  var top = '<svg class="gate-top" viewBox="0 0 640 282" aria-hidden="true"><defs><clipPath id="gt-c"><path d="M70 282 V250 A250 178 0 0 1 570 250 V282 Z"/></clipPath>' +
+  var lamp = function (x) { return '<g transform="translate(' + x + ' 0)"><path d="M0 128 V172 M0 172 L-9 190 M0 172 L9 190" stroke="' + G1 + '" stroke-width="1" fill="none"/><circle cy="186" r="30" fill="url(#gt-gl)"/>' +
+    '<path d="M-10 189 h20 q-1 12 -10 14 q-9 -2 -10 -14 z" fill="#8e1c2c" stroke="' + G2 + '" stroke-width="1.2"/><circle cy="205.500" r="2" fill="' + G2 + '"/></g>'; };
+  var star = function (x, y, d) { return '<i class="glint" style="left:' + n1(x / 6.4) + '%;top:' + n1(y / 2.82) + '%;animation-delay:' + d + 's"></i>'; };
+  var top = '<div class="gate-head"><svg class="gate-top" viewBox="0 0 640 282" aria-hidden="true"><defs><clipPath id="gt-c"><path d="M70 282 V250 A250 178 0 0 1 570 250 V282 Z"/></clipPath>' +
     '<linearGradient id="gt-f" x1="0" y1="0" x2="0" y2="1"><stop offset=".62" stop-color="var(--bg2)" stop-opacity="0"/><stop offset="1" stop-color="var(--bg2)"/></linearGradient>' +
     '<radialGradient id="gt-gl"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>' +
     '<path id="gt-l" d="M54.5 250 A265.5 192.5 0 0 1 320 57.5"/><path id="gt-r" d="M320 57.5 A265.5 192.5 0 0 1 585.5 250"/></defs>' +
@@ -3792,9 +3851,9 @@ function gate(inner) {
     arc(272, 199, dk, 48) + arc(272, 199, 'var(--purple)', 42) + arc(272, 199, dk, 26, .38) + arc(294, 221, G1, 2) + arc(250, 177, G1, 2.5) +
     tess(288, 215, 118, [G1, '#8e1c2c', G2, '#2e6e8e'], 5) + tess(256, 183, 104, [G2, '#2e6e8e', G1, '#8e1c2c'], 5) +
     '<text class="ins" text-anchor="middle" aria-hidden="true"><textPath href="#gt-l" startOffset="50%">ΒΑΣΙΛΕΥΟΥΣΑ</textPath></text><text class="ins" text-anchor="middle"><textPath href="#gt-r" startOffset="50%">ΤΩΝ ΠΟΛΕΩΝ</textPath></text>' +
-    lamp(142, '') + lamp(498, 'b') + cap(50) + cap(590) +
+    lamp(142) + lamp(498) + cap(50) + cap(590) +
     '<circle cx="320" cy="50" r="41" fill="' + dk + '"/><circle cx="320" cy="50" r="39" fill="#7a1626" stroke="' + G1 + '" stroke-width="3"/><circle cx="320" cy="50" r="33.500" fill="none" stroke="' + G2 + '" stroke-width="1.200" stroke-dasharray="2.500 3"/>' +
-    '<g transform="translate(320 52) scale(.68) translate(-40 -46)">' + eagleH(G2, '#5a3a10', '#c8902c') + '</g>' + star(52, 196, 0) + star(286, 30, 1.3) + star(356, 72, 2.2) + star(590, 208, .7) + '</svg>';
+    '<g transform="translate(320 52) scale(.68) translate(-40 -46)">' + eagleH(G2, '#5a3a10', '#c8902c') + '</g></svg><i class="flame"></i><i class="flame b"></i>' + star(52, 196, 0) + star(286, 30, 1.3) + star(356, 72, 2.2) + star(590, 208, .7) + '</div>';
   var foot = function (x) { return '<path d="M' + (x - 21) + ' 0 h42 v5 h4 v7 h-50 v-7 h4 z" fill="#cdb27a" stroke="' + dk + '"/>'; };
   var base = '<svg class="gate-base" viewBox="0 0 640 44" aria-hidden="true"><rect x="50" width="540" height="13" fill="var(--bg2)"/>' + foot(50) + foot(590) +
     '<rect x="14" y="12" width="612" height="17" fill="var(--purple)" stroke="' + G1 + '" stroke-width="1.500"/>' + rep(50, function (i) { return '<path d="M' + (26 + i * 12) + ' 15.500 l5 5 -5 5 -5 -5 z" fill="' + [G1, '#8e1c2c', G2, '#2e6e8e'][i % 4] + '"/>'; }) +
@@ -4014,13 +4073,32 @@ function renderGame() {
   app.innerHTML = h;
 }
 
+// Окна партии — киот: карниз с медальоном, колонны и цоколь вокруг прокручиваемого окна
+var KIOT = null;
+function kiot(html) {
+  if (!html) return html;
+  if (!KIOT) {
+    var G1 = '#d8b45a', G2 = '#f0d78c', dk = '#160b1e', CS = [G1, '#8e1c2c', G2, '#2e6e8e'];
+    var cap = function (x) { return '<path d="M' + (x - 17) + ' 66 h34 l-4 6 h-26 z" fill="#e6d3a4" stroke="' + dk + '"/><path d="M' + (x - 13) + ' 72 h26 q-1 8 -3 12 h-20 q-2 -4 -3 -12 z" fill="#cdb27a" stroke="' + dk + '"/><path d="M' + (x - 6) + ' 83 q-3 -5 0 -9 q3 4 0 9 M' + (x + 6) + ' 83 q-3 -5 0 -9 q3 4 0 9" fill="#8a6c3a"/>'; };
+    var foot = function (x) { return '<path d="M' + (x - 13) + ' 0 h26 v4 h3 v6 h-32 v-6 h3 z" fill="#cdb27a" stroke="' + dk + '"/>'; };
+    KIOT = { top: '<svg class="kiot-top" viewBox="0 -14 720 99" aria-hidden="true"><path d="M23 64 h674 v21 h-674 z" fill="var(--bg2)"/>' +
+      '<path d="M10 42 H270 Q306 40 318 18 A48 48 0 0 1 402 18 Q414 40 450 42 H710 V60 H10 Z" fill="var(--purple)" stroke="' + G1 + '" stroke-width="1.600"/>' +
+      rep(56, function (i) { var x = 24 + i * 12.2; return x > 306 && x < 414 ? '' : '<path d="M' + n1(x) + ' 46 l5 5 -5 5 -5 -5 z" fill="' + CS[i % 4] + '"/>'; }) +
+      '<rect x="2" y="59" width="716" height="8" fill="#cdb27a" stroke="' + dk + '"/><path d="M3 61 H717" stroke="#f3e2b4" stroke-width="1.200"/>' + cap(34) + cap(686) +
+      '<circle cx="360" cy="38" r="34" fill="#7a1626" stroke="' + G1 + '" stroke-width="2.500"/><circle cx="360" cy="38" r="29.500" fill="none" stroke="' + G2 + '" stroke-width="1" stroke-dasharray="2 2.600"/>' +
+      '<g transform="translate(360 40) scale(.6) translate(-40 -46)">' + eagleH(G2, '#5a3a10', '#c8902c') + '</g></svg>',
+      base: '<svg class="kiot-base" viewBox="0 0 720 28" aria-hidden="true"><rect x="23" width="674" height="11" fill="var(--bg2)"/>' + foot(34) + foot(686) +
+      '<rect x="10" y="10" width="700" height="9" fill="var(--purple)" stroke="' + G1 + '" stroke-width="1.200"/><rect x="2" y="19" width="716" height="8" fill="#b99c62" stroke="' + dk + '"/><path d="M3 20.500 H717" stroke="#f3e2b4"/></svg>' };
+  }
+  return html.replace(/^(<div class="overlay[^>]*>)/, '$1<div class="kiot">' + KIOT.top + '<div class="kiot-m"><i class="pil"></i>').slice(0, -6) + '<i class="pil"></i></div>' + KIOT.base + '</div></div>';
+}
 function renderOverlay() {
   var s = S;
   if (s.phase === 'done') return '';
-  if (s.lastResult) return resultModal();
-  if (s.phase === 'events' && !s.hideEvent) return eventModal();
-  if (s.phase === 'siege') return siegeModal();
-  if (s.phase === 'over') return endModal();
+  if (s.lastResult) return kiot(resultModal());
+  if (s.phase === 'events' && !s.hideEvent) return kiot(eventModal());
+  if (s.phase === 'siege') return kiot(siegeModal());
+  if (s.phase === 'over') return kiot(endModal());
   return '';
 }
 
@@ -4037,15 +4115,15 @@ function eventModal() {
   var s = S, ev = G.currentEvent(s);
   if (!ev) return '';
   var opts = ev.options(s);
-  var h = '<div class="overlay' + (arriving ? ' arrive' : '') + '"><div class="modal">' +
+  var h = '<div class="overlay' + (arriving ? ' arrive' : '') + '"><div class="modal evt">' +
     '<div class="kicker">' + (ev.kicker ? tx('📜 Историческое событие · ','📜 Historical event · ') + ev.kicker : (ev.from !== undefined ? tx('📜 Историческое событие · ','📜 Historical event · ') : tx('⚜ Событие · ','⚜ Event · ')) + G.dateOf(s)) + '</div>' +
     '<h2>' + ev.title + '</h2>' + sceneSVG(ev.id) + (function () { var done = {}, t = loreLinks(G.evText(ev, s), done);
-      return '<p>' + t + '</p>' + (ev.note ? '<div class="note">' + loreLinks(ev.note, done) + '</div>' : ''); })() +
+      return '<p>' + t + '</p>' + (ev.note ? '<div class="note" data-h="' + tx('Историческая справка','Historical note') + '">' + loreLinks(ev.note, done) + '</div>' : ''); })() +
     '<div class="mini">' + ['gold', 'walls', 'garrison', 'west', 'unity', 'threat', 'morea'].map(function (k) { return '<span title="' + G.STATS[k].name + '">' + G.STATS[k].icon + ' ' + s[k] + '</span>'; }).join('') + '</div>' +
     '<div class="opts">';
   opts.forEach(function (o, i) {
     var ok = G.optionAvailable(s, o);
-    h += '<button class="opt" data-opt="' + i + '" ' + (ok ? '' : 'disabled') + '><span class="t">' + o.text + '</span>' +
+    h += '<button class="opt" data-opt="' + i + '" ' + (ok ? '' : 'disabled') + '><span class="num" aria-hidden="true">' + 'ΑΒΓΔΕϚΖ'.charAt(i) + '</span><span class="t">' + o.text + '</span>' +
       chips(o.eff, s) + (o.hint ? '<span class="hint">' + o.hint + '</span>' : '') + (ok ? '' : '<span class="why">' + (o.reqText || tx('Недоступно','Unavailable')) + '</span>') + '</button>';
   });
   return h + tx('</div><div class="row"><button class="btn ghost" data-a="defer">Отложить решение — посмотреть ресурсы</button></div></div></div>','</div><div class="row"><button class="btn ghost" data-a="defer">Postpone decision – check resources</button></div></div></div>');
@@ -4295,7 +4373,7 @@ function renderPopup() {
       tx('<p><b style="color:var(--gold2);font-weight:normal">«Последние годы Константинополя»</b> — пошаговая историческая стратегия.</p>','<p><b style="color:var(--gold2);font-weight:normal">The Last Years of Constantinople</b> is a turn-based historical strategy game.</p>') +
       tx('<p>© 2026 Craiden_x. Все права защищены.<br>Идея, геймдизайн и историческая редактура — Craiden_x.<br>Код, тексты и иллюстрации созданы с помощью ИИ.</p>','<p>© 2026 Craiden_x. All rights reserved.<br>Concept, game design and historical editing – Craiden_x.<br>Code, text and illustrations created with the assistance of AI.</p>') +
       tx('<div class="lh" style="margin-top:12px"><span>ЧТО НОВОГО</span></div><ul>','<div class="lh" style="margin-top:12px"><span>WHAT\'S NEW</span></div><ul>') +
-      tx('<li><b>1.8.0</b> — новое главное меню: врата с мозаикой, колоннами и лампадами; новая тема «Варяжская стража»; переписан раздел «Как играть».</li>','<li><b>1.8.0</b> – new main menu: a gate with mosaics, columns and oil lamps; new theme "The Varangian Guard"; rewritten "How to Play" section.</li>') +
+      tx('<li><b>1.8.0</b> — новое главное меню: врата с мозаикой, колоннами и лампадами; новая тема «Варяжская стража»; переписан раздел «Как играть»; новый вид событий и указов, игра работает заметно быстрее.</li>','<li><b>1.8.0</b> – new main menu: a gate with mosaics, columns and oil lamps; new theme "The Varangian Guard"; rewritten "How to Play" section; redesigned events and decrees, much smoother performance.</li>') +
       tx('<li><b>1.7.1</b> — выбор языка при первом запуске.</li>','<li><b>1.7.1</b> – language selection on first launch.</li>') +
       tx('<li><b>1.7.0</b> — полный перевод игры на английский: события, концовки, Исторический зал. Язык можно сменить посреди партии.</li>','<li><b>1.7.0</b> – complete English translation: events, endings and the History Hall. You can switch languages mid-game.</li>') +
       tx('<li><b>1.6.0</b> — новые портреты, сцены, фоны и гербы, музыка с живыми инструментами, полностью переписанные тексты событий и Исторического зала.</li>','<li><b>1.6.0</b> – new portraits, scenes, backgrounds and coats of arms, music with live instruments, fully rewritten event and History Hall texts.</li>') +
