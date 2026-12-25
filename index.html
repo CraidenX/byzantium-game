@@ -581,6 +581,24 @@ body[data-ws="full"] .wrap.out{max-width:none}
 @media (min-width:601px){body[data-fs="xl"]:not([data-ws="l"]):not([data-ws="full"]) .stats{grid-template-columns:repeat(4,1fr)}}
 .tab .aa{color:var(--gold2);margin-right:7px;line-height:1}
 @media (max-width:600px){.ws-set{display:none}.kiot .opt{padding-left:calc(18px + 30px*var(--fs))}}
+/* ---- 1.10: громкость, плеер, выбор размера текста на старте ---- */
+.vol{display:flex;align-items:center;gap:10px;margin:8px 0}
+.vol .btn{padding:0;width:44px;height:44px;flex:none;font-size:calc(20px*var(--fs));line-height:1}
+.vol b{min-width:3.2em;color:var(--gold2);font-weight:normal;font-size:calc(18px*var(--fs))}
+.vbs{display:flex;flex:1;max-width:340px;height:44px}
+.vb{flex:1;min-width:0;height:100%;padding:0 2px;background:none;border:0;display:flex;align-items:flex-end}
+.vb i{display:block;width:100%;border-radius:2px;background:var(--panel2);border:1px solid var(--line)}
+.vb.on i{background:linear-gradient(0deg,var(--purple2),var(--gold));border-color:var(--gold)}
+.vb:hover i{border-color:var(--gold2)}
+.np{display:flex;align-items:center;gap:12px;margin:8px 0 4px;font-size:calc(14px*var(--fs));color:var(--muted)}
+.np .btn{flex:none}.np b{color:var(--gold2);font-weight:normal}
+.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.sizes .lang{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;padding:10px 6px;font-size:15px;line-height:1.15}
+.sizes .aa{display:flex;align-items:center;height:48px;line-height:1}
+.lang.on{border-color:var(--gold2);background:var(--purple);box-shadow:0 0 0 2px var(--gold) inset}
+.gate p.sample{font-size:calc(16px*var(--fs));min-height:4.5em;margin:12px 0}
+.gate p.sizenote{font-size:calc(13px*var(--fs));color:var(--muted);margin:10px 0 0}
+@media (max-width:600px){.sizes{grid-template-columns:1fr 1fr}.np{align-items:flex-start;flex-direction:column;gap:6px}.vol{gap:8px;flex-wrap:wrap}.vbs{flex:1 0 100%;max-width:none;order:-1}.vol b{flex:1;text-align:center;order:1}.vol .btn:last-of-type{order:2}}
 </style>
 </head>
 <body>
@@ -2211,7 +2229,7 @@ var ENDINGS = {
 };
 
 root.Game = {
-  armySize: armySize, minorOutcomes: minorOutcomes, EPILOGUES: EPILOGUES, VERSION: '1.9.0', LAST_TURN: LAST_TURN, STATS: STATS, ACTIONS: ACTIONS, HIST: HIST, RANDOM: RANDOM, ENDINGS: ENDINGS,
+  armySize: armySize, minorOutcomes: minorOutcomes, EPILOGUES: EPILOGUES, VERSION: '1.10.0', LAST_TURN: LAST_TURN, STATS: STATS, ACTIONS: ACTIONS, HIST: HIST, RANDOM: RANDOM, ENDINGS: ENDINGS,
   DIFFS: DIFFS, RULERS: RULERS, forecast: forecast, untilSiege: untilSiege,
   rewind: rewind, rewindsLeft: rewindsLeft, canRewind: canRewind, omen: omen, councilOpen: councilOpen,
   SPEEDS: SPEEDS, lastTurn: lastTurn, H: H, P: P, urbanChance: urbanChance, dateOf: function (s) { return dateLabel(s.t, s.speed); },
@@ -2233,12 +2251,20 @@ var G = window.Game;
 var SAVE_KEY = 'constantinople-save-v3';
 var SOUND_KEY = 'constantinople-sound';
 var SETTINGS_KEY = 'constantinople-settings';
-var SETTINGS = { title: 'panorama', music: true, volume: 0.5, track: 'auto', bg: 'auto', ambience: true, anim: true, color: 'purple', lang: 'ru', fs: 'm', ws: 'm' };
+var SETTINGS = { title: 'panorama', music: true, volume: 0.5, track: 'auto', bg: 'auto', ambience: true, anim: true, color: 'purple', lang: 'ru', fs: 'm', ws: 'm', mv: 2 };
+function volumeBar() {
+  var v = Math.round(SETTINGS.volume * 10), bars = '';
+  for (var i = 1; i <= 10; i++) bars += '<button class="vb' + (i <= v ? ' on' : '') + '" data-vol="' + i + '" aria-label="' + i * 10 + '%"><i style="height:' + (22 + i * 7.8) + '%"></i></button>';
+  return '<div class="lh" style="margin-top:12px"><span>' + tx('ГРОМКОСТЬ МУЗЫКИ','MUSIC VOLUME') + '</span></div><div class="vol"><button class="btn ghost" data-a="vol-down" aria-label="' + tx('Тише','Quieter') + '"' + (v <= 0 ? ' disabled' : '') + '>−</button><div class="vbs">' + bars + '</div><button class="btn ghost" data-a="vol-up" aria-label="' + tx('Громче','Louder') + '"' + (v >= 10 ? ' disabled' : '') + '>+</button><b>' + v * 10 + '%</b></div>';
+}
+function setVolume(v) { SETTINGS.volume = Math.max(0, Math.min(10, v)) / 10; if (v > 0) SETTINGS.music = true; saveSettings(); Music.volume(); }
 var FONT_SIZES = { s: tx('Мелкий','Small'), m: tx('Обычный','Normal'), l: tx('Крупный','Large'), xl: tx('Очень крупный','Very Large') };
 var WINDOW_SIZES = { s: tx('Компактное','Compact'), m: tx('Обычное','Normal'), l: tx('Широкое','Wide'), full: tx('На весь экран','Full Width') };
 var COLORS = { purple: tx('Пурпур','Purple'), crimson: tx('Имперский багрянец','Imperial Crimson'), azure: tx('Лазурь Босфора','Azure of the Bosphorus'), emerald: tx('Изумруд Мореи','Emerald of Morea'), black: tx('Чёрное золото','Black Gold') };
 var TRACKS = { auto: tx('Авто — по ходу игры','Auto – follows the game'), varangian: tx('Варяжская стража','The Varangian Guard'), constantine: tx('Василевс','Basileus'), ottomans: tx('Полумесяц','Crescent'), mehmed: tx('Завоеватель','Conqueror'), festive: tx('Праздник','Festival'), march: tx('Марш Ромеев','March of the Romans'), heroic: tx('Героическая (осада)','Heroic (Siege)'), peace: tx('Глас','Voice'), liturgy: tx('Литургия','Liturgy'), morea: tx('Песни Мореи','Songs of Morea'), siege: tx('Плач о Городе','Lament for the City'), drums: tx('Барабаны осады','Drums of the Siege') };
-try { var _st = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null'); if (_st) for (var _k in _st) SETTINGS[_k] = _st[_k]; } catch (e) {}
+try { var _st = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null'); if (_st) { for (var _k in _st) SETTINGS[_k] = _st[_k];
+  // до 1.10 громкость была линейной, а выбранная тема играла вечно: пересчитываем шкалу и возвращаем смену тем
+  if (!_st.mv) { SETTINGS.volume = Math.round(Math.pow((+_st.volume || 0.5) * 0.9 / 1.6, 1 / 1.7) * 10) / 10; SETTINGS.track = 'auto'; } } } catch (e) {}
 function saveSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(SETTINGS)); } catch (e) {} }
 var BG_VARIANTS = { auto: tx('Авто — меняется по ходу игры','Auto – changes as you play'), panorama: tx('Город с моря','The City from the Sea'), walls: tx('Стены','Walls'), church: tx('Святая София','Hagia Sophia'), harbor: tx('Гавань','The Harbour'), morea: tx('Мистра','Mystras'), sultan: tx('Лагерь султана','The Sultan\'s Camp'), island: tx('Монемвасия','Monemvasia'), mountains: tx('Горный монастырь','Mountain Monastery'), aqueduct: tx('Акведук Валента','Aqueduct of Valens'), fortress: tx('Румелихисар','Rumelihisarı'), none: tx('Без картинки','No image') };
 function bgScene() {
@@ -2571,15 +2597,25 @@ function load() {
 }
 
 // ---------- Звуки (синтезируются прямо в браузере, без файлов) ----------
+var PHONE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
 var Sound = (function () {
   var ctx = null, on = true;
   try { on = localStorage.getItem(SOUND_KEY) !== 'off'; } catch (e) {}
-  function ac() {
-    if (!on) return null;
-    if (!ctx) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ctx = new C(); }
-    if (ctx.state === 'suspended') ctx.resume();
+  var out = null;
+  function make() {
+    if (!ctx) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; try { ctx = new C({ latencyHint: PHONE ? 'balanced' : 'interactive' }); } catch (e) { ctx = new C(); } }
     return ctx;
   }
+  // На iPhone после звонка или блокировки экрана состояние не suspended, а interrupted — будим из любого
+  function wake() { if (ctx && ctx.state !== 'running' && ctx.state !== 'closed') { var p = ctx.resume(); if (p && p.catch) p.catch(function () {}); } }
+  // Общий выход с ограничителем: музыка и звуки вместе не хрипят
+  function bus(c) {
+    if (!out) { out = c.createGain(); var l = c.createDynamicsCompressor(); l.threshold.value = -4; l.knee.value = 3; l.ratio.value = 16; l.attack.value = 0.003; l.release.value = 0.15; out.connect(l); l.connect(c.destination); }
+    return out;
+  }
+  function ac() { if (!on || document.hidden || !make()) return null; wake(); return ctx; }
+  // Фоновые звуки идут по таймеру: пока звук спит, их нельзя копить — иначе потом прозвучат все разом
+  function live() { return ctx && ctx.state === 'running' && !document.hidden; }
   function tone(freq, at, dur, type, vol) {
     var c = ac(); if (!c) return;
     var o = c.createOscillator(), g = c.createGain(), t = c.currentTime + (at || 0);
@@ -2587,14 +2623,14 @@ var Sound = (function () {
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(vol || 0.1, t + 0.015);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.05);
+    o.connect(g); g.connect(bus(c)); o.start(t); o.stop(t + dur + 0.05);
   }
   function drum(at, vol) {
     var c = ac(); if (!c) return;
     var t = c.currentTime + (at || 0), o = c.createOscillator(), g = c.createGain();
     o.type = 'sine'; o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.4);
     g.gain.setValueAtTime(vol || 0.35, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
-    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.55);
+    o.connect(g); g.connect(bus(c)); o.start(t); o.stop(t + 0.55);
   }
   function bell(f, at, vol) { tone(f, at, 1.6, 'sine', vol || 0.09); tone(f * 2.4, at, 0.8, 'sine', (vol || 0.09) * 0.35); tone(f * 3.0, at, 0.4, 'triangle', (vol || 0.09) * 0.15); }
   function noise(at, dur, vol, freq) {
@@ -2603,18 +2639,20 @@ var Sound = (function () {
     for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
     var src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), t = c.currentTime + (at || 0);
     src.buffer = b; f.type = 'bandpass'; f.frequency.value = freq || 2500; g.gain.value = vol || 0.08;
-    src.connect(f); f.connect(g); g.connect(c.destination); src.start(t);
+    src.connect(f); f.connect(g); g.connect(bus(c)); src.start(t);
   }
   return {
-    context: function () { if (!ctx) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ctx = new C(); } if (ctx.state === 'suspended') ctx.resume(); return ctx; },
+    context: function () { if (!make()) return null; wake(); return ctx; },
+    wake: wake, bus: bus,
+    sleep: function () { if (ctx && ctx.state === 'running') { var p = ctx.suspend(); if (p && p.catch) p.catch(function () {}); } },
     quill: function () { [0, 0.14, 0.3].forEach(function (t, i) { noise(t, 0.12 + i * 0.03, 0.035, 3200 + i * 600); }); tone(1900, 0.32, 0.05, 'sine', 0.012); },
-    seal: function () { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(50, t + 0.18); g.gain.setValueAtTime(0.35, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.25); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.3); noise(0, 0.06, 0.08, 900); noise(0.05, 0.1, 0.03, 400); },
-    thunder: function () { noise(0, 1.6, 0.12, 120); noise(0.1, 1.2, 0.06, 300); },
-    chirp: function () { var c = ac(); if (!c) return; var t = c.currentTime, f0 = 2500 + Math.random() * 1500, n = 2 + Math.floor(Math.random() * 3);
+    seal: function () { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(50, t + 0.18); g.gain.setValueAtTime(0.35, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.25); o.connect(g); g.connect(bus(c)); o.start(t); o.stop(t + 0.3); noise(0, 0.06, 0.08, 900); noise(0.05, 0.1, 0.03, 400); },
+    thunder: function () { if (!live()) return; noise(0, 1.6, 0.12, 120); noise(0.1, 1.2, 0.06, 300); },
+    chirp: function () { if (!live()) return; var c = ac(); if (!c) return; var t = c.currentTime, f0 = 2500 + Math.random() * 1500, n = 2 + Math.floor(Math.random() * 3);
       for (var i = 0; i < n; i++) { var o = c.createOscillator(), g = c.createGain(), t0 = t + i * 0.09; o.frequency.setValueAtTime(f0, t0); o.frequency.exponentialRampToValueAtTime(f0 * 1.4, t0 + 0.05);
-        g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.015, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.07); o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + 0.08); } },
-    crackle: function () { noise(0, 0.02 + Math.random() * 0.03, 0.03 + Math.random() * 0.03, 2500 + Math.random() * 2500); },
-    distantDrum: function (v) { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(90, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.35); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.5); },
+        g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.015, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.07); o.connect(g); g.connect(bus(c)); o.start(t0); o.stop(t0 + 0.08); } },
+    crackle: function () { if (!live()) return; noise(0, 0.02 + Math.random() * 0.03, 0.03 + Math.random() * 0.03, 2500 + Math.random() * 2500); },
+    distantDrum: function (v) { if (!live()) return; var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(90, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.35); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45); o.connect(g); g.connect(bus(c)); o.start(t); o.stop(t + 0.5); },
     coin:   function () { tone(1760, 0, 0.12, 'triangle', 0.05); tone(2349, 0.06, 0.18, 'triangle', 0.04); tone(2093, 0.13, 0.25, 'sine', 0.03); },
     page:   function () { noise(0, 0.18, 0.06, 3000); noise(0.12, 0.12, 0.04, 2200); },
     toll:   function () { bell(196, 0, 0.12); bell(196, 1.4, 0.07); },
@@ -2689,11 +2727,17 @@ var Music = (function () {
   };
   function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
   function rnd(seed) { var s = seed * 7919 + 17; return function () { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
-  function setup() {
+  // Громкость слышится не линейно: степень делает шаги по 10% одинаково заметными
+  function level() { return 1.6 * Math.pow(SETTINGS.volume, 1.7); }
+  function base() {
     ctx = Sound.context(); if (!ctx) return false;
-    master = ctx.createGain(); master.gain.value = 0;
+    if (!master) { master = ctx.createGain(); master.gain.value = 0; master.connect(Sound.bus(ctx)); }
+    return true;
+  }
+  function setup() {
+    if (!base()) return false;
     var lim = ctx.createDynamicsCompressor(); lim.threshold.value = -16; lim.ratio.value = 5; lim.attack.value = 0.005; lim.release.value = 0.2;
-    var mk = ctx.createGain(); mk.gain.value = 1.3; lim.connect(mk); mk.connect(master); master.connect(ctx.destination);
+    var mk = ctx.createGain(); mk.gain.value = 1.3; lim.connect(mk); mk.connect(master);
     var sr = ctx.sampleRate, len = Math.floor(sr * 2.8), buf = ctx.createBuffer(2, len, sr), i, d;
     // отзвук каменного храма: ранние отражения и хвост, который постепенно темнеет
     for (var c = 0; c < 2; c++) { d = buf.getChannelData(c); var lp = 0; for (i = 0; i < len; i++) { var x = i / len, k = 0.75 - 0.62 * x; lp += k * ((Math.random() * 2 - 1) - lp); d[i] = i < sr * 0.018 ? 0 : lp * Math.pow(1 - x, 3.2); }
@@ -2859,6 +2903,7 @@ var Music = (function () {
     while (true) {
       if (!queue.ev || qi >= queue.ev.length) {
         var next = queue.ev ? passAt + queue.beats * queue.beat : passAt;
+        if (queue.ev && auto() && passNo >= THEMES[theme].arr.length && MOODS[mood || 'menu'].length > 1) { if (now >= next) advance(); return; }   // все составы сыграны — следующая тема
         if (next > now + ahead) return;
         passAt = Math.max(next, now + 0.05); queue = compose(theme, passNo++); qi = 0;
       }
@@ -2868,32 +2913,81 @@ var Music = (function () {
       queue.ev[qi++][1](Math.max(now, t + (Math.random() - 0.5) * 0.012));
     }
   }
+  // ---- Телефоны: живой синтез им не по силам, поэтому те же темы играют готовой записью из папки music/ ----
+  // Записи делает tools/render-music.js; если файл не загрузился, тема синтезируется как на компьютере
+  var useTape = PHONE && /^http/.test(location.protocol), el = null, tapeGain = null, swap = 0;
+  function tapeStart() { if (!el || !el.src || document.hidden) return; var p = el.play(); if (p && p.catch) p.catch(function () {}); }
+  function tapeFail() { if (!useTape) return; useTape = false; clearTimeout(swap); try { el.pause(); } catch (e) {} var n = theme; theme = null; if (n) play(n); }
+  function tape(name) {
+    if (!el) {
+      el = new Audio(); el.preload = 'auto'; tapeGain = ctx.createGain(); tapeGain.gain.value = 0;
+      ctx.createMediaElementSource(el).connect(tapeGain); tapeGain.connect(master);
+      el.addEventListener('ended', function () { advance(); }); el.addEventListener('error', tapeFail);
+    }
+    clearTimeout(swap);
+    var busy = !el.paused, go = function () {
+      if (!name) { el.pause(); return; }
+      el.src = 'music/' + name + '.mp3?v=1'; el.loop = !auto(); tapeGain.gain.cancelScheduledValues(ctx.currentTime); tapeGain.gain.setTargetAtTime(1, ctx.currentTime, 0.3); tapeStart();
+    };
+    if (busy) { tapeGain.gain.cancelScheduledValues(ctx.currentTime); tapeGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.2); swap = setTimeout(go, 700); } else go();
+  }
+  // ---- Что играть: у каждой поры свой список, темы сменяют друг друга ----
+  var MOODS = {
+    menu: ['varangian', 'constantine', 'liturgy', 'morea'],
+    john: ['peace', 'morea', 'festive', 'liturgy', 'constantine'],
+    constantine: ['constantine', 'march', 'morea', 'festive', 'peace'],
+    mehmed: ['ottomans', 'constantine', 'drums', 'march', 'mehmed', 'liturgy'],
+    siege: ['heroic', 'drums', 'siege'], win: ['festive', 'march', 'constantine'], lose: ['siege', 'mehmed', 'liturgy']
+  };
+  var mood = null, since = 0;
+  function auto() { return (SETTINGS.track || 'auto') === 'auto'; }
+  function moodNow() {
+    if (!S || view !== 'game') return 'menu';
+    if ((S.phase === 'over' || S.phase === 'done') && S.over) return G.ENDINGS[S.over.ending].win ? 'win' : 'lose';
+    return S.phase === 'siege' ? 'siege' : S.flags.mehmed ? 'mehmed' : S.flags.constantine ? 'constantine' : 'john';
+  }
+  function following() { var L = MOODS[mood || moodNow()]; return L[(L.indexOf(theme) + 1) % L.length]; }
+  function advance() { if (auto() && theme) play(following()); }
+  function label() { var e = document.getElementById('nowPlaying'); if (e) e.textContent = theme ? TRACKS[theme] : '—'; }
   function play(name) {
-    if (theme === name) return;
-    if (!ctx && !setup()) return;
-    theme = name;
+    if (theme === name) { if (el && useTape) el.loop = !auto(); return; }
+    if (useTape ? !base() : (!master || !master._in) && !setup()) return;
+    theme = name; since = Date.now(); label();
+    master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(name ? level() : 0.0001, ctx.currentTime, name ? 0.5 : 0.3);
+    if (useTape) { tape(name); return; }
     if (bus) { var old = bus; old.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.5); setTimeout(function () { old.disconnect(); }, 6000); bus = null; }
-    if (!name) { master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.8); if (timer) { clearInterval(timer); timer = null; } return; }
+    if (!name) { if (timer) { clearInterval(timer); timer = null; } return; }
     bus = ctx.createGain(); bus.gain.value = 1; bus.connect(master._in); bus.connect(send);
-    master.gain.setTargetAtTime(SETTINGS.volume * 0.9, ctx.currentTime, 0.8);
     queue = []; qi = 0; passNo = 0; passAt = ctx.currentTime + 0.3;
     if (!timer) timer = setInterval(tick, 120);
   }
   return {
     gesture: function () { gestured = true; },
+    // Экран погас или игру свернули: на телефоне музыка замирает и продолжается с того же места
+    visible: function (on) {
+      if (!on) { if (PHONE) { if (el) el.pause(); Sound.sleep(); } return; }
+      if (gestured) { Sound.wake(); if (useTape && theme) tapeStart(); }
+    },
+    revive: function () { if (gestured) { Sound.wake(); if (useTape && theme && el && el.paused && !el.ended) tapeStart(); } },
+    now: function () { return theme; },
+    next: function () {
+      if (auto()) { mood = moodNow(); play(following()); return; }
+      var L = Object.keys(TRACKS).slice(1); SETTINGS.track = L[(L.indexOf(SETTINGS.track) + 1) % L.length]; play(SETTINGS.track);
+    },
+    // Новый ход: сменить тему, если она уже успела прозвучать
+    turn: function () { if (gestured && SETTINGS.music && theme && Date.now() - since > 40000) advance(); },
     sync: function () {
       if (!gestured) return;
-      var tr = SETTINGS.track || 'auto';
-      var over = S && view === 'game' && (S.phase === 'over' || S.phase === 'done') && S.over;
-      var want = !SETTINGS.music ? null : tr !== 'auto' ? tr : over ? (G.ENDINGS[S.over.ending].win ? 'festive' : 'mehmed') :
-        (S && view === 'game' && S.phase === 'siege') ? 'heroic' :
-        (S && view === 'game') ? (S.flags.mehmed ? (S.t % 2 ? 'ottomans' : 'march') : S.flags.constantine ? (S.t % 2 ? 'constantine' : 'festive') : (S.t % 2 ? 'festive' : 'peace')) : 'varangian';
-      play(want);
+      if (!SETTINGS.music) { play(null); return; }
+      if (!auto()) { mood = null; play(SETTINGS.track); return; }
+      var m = moodNow(), L = MOODS[m];
+      if (m !== mood || !theme) { var fresh = m !== mood; mood = m; play(!fresh || L.indexOf(theme) < 0 || m !== 'menu' && theme !== L[0] ? L[0] : theme); } else play(theme);
     },
-    volume: function () { if (ctx && master && theme) master.gain.setTargetAtTime(SETTINGS.volume * 0.9, ctx.currentTime, 0.3); }
+    volume: function () { if (ctx && master && theme) { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(level(), ctx.currentTime, 0.08); } }
   };
 })();
-
+document.addEventListener('visibilitychange', function () { Music.visible(!document.hidden); });
+['touchend', 'click', 'keydown'].forEach(function (n) { document.addEventListener(n, function () { Music.revive(); }, { passive: true }); });
 
 // ---------- Фоновые звуки событий (можно отключить в настройках) ----------
 var Ambience = (function () {
@@ -2915,7 +3009,7 @@ var Ambience = (function () {
   }
   function start(kind) {
     var ctx = Sound.context(); if (!ctx) return;
-    var out = ctx.createGain(); out.gain.value = 0.0001; out.connect(ctx.destination); out.gain.setTargetAtTime(1, ctx.currentTime, 0.8);
+    var out = ctx.createGain(); out.gain.value = 0.0001; out.connect(Sound.bus(ctx)); out.gain.setTargetAtTime(1, ctx.currentTime, 0.8);
     if (kind === 'birds') { timer = setInterval(function () { if (Math.random() < 0.4) Sound.chirp(); }, 650); nodes.push({ src: { stop: function () {} }, g: out }); }
     if (kind === 'sea' || kind === 'fire' || kind === 'storm') {
       var src = noiseSrc(ctx), f = ctx.createBiquadFilter(), g = ctx.createGain();
@@ -3906,6 +4000,17 @@ function renderLang() {
     '<div class="langs"><button class="lang" data-lang="ru" lang="ru">' + flag('ru') + 'Русский</button>' +
     '<button class="lang" data-lang="en" lang="en">' + flag('en') + 'English</button></div>');
 }
+function renderSize() {
+  app.innerHTML = gate(
+    '<div class="kicker">' + tx('Перед началом','Before you begin') + '</div><h1>' + tx('Размер текста','Text Size') + '</h1>' +
+    '<div class="sizes">' + Object.keys(FONT_SIZES).map(function (k, i) { return '<button class="lang' + (SETTINGS.fs === k ? ' on' : '') + '" data-fs="' + k + '" aria-pressed="' + (SETTINGS.fs === k) + '"><span class="aa" style="font-size:' + [22, 28, 35, 43][i] + 'px">' + tx('Аа','Aa') + '</span>' + FONT_SIZES[k] + '</button>'; }).join('') + '</div>' +
+    '<p class="sample">' + tx('У ворот Константинополя ждёт гонец с вестями. Если эти строки читаются легко, размер подходит.','A messenger waits at the gates of Constantinople. If these lines are easy to read, the size is right.') + '</p>' +
+    '<div class="main-btns"><button class="btn big" data-a="size-ok">' + tx('Продолжить','Continue') + '</button></div>' +
+    '<p class="sizenote">' + tx('Размер можно изменить в любой момент в настройках.','You can change the size at any time in the settings.') + '</p>');
+  if (sizeSeen) app.querySelector('.gate').style.animation = 'none';
+  sizeSeen = true;
+}
+var sizeSeen = false;
 function renderTitle() {
   var saved = load();
   var canContinue = saved && saved.phase !== 'over' && saved.phase !== 'done';
@@ -4389,9 +4494,9 @@ function renderPopup() {
       '<div class="ws-set"><div class="lh" style="margin-top:12px"><span>' + tx('РАЗМЕР ОКНА','WINDOW SIZE') + '</span></div><div class="tabs">' + Object.keys(WINDOW_SIZES).map(function (k) { return '<button class="tab ' + (SETTINGS.ws === k ? 'on' : '') + '" data-ws="' + k + '">' + WINDOW_SIZES[k] + '</button>'; }).join('') + '</div></div>' +
       tx('<div class="lh"><span>ЗВУК</span></div><div class="row" style="justify-content:flex-start">','<div class="lh"><span>SOUND</span></div><div class="row" style="justify-content:flex-start">') +
       '<button class="btn ghost" data-a="sound">' + (Sound.isOn() ? tx('🔊 Звуки: включены','🔊 Sound effects: on') : tx('🔇 Звуки: выключены','🔇 Sound effects: off')) + '</button>' +
-      (typeof Music !== 'undefined' ? '<button class="btn ghost" data-a="music">' + (SETTINGS.music ? tx('🎵 Музыка: включена','🎵 Music: on') : tx('🎵 Музыка: выключена','🎵 Music: off')) + '</button>' +
-        tx('<button class="btn ghost" data-a="vol">Громкость музыки: ','<button class="btn ghost" data-a="vol">Music volume: ') + Math.round(SETTINGS.volume * 100) + '%</button>' : '') + '</div>' +
+      (typeof Music !== 'undefined' ? '<button class="btn ghost" data-a="music">' + (SETTINGS.music ? tx('🎵 Музыка: включена','🎵 Music: on') : tx('🎵 Музыка: выключена','🎵 Music: off')) + '</button>' : '') + '</div>' + volumeBar() +
       tx('<div class="lh" style="margin-top:12px"><span>ПЛЕЕР</span></div><div class="tabs">','<div class="lh" style="margin-top:12px"><span>MUSIC PLAYER</span></div><div class="tabs">') + Object.keys(TRACKS).map(function (k) { return '<button class="tab ' + ((SETTINGS.track || 'auto') === k ? 'on' : '') + '" data-track="' + k + '">' + ((SETTINGS.track || 'auto') === k ? '▶ ' : '') + TRACKS[k] + '</button>'; }).join('') + '</div>' +
+      '<div class="np"><button class="btn ghost" data-a="next-track">⏭ ' + tx('Следующая','Next') + '</button><span>' + tx('Сейчас играет: ','Now playing: ') + '<b id="nowPlaying">' + (Music.now() ? TRACKS[Music.now()] : '—') + '</b><br><small>' + tx('«Авто» меняет темы сама, выбранная тема играет по кругу.','"Auto" changes themes by itself; a chosen theme plays on repeat.') + '</small></span></div>' +
       '<div class="row" style="justify-content:flex-start"><button class="btn ghost" data-a="amb">' + (SETTINGS.ambience ? tx('🌊 Фоновые звуки событий: вкл','🌊 Ambient event sounds: on') : tx('🌊 Фоновые звуки событий: выкл','🌊 Ambient event sounds: off')) + '</button>' +
       '<button class="btn ghost" data-a="anim">' + (SETTINGS.anim ? tx('✨ Анимации: вкл','✨ Animations: on') : tx('✨ Анимации: выкл','✨ Animations: off')) + '</button></div>' +
       tx('<div class="lh" style="margin-top:12px"><span>ЦВЕТ ИГРЫ</span></div><div class="tabs">','<div class="lh" style="margin-top:12px"><span>COLOUR THEME</span></div><div class="tabs">') + Object.keys(COLORS).map(function (k) { return '<button class="tab sw-' + k + ' ' + ((SETTINGS.color || 'purple') === k ? 'on' : '') + '" data-color="' + k + '"><i class="sw"></i>' + COLORS[k] + '</button>'; }).join('') + '</div>' +
@@ -4403,6 +4508,7 @@ function renderPopup() {
       tx('<p><b style="color:var(--gold2);font-weight:normal">«Последние годы Константинополя»</b> — пошаговая историческая стратегия.</p>','<p><b style="color:var(--gold2);font-weight:normal">The Last Years of Constantinople</b> is a turn-based historical strategy game.</p>') +
       tx('<p>© 2026 Craiden_x. Все права защищены.<br>Идея, геймдизайн и историческая редактура — Craiden_x.<br>Код, тексты и иллюстрации созданы с помощью ИИ.</p>','<p>© 2026 Craiden_x. All rights reserved.<br>Concept, game design and historical editing – Craiden_x.<br>Code, text and illustrations created with the assistance of AI.</p>') +
       tx('<div class="lh" style="margin-top:12px"><span>ЧТО НОВОГО</span></div><ul>','<div class="lh" style="margin-top:12px"><span>WHAT\'S NEW</span></div><ul>') +
+      tx('<li><b>1.10.0</b> — музыка на телефонах больше не хрипит и не пропадает; темы сменяют друг друга, в плеере есть кнопка «Следующая»; шкала громкости с шагом 10%; выбор размера текста на старте.</li>','<li><b>1.10.0</b> – music on phones no longer crackles or cuts out; themes now change by themselves, with a "Next" button in the player; volume scale in 10% steps; text size selection at the start.</li>') +
       tx('<li><b>1.9.0</b> — текст и игровое окно стали крупнее; в настройках можно выбрать размер текста и окна.</li>','<li><b>1.9.0</b> – larger text and game window; text and window size can be chosen in the settings.</li>') +
       tx('<li><b>1.8.0</b> — новое главное меню: врата с мозаикой, колоннами и лампадами; новая тема «Варяжская стража»; переписан раздел «Как играть»; новый вид событий и указов, игра работает заметно быстрее.</li>','<li><b>1.8.0</b> – new main menu: a gate with mosaics, columns and oil lamps; new theme "The Varangian Guard"; rewritten "How to Play" section; redesigned events and decrees, much smoother performance.</li>') +
       tx('<li><b>1.7.1</b> — выбор языка при первом запуске.</li>','<li><b>1.7.1</b> – language selection on first launch.</li>') +
@@ -4438,7 +4544,8 @@ function currentSceneKey() {
   if (S.phase === 'siege') return 'cannon';
   return null;
 }
-function render() { renderInner(); document.documentElement.lang = LANG; document.title = tx('Последние годы Константинополя', 'The Last Years of Constantinople'); }
+function render() { var om = app.querySelector('.modal'), key = popup + view, keep = om && popup && key === lastPopup ? om.scrollTop : 0; lastPopup = key; renderInner(); if (keep) { var ms = app.querySelectorAll('.modal'); if (ms.length) ms[ms.length - 1].scrollTop = keep; } document.documentElement.lang = LANG; document.title = tx('Последние годы Константинополя', 'The Last Years of Constantinople'); }
+var lastPopup = '';
 function renderInner() {
   if (view !== 'game' || !S) setBackdrop(SETTINGS.bg === 'none' ? null : TITLE_PICK === 'panorama' ? 'walls' : 'panorama', '');
   document.body.classList.toggle('noanim', !SETTINGS.anim);
@@ -4447,7 +4554,7 @@ function renderInner() {
   document.body.setAttribute('data-ws', SETTINGS.ws);
   if (view === 'setup') return renderSetup();
   if (view === 'intro') return renderIntro();
-  if (view === 'title' || !S) return SETTINGS.langChosen ? renderTitle() : renderLang();
+  if (view === 'title' || !S) return !SETTINGS.langChosen ? renderLang() : !SETTINGS.sizeChosen ? renderSize() : renderTitle();
   renderGame();
 }
 
@@ -4472,7 +4579,7 @@ function finishEnd(before) {
   arriving = S.phase === 'events';
   afterChange(before); render(); arriving = false;
   if (S.phase === 'events') setTimeout(Sound.page, 150);
-  checkAchievements(); Music.sync();
+  checkAchievements(); Music.sync(); Music.turn();
   try { Ambience.set(currentSceneKey()); } catch (e) {}
 }
 function stampSeal() {
@@ -4518,6 +4625,7 @@ app.addEventListener('click', function (e) {
   if (b.hasAttribute('data-color')) { SETTINGS.color = b.getAttribute('data-color'); saveSettings(); Sound.select(); render(); return; }
   if (b.hasAttribute('data-bg')) { SETTINGS.bg = b.getAttribute('data-bg'); saveSettings(); Sound.click(); render(); return; }
   if (b.hasAttribute('data-track')) { SETTINGS.track = b.getAttribute('data-track'); SETTINGS.music = true; saveSettings(); render(); Music.sync(); return; }
+  if (b.hasAttribute('data-vol')) { setVolume(+b.getAttribute('data-vol')); render(); Music.sync(); return; }
   if (b.hasAttribute('data-title')) { SETTINGS.title = b.getAttribute('data-title'); saveSettings(); Sound.click(); render(); return; }
   if (b.hasAttribute('data-tab')) { hallTab = b.getAttribute('data-tab'); Sound.page(); render(); return; }
   if (b.hasAttribute('data-hall')) { hallSel = b.getAttribute('data-hall'); hallMarkViewed(hallSel); Sound.page(); render(); return; }
@@ -4551,7 +4659,10 @@ app.addEventListener('click', function (e) {
     case 'muteall': var anyOn = Sound.isOn() || SETTINGS.music; if (Sound.isOn() === anyOn) Sound.toggle(); SETTINGS.music = !anyOn; if (!anyOn && !Sound.isOn()) Sound.toggle(); saveSettings(); break;
     case 'amb': SETTINGS.ambience = !SETTINGS.ambience; saveSettings(); break;
     case 'anim': SETTINGS.anim = !SETTINGS.anim; saveSettings(); break;
-    case 'vol': SETTINGS.volume = SETTINGS.volume >= 1 ? 0.25 : Math.round((SETTINGS.volume + 0.25) * 100) / 100; saveSettings(); Music.volume(); break;
+    case 'vol-up': setVolume(Math.round(SETTINGS.volume * 10) + 1); break;
+    case 'vol-down': setVolume(Math.round(SETTINGS.volume * 10) - 1); break;
+    case 'next-track': SETTINGS.music = true; Music.sync(); Music.next(); saveSettings(); break;
+    case 'size-ok': SETTINGS.sizeChosen = true; saveSettings(); break;
     case 'menu': popup = 'menu'; break;
     case 'sound': Sound.toggle(); break;
     case 'confirm-new': popup = 'confirm-new'; break;
