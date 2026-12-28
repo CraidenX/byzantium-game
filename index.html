@@ -622,6 +622,13 @@ body[data-ws="full"] .wrap.out{max-width:none}
 #mini{position:fixed;inset:0;z-index:45}
 .mini-on{overflow:hidden}
 #mini [hidden]{display:none!important}
+#mini .mback{position:absolute;inset:0;overflow:hidden;background:#120a18}.mback .scene{position:absolute;inset:0;width:100%;height:100%;margin:0;border-radius:0;aspect-ratio:auto;box-shadow:none}.mback .scene *{animation:none!important}
+#mini .overlay{background:radial-gradient(ellipse at 50% 45%,rgba(8,4,12,.35),rgba(8,4,12,.8))}
+.mbar .mhint.icon-btn{width:auto;min-width:44px;padding:0 9px;white-space:nowrap;border-color:var(--gold);color:var(--gold2);font-size:calc(15px*var(--fs))}.mhint span{margin:0 7px 0 3px}.mhint b{font-weight:normal;color:#fff6dc}.mhint.off{opacity:.5}
+.hrule{color:var(--gold)}
+.tip,#mini .btn.tip{box-shadow:0 0 0 3px #7fe0ff inset,0 0 16px rgba(127,224,255,.7)!important;animation:tip 1s ease-in-out infinite alternate}@keyframes tip{to{filter:brightness(1.3)}}
+.conf{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}.conf i{position:absolute;top:-14px;width:8px;height:13px;border-radius:2px;animation:conf 2.2s ease-in both}@keyframes conf{0%{transform:none;opacity:1}80%{opacity:1}100%{transform:translate(var(--sw),420px) rotate(680deg) rotateX(500deg);opacity:0}}
+.mres.won .mico{display:inline-block;animation:mpop .7s cubic-bezier(.2,1.6,.4,1) backwards}@keyframes mpop{0%{transform:scale(.2) rotate(-14deg);opacity:0}}
 #mini button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 .mbar{display:flex;align-items:center;justify-content:space-between;gap:10px}.mt{flex:1;text-align:center}.mt small{color:var(--gold);font-size:calc(14px*var(--fs))}.mbar .icon-btn{width:44px;height:44px;flex:none}
 #mini .minig h2{margin:0;font-size:calc(24px*var(--fs))}#mini .minig h2::after{display:none}.mfield,.mcover{margin-top:10px}
@@ -636,6 +643,9 @@ body[data-ws="full"] .wrap.out{max-width:none}
 .dcup{transition:transform .3s}
 .dbank{position:absolute;left:50%;top:7%;transform:translateX(-50%);text-align:center;line-height:1;pointer-events:none;background:rgba(18,10,24,.72);border-radius:8px;padding:4px 14px}
 .dbank small{font-size:calc(12px*var(--fs));color:var(--muted);margin-right:7px}.dbank b{font-weight:normal;color:var(--gold2);font-size:calc(24px*var(--fs));vertical-align:-2px}
+.dcupi.go{animation:dcup .42s ease-in-out}@keyframes dcup{20%{transform:rotate(-16deg)}40%{transform:rotate(14deg) translateY(-6px)}60%{transform:rotate(-12deg)}80%{transform:rotate(26deg) translateX(10px)}}
+.dburn{animation:dburn .5s ease-out}@keyframes dburn{30%{transform:scale(1.35);filter:drop-shadow(0 0 9px #ff5a2a)}60%{transform:scale(.94) rotate(-7deg)}}
+.dcoins.tome{animation:cfly .6s ease-in both;--cx:-150px}.dcoins.tofoe{animation:cfly .6s ease-in both;--cx:150px}@keyframes cfly{to{transform:translate(var(--cx),-150px);opacity:0}}.dcoins.gone{animation:cgone .6s ease-in both}@keyframes cgone{to{transform:translateY(16px);opacity:0;filter:brightness(.2)}}
 .dspin{animation:dspin .72s cubic-bezier(.2,.7,.3,1) backwards}
 @keyframes dspin{0%{transform:translate(var(--sx),10px) rotate(-540deg) scale(.7)}55%{transform:translate(0,-26px) rotate(-120deg) scale(1.12)}78%{transform:translate(0,5px) rotate(-20deg)}90%{transform:translate(0,-5px) rotate(4deg)}100%{transform:none}}
 .dmsg{text-align:center;margin:6px 0 0;min-height:1.5em;color:var(--text)}.dmsg.bad{color:var(--bad)}
@@ -653,7 +663,10 @@ body[data-ws="full"] .wrap.out{max-width:none}
 .mhands>div{position:relative;display:flex;align-items:flex-end}.mhands svg{display:block;height:min(150px,18vh);width:auto}
 .mhands [data-hand] b{position:absolute;bottom:0;left:100%;font-weight:normal;color:var(--gold2);font-size:calc(26px*var(--fs));text-align:center}.mhands [data-hand=foe] b{left:auto;right:100%}
 .msum b{font-weight:normal;color:#fff6dc;font-size:calc(38px*var(--fs));min-width:1.4em;text-align:center}
-.pump [data-hand] svg{animation:mpump .19s ease-in-out 2 alternate}@keyframes mpump{to{transform:translateY(-14px)}}
+.mhands{position:relative;overflow:hidden}.mhands .mscene{position:absolute;inset:-9px;opacity:.5;display:block}.mscene .scene{width:100%;height:100%!important;margin:0;aspect-ratio:auto;box-shadow:none}.mscene .kbg{animation:none!important}.mhands>div:not(.mscene){z-index:1}.msum b{text-shadow:0 2px 6px #000,0 0 14px #000}.mhands [data-hand] b{text-shadow:0 1px 4px #000,0 0 8px #000}
+.pump [data-hand] svg{animation:mpump .2s ease-in-out 3}@keyframes mpump{50%{transform:translateY(-20px) rotate(-5deg)}}.pump [data-hand=foe] svg{animation-name:mpump2}@keyframes mpump2{50%{transform:translateY(-20px) rotate(5deg)}}
+.pop [data-hand] svg{animation:mpop2 .34s cubic-bezier(.2,1.7,.4,1)}.pop .msum b{animation:mpop2 .4s cubic-bezier(.2,1.7,.4,1) .08s backwards}@keyframes mpop2{from{transform:scale(.6)}}
+.mhands.wme{box-shadow:0 0 0 2px var(--good) inset,0 0 18px rgba(120,220,130,.45)}.mhands.wfoe{box-shadow:0 0 0 2px var(--bad) inset}.mpick .btn.no{opacity:.4}
 .dmsg.good{color:var(--good)}
 .mtime{height:9px;border-radius:5px;background:#120a18;overflow:hidden;margin:2px 0 8px}.mtime i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple2),var(--gold2))}.mtime i.hot{background:var(--bad)}
 .mpick{display:grid;grid-template-columns:auto 1fr;gap:7px 12px;align-items:center}.mpick>span{color:var(--muted);font-size:calc(14px*var(--fs))}.mpick>div{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
@@ -667,7 +680,10 @@ body[data-ws="full"] .wrap.out{max-width:none}
 .tvgrid .dn small{display:block}.tvn{font-size:10px;text-anchor:middle;fill:#f0d78c;opacity:.75}.tvc{font-size:12px;text-anchor:middle;fill:#fff6dc}
 .tvbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-self:start}.tvbtns .btn{padding:6px 8px}.tvbtns [data-tv=roll],.tvbtns [data-tv=double],.tvbtns [data-tv=yes],.tvbtns [data-tv=no]{grid-column:1/-1}.tvgrid .dkeys{grid-column:1/-1;margin:0}
 .tvside .dmsg{min-height:3em;display:flex;align-items:center;justify-content:center}
-.tvm{animation:tvm .38s ease-out}@keyframes tvm{from{transform:translate(var(--dx),var(--dy))}}
+.tvm{animation:tvm .4s cubic-bezier(.35,.1,.4,1)}@keyframes tvm{0%{transform:translate(var(--dx),var(--dy))}50%{transform:translate(calc(var(--dx)*.5),calc(var(--dy)*.5 - 22px))}}
+.tvhit{animation:tvhit .6s cubic-bezier(.3,.6,.4,1) .3s backwards}@keyframes tvhit{0%{transform:translate(var(--dx),var(--dy))}45%{transform:translate(calc(var(--dx)*.55),calc(var(--dy)*.5 - 46px))}}
+.ztgone{animation:ztgone .55s ease-in .2s both}@keyframes ztgone{35%{transform:scale(1.15) rotate(12deg);opacity:1}to{transform:scale(.3) rotate(70deg);opacity:0}}body.noanim .ztgone{display:none}
+.tvtip{pointer-events:none;animation:tvtip .9s ease-in-out infinite alternate}@keyframes tvtip{from{opacity:.6}}
 .tvroll{animation:tvroll .4s ease-out}@keyframes tvroll{from{transform:translateY(-30px);opacity:0}}
 .zt .tvboard{max-width:min(100%,62vh)}.tvboard,.hfield canvas{-webkit-tap-highlight-color:transparent}.ztc{font-size:13px;text-anchor:middle;fill:#d8b45a}.ztn{font-size:28px;text-anchor:middle;fill:#fff0c0}
 @media (max-width:600px){.tvgrid{grid-template-columns:minmax(0,1fr);gap:7px}.tvside .dps{grid-template-columns:1fr 1fr}.tvboard{grid-column:1;grid-row:auto;max-width:none}.tvside .dsay{display:none}.tvside .dmsg{min-height:2.7em}.tvgrid .dn b{font-size:calc(15px*var(--fs))}}
@@ -678,7 +694,7 @@ body[data-ws="full"] .wrap.out{max-width:none}
 .foe img{flex:none;border-radius:7px}
 @media (max-width:600px){.hb small{white-space:normal;line-height:1.15}}
 @media (max-height:480px){#mini .minig{padding-top:2px;padding-bottom:4px}.minig .hplay:not(.hs) .hbtns,.minig .hbars+.hfield~.dkeys{display:none}.minig .mfield{margin-top:2px;position:relative}.minig .mfield:has(.hbars){margin-top:-6px}
-.minig .hbars{position:absolute;z-index:1;left:10px;right:10px;top:4px;margin:0;pointer-events:none;padding:2px 8px;border-radius:8px;background:rgba(18,10,24,.62)}.minig .hcount{top:24%}.minig .mt small,.minig .mico{display:none}.minig .hs{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.minig .hs .hbtns .btn{height:90px;padding:8px 14px}.minig .hs .hbars{right:168px}.minig .po .hbars{right:128px;left:62px}.minig .mfield:has(.po,.zt){margin-top:-44px}.minig:has(.mfield:not([hidden]) .po) h2,.minig:has(.mfield:not([hidden]) .zt) h2{visibility:hidden}.minig .mbar .icon-btn{position:relative;z-index:2}.minig .po .hbtns{align-self:end}.minig .zt{grid-template-columns:minmax(150px,.7fr) minmax(0,1fr);align-items:start;gap:0 14px}.minig .zt .tvside{padding-top:46px}.minig .zt .tvboard{max-width:min(100%,59vh)}.minig .zt .dkeys,.minig .zt .dsay{display:none}.minig .zt .dps{gap:4px}.minig .zt .dp{padding:3px 6px;gap:6px}.minig .zt .dp svg,.minig .zt .dp img{width:30px;height:auto}.minig .zt .dn small{display:none}.minig .zt .dn span,.minig .zt .dn b,.minig .zt .dmsg{font-size:calc(13px*var(--fs));line-height:1.15}.minig .zt .dmsg{margin:3px 0 0;min-height:0}.minig .po .hbtns{grid-template-columns:1fr;gap:6px;margin:0;width:110px}.minig .po .hbtns .btn{height:auto;min-height:48px;padding:4px 6px}.minig .thead span,.minig .tsign u{display:none}.minig .tsign svg{width:32px;height:32px}.minig .tsigns{gap:1px}.minig .tpath{padding:4px 6px}.minig .tpath>b{margin-bottom:1px}.minig .mbar .icon-btn{height:40px}}
+.minig .hbars{position:absolute;z-index:1;left:10px;right:10px;top:4px;margin:0;pointer-events:none;padding:2px 8px;border-radius:8px;background:rgba(18,10,24,.62)}.minig .hcount{top:24%}.minig .mt small,.minig .mico{display:none}.minig .hs{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.minig .hs .hbtns .btn{height:90px;padding:8px 14px}.minig .hs .hbars{right:168px}.minig .po .hbars{right:128px;left:126px}.minig .mhint span{display:none}.minig .mfield:has(.po,.zt){margin-top:-44px}.minig:has(.mfield:not([hidden]) .po) h2,.minig:has(.mfield:not([hidden]) .zt) h2{visibility:hidden}.minig .mbar .icon-btn{position:relative;z-index:2}.minig .po .hbtns{align-self:end}.minig .zt{grid-template-columns:minmax(150px,.7fr) minmax(0,1fr);align-items:start;gap:0 14px}.minig .zt .tvside{padding-top:46px}.minig .zt .tvboard{max-width:min(100%,59vh)}.minig .zt .dkeys,.minig .zt .dsay{display:none}.minig .zt .dps{gap:4px}.minig .zt .dp{padding:3px 6px;gap:6px}.minig .zt .dp svg,.minig .zt .dp img{width:30px;height:auto}.minig .zt .dn small{display:none}.minig .zt .dn span,.minig .zt .dn b,.minig .zt .dmsg{font-size:calc(13px*var(--fs));line-height:1.15}.minig .zt .dmsg{margin:3px 0 0;min-height:0}.minig .po .hbtns{grid-template-columns:1fr;gap:6px;margin:0;width:110px}.minig .po .hbtns .btn{height:auto;min-height:48px;padding:4px 6px}.minig .thead span,.minig .tsign u{display:none}.minig .tsign svg{width:32px;height:32px}.minig .tsigns{gap:1px}.minig .tpath{padding:4px 6px}.minig .tpath>b{margin-bottom:1px}.minig .mbar .icon-btn{height:40px}}
 .thead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 8px;color:var(--muted)}.thead b{font-weight:normal;color:var(--gold2)}
 .tpaths{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tpath{display:block;text-align:left;padding:10px;border:1px solid rgba(216,180,90,.45);border-radius:11px;background:linear-gradient(180deg,rgba(60,74,44,.55),rgba(60,42,26,.7));color:var(--text)}.tpath:hover{border-color:var(--gold2)}.tpath>b{display:block;font-weight:normal;color:var(--gold2);margin-bottom:7px;text-align:center}
 .tsigns{display:grid;gap:7px}.tsign{display:flex;gap:9px;align-items:center;border:1px solid transparent;border-radius:9px;padding:3px}.tsign svg{flex:none}.tsign small{font-size:calc(13.5px*var(--fs));line-height:1.2;color:var(--muted)}.tsign em{display:block;font-style:normal;color:var(--text)}.tsign u{display:block;text-decoration:none;color:var(--muted)}.tsign.fr{border-color:var(--good);background:rgba(80,160,90,.18)}.tsign.fr u{color:var(--good)}.tsign.ol{border-style:dashed;border-color:var(--line)}
@@ -686,7 +702,7 @@ body[data-ws="full"] .wrap.out{max-width:none}
 .hbtns .wide{grid-column:1/-1}.mico img{border-radius:14px;border:2px solid var(--gold)}.hs canvas{cursor:none}.po canvas{cursor:crosshair}.po .hbtns{grid-template-columns:repeat(3,1fr)}.po .btn.off{opacity:.55}.po .dbar{margin-top:5px}
 @media (max-width:600px){.tpaths{grid-template-columns:1fr;gap:7px}.tpath{padding:6px 7px}.tpath>b{margin-bottom:3px}.tsigns{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.tsign{flex-direction:column;gap:3px;text-align:center;padding:2px;justify-content:flex-start}.tsign svg{width:38px;height:38px}.tsign small{font-size:calc(12px*var(--fs));line-height:1.12;overflow-wrap:anywhere}.htrail .dmsg{margin:4px 0 0;min-height:0}.tsign u{display:none}.thead{margin-bottom:5px;gap:0 10px}.thead span{font-size:calc(14px*var(--fs))}.htrail .row{margin-top:3px}.hs .hbars{grid-template-columns:auto auto auto;justify-content:space-between;gap:4px}.hs .hb small{font-size:calc(12px*var(--fs))}.hs .hb b{font-size:calc(14px*var(--fs))}.hs .hb small{white-space:nowrap}}
 @media (pointer:coarse){.dkeys{display:none}}
-@media (max-width:600px){.foes{grid-template-columns:1fr}.dbtns{grid-template-columns:repeat(3,1fr);gap:7px}.dbtns .dtake{grid-column:1/-1;order:-1;min-height:48px}.dp{gap:7px;padding:6px}.dp svg{width:40px;height:auto}.dn b{font-size:calc(16px*var(--fs))}.gh{flex-wrap:wrap}.gh>div{flex:1 0 calc(100% - 60px)}.gl{margin-left:56px}.dtable{max-width:none}.qline li{flex-wrap:wrap}.qline li .btn{margin-left:48px}.qhead{align-items:flex-start}}
+@media (max-width:600px){.mhint span{display:none}.mbar{gap:6px}.mbar .mhint.icon-btn{padding:0 6px}.foes{grid-template-columns:1fr}.dbtns{grid-template-columns:repeat(3,1fr);gap:7px}.dbtns .dtake{grid-column:1/-1;order:-1;min-height:48px}.dp{gap:7px;padding:6px}.dp svg{width:40px;height:auto}.dn b{font-size:calc(16px*var(--fs))}.gh{flex-wrap:wrap}.gh>div{flex:1 0 calc(100% - 60px)}.gl{margin-left:56px}.dtable{max-width:none}.qline li{flex-wrap:wrap}.qline li .btn{margin-left:48px}.qhead{align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -710,6 +726,7 @@ var MINI_CFG = {
   winGold: 4,        // выигрыш сверх ставки...
   winUnity: 2,       // ...или единство, если раздать выигрыш горожанам
   perGame: 2,        // партий на деньги в каждую игру за всё правление (6 игр × 2 = 12)
+  hints: [-1, 3, 0], // подсказок за партию у слабого, среднего и сильного соперника; −1 — без ограничений
   perTurn: 2,        // партий на деньги за ход, и обязательно в разные игры
   dice: { target: 60, minTake: 1, foes: {
     merchant: { dice: 2, stop: 10 },
@@ -914,7 +931,7 @@ var Tavli = {
 // ---- Охота: след → погоня → выстрел (stage). Шаг логики постоянный, отрисовки здесь нет ----
 var Hunt = {
   start: function (seed, opp) {
-    var C = MINI_CFG.hunt, st = { seed: seed >>> 0, opp: opp, stage: 'trail', at: 0, found: 0, looked: false, dist: C.start[0], str: 100, time: 0, x: 0, air: -1, duck: 0, hold: false, want: null, wantFor: 0, slow: 0, obs: [], next: C.speed * 2.2, hits: 0, passed: 0, end: null, over: null };
+    var C = MINI_CFG.hunt, st = { seed: seed >>> 0, opp: opp, stage: 'trail', at: 0, found: 0, dist: C.start[0], str: 100, time: 0, x: 0, air: -1, duck: 0, hold: false, want: null, wantFor: 0, slow: 0, obs: [], next: C.speed * 2.2, hits: 0, passed: 0, end: null, over: null };
     st.forks = Hunt.makeForks(st); Hunt.grow(st); return st;
   },
   // Препятствия: бревно и ручей перепрыгивают, под веткой пригибаются
@@ -970,7 +987,7 @@ var Hunt = {
     return forks;
   },
   fork: function (st) { return st.stage === 'trail' ? st.forks[st.at] : null; },
-  look: function (st) { var f = Hunt.fork(st); if (!f || st.looked || f.pick >= 0) return false; st.looked = true; f.look = true; return true; },
+  look: function (st) { var f = Hunt.fork(st); if (!f || f.look || f.pick >= 0) return false; f.look = true; return true; },   // сколько раз можно, решает Hints
   choose: function (st, p) { var f = Hunt.fork(st); if (!f || f.pick >= 0 || !(p >= 0 && p < 3)) return null; f.pick = p; if (p === f.right) st.found++; return p === f.right; },
   onward: function (st) {
     var f = Hunt.fork(st), C = MINI_CFG.hunt; if (!f || f.pick < 0) return;
@@ -1265,7 +1282,48 @@ var Leisure = {
   giveUp: function (s) { if (s.mini && !s.mini.state.over) s.mini.state.over = 'lose'; }
 };
 var ENGINES = { dice: Dice, morra: Morra, tavli: Tavli, hunt: Hunt, zatrikion: Zat, polo: Polo };
-root.MiniLogic = { CFG: MINI_CFG, GAMES: GAMES, gameById: gameById, ENGINES: ENGINES, Dice: Dice, Morra: Morra, Tavli: Tavli, Hunt: Hunt, Zat: Zat, Polo: Polo, Leisure: Leisure, rnd: rnd };
+// ---- Подсказки. Считают на копии партии: будущие броски и ходы соперника не меняются ----
+// m — партия {id, opp, state}; в ней же хранится, сколько подсказок взято (hn) и для какого положения (hk)
+var Hints = {
+  level: function (id, opp) { return Math.max(0, Object.keys(MINI_CFG[id].foes || MINI_CFG[id].beasts).indexOf(opp)); },
+  max: function (id, opp) { return MINI_CFG.hints[Hints.level(id, opp)]; },
+  left: function (m) { var n = Hints.max(m.id, m.opp); return n < 0 ? Infinity : Math.max(0, n - (m.hn || 0)); },
+  // Повторная просьба в том же положении бесплатна
+  use: function (m, key) { if (m.hk === key) return true; if (!Hints.left(m)) return false; m.hn = (m.hn || 0) + 1; m.hk = key; return true; },
+  copy: function (st) { return JSON.parse(JSON.stringify(st)); },
+  // Кости: сколько бросать (0 — забрать). Сравниваем банк с ожиданием после броска; если соперник близко, рискуем смелее
+  dice: function (st) {
+    var need = MINI_CFG.dice.target - st.me, b = st.bank, k, v, best = b ? 0 : 1, top = b, late = st.foe >= 46;
+    if (late && b < Math.min(need, 26)) top = -1;
+    for (k = 1; k <= 3; k++) { v = Math.pow(5 / 6, k) * Math.min(need, b + 4 * k); if (v > top) { top = v; best = k; } }
+    return best;
+  },
+  // Морра: из пяти чисел остаются три, одно из них соперник покажет
+  morra: function (st) {
+    var c = Hints.copy(st), t = Morra.foePick(c).fingers, o = [1, 2, 3, 4, 5].filter(function (n) { return n !== t; });
+    while (o.length > 2) o.splice(Math.floor(rnd(c) * o.length), 1);
+    return o.concat(t).sort();
+  },
+  tavli: function (st) { return Tavli.plan(Hints.copy(st), 0)[0] || null; },
+  zatrikion: function (st) { return Zat.plan(Hints.copy(st), { depth: 3, quiet: 4, noise: 0 }); },
+  // Выстрел: где окажется зверь, когда долетит стрела, если он не свернёт
+  shot: function (st) { var c = Hints.copy(st), T = c.shot.far ? MINI_CFG.hunt.shot.flyFar : MINI_CFG.hunt.shot.flyNear, s = c.shot; s.fly = null; s.turn = 9; for (var t = 0; t < T; t += 1 / 60) Hunt.stepShot(c, 1 / 60); return Hunt.target(c); },
+  // Цыканион: куда скакать и какую кнопку нажать
+  polo: function (st) {
+    var c = Hints.copy(st), r = c.r[0], b = c.ball, own = b.own, act = null;
+    if (own === 0) {
+      var dg = Math.hypot(100 - r.x, 30 - r.y), face = Math.abs(Polo.turn(Math.atan2(30 - r.y, 100 - r.x) - r.a));
+      var close = c.r.slice(3).some(function (o) { return Polo.near(o, r) < 9 && Math.abs(Polo.turn(Math.atan2(o.y - r.y, o.x - r.x) - r.a)) < 1.9; }), j = Polo.mate(c, 0);
+      if (dg < 26 && face < 1.1) act = 'shoot'; else if (close && j >= 0 && c.r[j].x > r.x - 8) act = 'pass'; else if (close && r.str >= MINI_CFG.polo.dashCost) act = 'dash';
+      return { x: Math.min(90, r.x + 30), y: r.x > 62 ? 30 : r.y + (30 - r.y) * 0.3, act: act };
+    }
+    r.role = own > 0 && own < 3 ? 'open' : 'chase'; Polo.think(c, 0);
+    if (own > 0 && own < 3) act = r.x > c.r[own].x ? 'pass' : null; else if (r.str > 60 && Polo.near(r, b) > 6 && Polo.near(r, b) < 22) act = 'dash';
+    return { x: r.tx, y: r.ty, act: act };
+  }
+};
+
+root.MiniLogic = { Hints: Hints, CFG: MINI_CFG, GAMES: GAMES, gameById: gameById, ENGINES: ENGINES, Dice: Dice, Morra: Morra, Tavli: Tavli, Hunt: Hunt, Zat: Zat, Polo: Polo, Leisure: Leisure, rnd: rnd };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script id="game-logic">
@@ -2908,7 +2966,7 @@ var ENDINGS = {
 };
 
 root.Game = {
-  armySize: armySize, minorOutcomes: minorOutcomes, EPILOGUES: EPILOGUES, VERSION: '1.16.0', LAST_TURN: LAST_TURN, STATS: STATS, ACTIONS: ACTIONS, HIST: HIST, RANDOM: RANDOM, ENDINGS: ENDINGS,
+  armySize: armySize, minorOutcomes: minorOutcomes, EPILOGUES: EPILOGUES, VERSION: '1.17.0', LAST_TURN: LAST_TURN, STATS: STATS, ACTIONS: ACTIONS, HIST: HIST, RANDOM: RANDOM, ENDINGS: ENDINGS,
   DIFFS: DIFFS, RULERS: RULERS, forecast: forecast, untilSiege: untilSiege,
   rewind: rewind, rewindsLeft: rewindsLeft, canRewind: canRewind, omen: omen, councilOpen: councilOpen,
   SPEEDS: SPEEDS, lastTurn: lastTurn, H: H, P: P, urbanChance: urbanChance, dateOf: function (s) { return dateLabel(s.t, s.speed); },
@@ -3321,6 +3379,25 @@ var Sound = (function () {
     src.buffer = b; f.type = 'bandpass'; f.frequency.value = freq || 2500; g.gain.value = vol || 0.08;
     src.connect(f); f.connect(g); g.connect(bus(c)); src.start(t);
   }
+  // Тон со скольжением высоты; att — длина нарастания
+  function slide(f0, f1, at, dur, type, vol, att) {
+    var c = ac(); if (!c) return;
+    var o = c.createOscillator(), g = c.createGain(), t = c.currentTime + (at || 0);
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur * (att ? 0.3 : 1));
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + (att || 0.006)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(bus(c)); o.start(t); o.stop(t + dur + 0.05);
+  }
+  // Стук по дереву или кости: два быстро гаснущих призвука
+  function knock(at, f, vol) { vol *= 1.9; slide(f, f * 0.86, at, 0.07, 'triangle', vol, 0.002); slide(f * 2.7, f * 2.5, at, 0.03, 'sine', vol * 0.45, 0.002); }
+  // Гул толпы: шум, который поднимается и опадает
+  function crowd(at, dur, vol, f0, f1) {
+    var c = ac(); if (!c) return;
+    var len = Math.floor(c.sampleRate * dur), b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0), i, w = 0;
+    for (i = 0; i < len; i++) { var u = i / len; if (i % 900 === 0) w = 0.65 + Math.random() * 0.35; d[i] = (Math.random() * 2 - 1) * w * Math.sin(Math.PI * Math.pow(u, 0.45)); }
+    var s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), t = c.currentTime + at;
+    s.buffer = b; f.type = 'bandpass'; f.Q.value = 1.6; f.frequency.setValueAtTime(f0, t); f.frequency.linearRampToValueAtTime(f1, t + dur * 0.4); f.frequency.linearRampToValueAtTime(f0, t + dur);
+    g.gain.value = vol * 2; s.connect(f); f.connect(g); g.connect(bus(c)); s.start(t);
+  }
   return {
     context: function () { if (!make()) return null; wake(); return ctx; },
     wake: wake, bus: bus,
@@ -3333,16 +3410,35 @@ var Sound = (function () {
         g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.015, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.07); o.connect(g); g.connect(bus(c)); o.start(t0); o.stop(t0 + 0.08); } },
     crackle: function () { if (!live()) return; noise(0, 0.02 + Math.random() * 0.03, 0.03 + Math.random() * 0.03, 2500 + Math.random() * 2500); },
     distantDrum: function (v) { if (!live()) return; var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(90, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.35); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45); o.connect(g); g.connect(bus(c)); o.start(t); o.stop(t + 0.5); },
-    dice:   function (k) { for (var i = 0; i < k * 2 + 1; i++) noise(0.08 + i * 0.09 + Math.random() * 0.05, 0.035, 0.14, 1500 + Math.random() * 1700); noise(0.7, 0.05, 0.12, 1100); },
-    piece:  function () { noise(0, 0.03, 0.14, 1100); tone(190, 0, 0.07, 'triangle', 0.06); },
-    bow:    function () { tone(180, 0, 0.12, 'triangle', 0.08); tone(360, 0, 0.05, 'square', 0.02); noise(0.02, 0.18, 0.05, 2600); },
-    strike: function () { noise(0, 0.05, 0.16, 1600); tone(520, 0.03, 0.16, 'triangle', 0.06); },
-    hoof:   function () { noise(0, 0.03, 0.07, 420); noise(0.09, 0.03, 0.05, 520); noise(0.16, 0.035, 0.08, 360); },
-    leap:   function () { noise(0, 0.16, 0.05, 900); },
-    thud:   function () { drum(0, 0.35); noise(0, 0.08, 0.16, 500); },
-    horn:   function () { tone(294, 0, 0.35, 'sawtooth', 0.035); tone(440, 0.3, 0.7, 'sawtooth', 0.04); tone(441.5, 0.3, 0.7, 'triangle', 0.05); },
-    tick:   function () { tone(740, 0, 0.06, 'triangle', 0.05); },
-    clap:   function () { noise(0, 0.05, 0.16, 1300); noise(0.02, 0.07, 0.08, 700); },
+    // Мини-игры: дерево, кость, копыта и толпа собраны из коротких шумов и затухающих тонов
+    dice:   function (k) {
+      for (var i = 0; i < 6; i++) { knock(i * 0.055 + Math.random() * 0.02, 1500 + Math.random() * 900, 0.05); knock(i * 0.055 + 0.025, 420, 0.03); }   // стаканчик
+      for (var d = 0; d < k; d++) { var t = 0.36 + d * 0.06, gap = 0.13; for (var b = 0; b < 4; b++) { knock(t, 950 + Math.random() * 700 + b * 120, 0.13 * Math.pow(0.62, b)); noise(t, 0.03, 0.05 * Math.pow(0.6, b), 500); t += gap; gap *= 0.66; } }
+    },
+    piece:  function () { knock(0, 720, 0.15); knock(0.012, 310, 0.13); noise(0, 0.02, 0.07, 2600); },
+    slide:  function () { noise(0, 0.16, 0.08, 1500); },
+    knockout: function () { knock(0, 520, 0.2); knock(0.03, 240, 0.18); knock(0.22, 640, 0.08); knock(0.33, 700, 0.05); knock(0.4, 740, 0.03); },
+    burn:   function () { noise(0, 0.5, 0.09, 1900); noise(0.05, 0.6, 0.06, 600); slide(330, 130, 0, 0.55, 'triangle', 0.07); },
+    coins:  function (n) { for (var i = 0; i < Math.min(7, 2 + n / 4); i++) { var t = i * 0.055 + Math.random() * 0.02, f0 = 1900 + Math.random() * 900; tone(f0, t, 0.16, 'triangle', 0.035); tone(f0 * 1.51, t, 0.1, 'sine', 0.02); } },
+    bow:    function () { slide(210, 95, 0, 0.22, 'triangle', 0.2); slide(420, 200, 0, 0.09, 'sawtooth', 0.025); noise(0.02, 0.28, 0.07, 2300); noise(0.1, 0.22, 0.03, 4200); },
+    strike: function () { knock(0, 380, 0.24); noise(0, 0.05, 0.16, 1500); slide(170, 80, 0, 0.14, 'sine', 0.16); tone(880, 0.06, 0.25, 'sine', 0.03); },
+    earth:  function () { noise(0, 0.09, 0.13, 340); slide(120, 60, 0, 0.1, 'sine', 0.12); noise(0.03, 0.16, 0.03, 3200); },
+    hoof:   function (v) { v = v || 1; [[0, 95, 0.1], [0.085, 110, 0.07], [0.165, 88, 0.12]].forEach(function (h) { slide(h[1] * (0.94 + Math.random() * 0.12), 48, h[0], 0.075, 'sine', h[2] * v); noise(h[0], 0.035, h[2] * 0.75 * v, 420 + Math.random() * 160); }); },
+    leap:   function () { slide(150, 330, 0, 0.2, 'sine', 0.025); noise(0, 0.26, 0.11, 1000); },
+    rustle: function () { noise(0, 0.1, 0.045, 4200); noise(0.07, 0.16, 0.05, 3300); noise(0.17, 0.12, 0.03, 5000); },
+    splash: function () { noise(0, 0.4, 0.13, 1300); noise(0.05, 0.45, 0.07, 3400); slide(420, 900, 0.09, 0.07, 'sine', 0.03); slide(500, 1100, 0.19, 0.06, 'sine', 0.025); },
+    snort:  function () { noise(0, 0.1, 0.07, 700); noise(0.08, 0.26, 0.09, 520); slide(620, 330, 0.02, 0.28, 'sawtooth', 0.016); },
+    thud:   function () { drum(0, 0.35); knock(0, 260, 0.16); noise(0, 0.1, 0.14, 420); },
+    mallet: function () { knock(0, 980, 0.2); knock(0.008, 460, 0.17); noise(0.02, 0.2, 0.04, 1800); },
+    catchBall: function () { knock(0, 560, 0.12); knock(0.05, 640, 0.06); },
+    horn:   function () { [[196, 0, 0.34], [294, 0.28, 0.95]].forEach(function (n) { [[1, 0.045], [2, 0.03], [3, 0.018], [4, 0.009]].forEach(function (p) { slide(n[0] * p[0] * 0.965, n[0] * p[0], n[1], n[2], 'triangle', p[1], 0.07); }); }); },
+    cheer:  function (v) { v = v || 1; crowd(0, 1.9, 0.12 * v, 620, 1050); crowd(0.05, 1.6, 0.07 * v, 1500, 2100); for (var i = 0; i < 12; i++) noise(0.25 + Math.random() * 1.2, 0.035, 0.05 * v, 1200 + Math.random() * 900); },
+    groan:  function (v) { crowd(0, 1.2, 0.1 * (v || 1), 640, 300); },
+    tick:   function () { knock(0, 820, 0.12); tone(740, 0, 0.07, 'triangle', 0.035); },
+    shake:  function () { noise(0, 0.09, 0.14, 900); },
+    clap:   function () { noise(0, 0.04, 0.55, 1150); noise(0.006, 0.07, 0.4, 620); knock(0, 300, 0.12); },
+    hint:   function () { [784, 988, 1175].forEach(function (f, i) { tone(f, i * 0.07, 0.4, 'sine', 0.045); tone(f * 2, i * 0.07, 0.2, 'sine', 0.012); }); },
+    clink:  function (v) { if (!live()) return; tone(2300 + Math.random() * 900, 0, 0.25, 'sine', v); tone(3700 + Math.random() * 700, 0.01, 0.14, 'sine', v * 0.5); },
     coin:   function () { tone(1760, 0, 0.12, 'triangle', 0.05); tone(2349, 0.06, 0.18, 'triangle', 0.04); tone(2093, 0.13, 0.25, 'sine', 0.03); },
     page:   function () { noise(0, 0.18, 0.06, 3000); noise(0.12, 0.12, 0.04, 2200); },
     toll:   function () { bell(196, 0, 0.12); bell(196, 1.4, 0.07); },
@@ -3686,7 +3782,8 @@ var Ambience = (function () {
     church: 'choir', monastery: 'choir', procession: 'choir', battle: 'drums', army: 'drums', cannon: 'drums', sultan: 'drums', armyAtWalls: 'drums',
     letter: 'room', gold: 'room', library: 'room', emptyChest: 'room', court: 'room', council: 'room', morea: 'birds', vineyard: 'birds',
     fleet: 'sea', island: 'sea', fishing: 'sea', chainClose: 'sea', vigil: 'choir', riders: 'drums', quake: 'fire', foundry: 'fire', embassy: 'room', mint: 'room',
-    mountains: 'birds', aqueduct: 'birds', hippodrome: 'birds' };
+    mountains: 'birds', aqueduct: 'birds', hippodrome: 'birds',
+    'mini-dice': 'tavern', 'mini-morra': 'tavern', 'mini-tavli': 'hall', 'mini-zatrikion': 'room', 'mini-hunt': 'forest', 'mini-polo': 'crowd' };
   function stop() {
     var ctx = Sound.context(); if (timer) { clearInterval(timer); timer = null; }
     nodes.forEach(function (n) { try { n.g.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.4); n.src.stop(ctx.currentTime + 2); } catch (e) {} });
@@ -3701,15 +3798,17 @@ var Ambience = (function () {
     var ctx = Sound.context(); if (!ctx) return;
     var out = ctx.createGain(); out.gain.value = 0.0001; out.connect(Sound.bus(ctx)); out.gain.setTargetAtTime(1, ctx.currentTime, 0.8);
     if (kind === 'birds') { timer = setInterval(function () { if (Math.random() < 0.4) Sound.chirp(); }, 650); nodes.push({ src: { stop: function () {} }, g: out }); }
-    if (kind === 'sea' || kind === 'fire' || kind === 'storm') {
+    if (kind === 'sea' || kind === 'fire' || kind === 'storm' || kind === 'tavern' || kind === 'hall' || kind === 'forest' || kind === 'crowd') {
       var src = noiseSrc(ctx), f = ctx.createBiquadFilter(), g = ctx.createGain();
-      f.type = (kind === 'crowd' || kind === 'hall') ? 'bandpass' : kind === 'storm' ? 'highpass' : 'lowpass';
-      f.frequency.value = { sea: 500, wind: 900, crowd: 420, fire: 1800, storm: 2500, hall: 300, birds: 1200 }[kind]; f.Q.value = (kind === 'crowd' || kind === 'hall') ? 0.8 : 0.5;
-      g.gain.value = { sea: 0.05, wind: 0.025, crowd: 0.03, fire: 0.015, storm: 0.04, hall: 0.012, birds: 0.01 }[kind];
+      f.type = /crowd|hall|tavern|forest/.test(kind) ? 'bandpass' : kind === 'storm' ? 'highpass' : 'lowpass';
+      f.frequency.value = { sea: 500, tavern: 380, crowd: 560, fire: 1800, storm: 2500, hall: 300, forest: 1500 }[kind]; f.Q.value = kind === 'forest' ? 0.7 : /crowd|hall|tavern/.test(kind) ? 1.1 : 0.5;
+      g.gain.value = { sea: 0.05, tavern: 0.04, crowd: 0.05, fire: 0.015, storm: 0.04, hall: 0.02, forest: 0.012 }[kind];
       src.connect(f); f.connect(g); g.connect(out); src.start();
-      var lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = kind === 'sea' ? 0.12 : 0.07; lg.gain.value = g.gain.value * 0.8; lfo.connect(lg); lg.connect(g.gain); lfo.start();
+      var lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = { sea: 0.12, tavern: 0.9, crowd: 0.35, hall: 0.5, forest: 0.16 }[kind] || 0.07; lg.gain.value = g.gain.value * (kind === 'tavern' || kind === 'hall' ? 0.45 : 0.8); lfo.connect(lg); lg.connect(g.gain); lfo.start();
       nodes.push({ src: src, g: out }); nodes.push({ src: lfo, g: out });
       if (kind === 'fire') timer = setInterval(function () { if (Math.random() < 0.7) Sound.crackle(); }, 180);
+      if (kind === 'tavern' || kind === 'hall') timer = setInterval(function () { var x = Math.random(); if (x < 0.35) Sound.crackle(); else if (x < (kind === 'tavern' ? 0.43 : 0.38)) Sound.clink(0.012); }, 500);
+      if (kind === 'forest') timer = setInterval(function () { if (Math.random() < 0.22) Sound.chirp(); }, 700);
       if (kind === 'storm') timer = setInterval(function () { if (Math.random() < 0.12) Sound.thunder(); }, 1000);
     }
     if (kind === 'room') { timer = setInterval(function () { if (Math.random() < 0.25) Sound.crackle(); }, 600); nodes.push({ src: { stop: function () {} }, g: out }); }
@@ -4207,6 +4306,16 @@ var SCENES = {
       rep(11, function (i) { return house(8 + i * 54, 178 - (i % 3) * 4, 32, 16); }) + rep(8, function (i) { return olive(48 + i * 76, 184, 9); }) + cypress(84, 180, 44) + cypress(520, 180, 48) + birds(140, 60, .9);
   },
   // ---------- Новые сцены ----------
+  tavern: function () {
+    var barrel = function (x, y, k) { return tr(x, y, k, '<path d="M-14 -17 Q-19 0 -14 17 H14 Q19 0 14 -17 Z" fill="url(#wood)" stroke="' + SC.dark + '" stroke-width="1"/>' + line('M-16 -9 H16 M-16 9 H16', '#8d929c', 2.2) + line('M-6 -17 Q-8 0 -6 17 M6 -17 Q8 0 6 17', SC.dark, .7, '.6')); };
+    var jug = function (x, y, c) { return '<path d="M' + (x - 5) + ' ' + y + ' q-5 -9 2 -14 v-4 h6 v4 q7 5 2 14 z" fill="' + c + '" stroke="' + SC.gold + '" stroke-width=".6"/>' + line('M' + (x + 4) + ' ' + (y - 14) + ' q7 2 2 8', c, 1.6); };
+    return '<rect y="-200" width="600" height="390" fill="#2a1720"/>' + rep(7, function (i) { return '<rect x="' + (i * 100 - 8) + '" y="-200" width="13" height="350" fill="#4a2d1c" stroke="' + SC.dark + '" stroke-width=".7"/>'; }) + '<rect y="6" width="600" height="11" fill="#5a3822" stroke="' + SC.gold + '" stroke-width=".6"/>' +
+      '<path d="M238 112 V62 A62 52 0 0 1 362 62 V112 Z" fill="#1e2f55" stroke="' + SC.gold + '" stroke-width="1.6"/><path d="M238 92 h124 v20 h-124 z" fill="#1a4058"/>' + orb(330, 46) + galley(284, 104, .4, 'cross') + line('M300 12 V112 M238 72 H362', '#4a2d1c', 3) +
+      '<path d="M30 74 h150 v5 h-150 z M30 108 h150 v5 h-150 z" fill="#6a4526" stroke="' + SC.gold + '" stroke-width=".5"/>' + rep(8, function (i) { return jug(42 + i * 18, 74, ['#8a4a2a', '#2f5a6a', '#a87434'][i % 3]); }) + rep(7, function (i) { return jug(48 + i * 20, 108, ['#6a2a4a', '#a87434', '#8a4a2a'][i % 3]); }) +
+      '<path d="M440 150 V84 Q440 62 462 62 H534 Q556 62 556 84 V150 Z" fill="#55414f" stroke="' + SC.gold + '"/><path d="M456 150 V98 Q498 70 540 98 V150 Z" fill="#160a0c"/>' + glow(498, 130, 60, 'fireglow') + rep(5, function (i) { return '<path class="fl" d="M' + (472 + i * 13) + ' 148 q-9 -16 1 -' + (24 + i % 2 * 12) + ' q9 14 3 ' + (24 + i % 2 * 12) + ' z" fill="' + (i % 2 ? '#f6b24a' : '#e0703a') + '"/>'; }) + '<path d="M450 62 L470 -40 h56 L546 62 Z" fill="#4a3844" stroke="' + SC.gold + '" stroke-width=".7"/>' +
+      '<rect y="148" width="600" height="42" fill="#24130f"/>' + line('M0 150 H600', SC.gold, .8, '.5') + barrel(34, 158, 1.1) + barrel(72, 160, 1) + barrel(52, 130, .9) + barrel(576, 160, 1.05) +
+      person(186, 172, 1.25, '#3a5a4a') + person(256, 176, 1.3, '#7a3a2a') + '<path d="M150 172 h146 v7 h-146 z" fill="url(#wood)" stroke="' + SC.gold + '" stroke-width=".8"/>' + candle(222, 172) + jug(200, 172, '#a87434') + person(392, 172, 1.25, '#5a3a6a') + '<path d="M352 172 h90 v7 h-90 z" fill="url(#wood)" stroke="' + SC.gold + '" stroke-width=".8"/>' + jug(364, 172, '#2f5a6a') + candle(418, 172);
+  },
   vigil: function () {
     return '<rect y="-200" width="600" height="390" fill="#1d1020"/><path d="M130 190 V70 A170 84 0 0 1 470 70 V190 Z" fill="url(#leaf)" stroke="' + SC.gold + '" stroke-width="1.6"/><path d="M130 190 V70 A170 84 0 0 1 470 70 V190 Z" fill="url(#mosaic)"/><path d="M130 190 V70 A170 84 0 0 1 470 70 V190 Z" fill="#2a0e24" opacity=".3"/>' +
       saint(300, 50, 1.6, '#1f4a6a') + floorTiles(166) +
@@ -5208,6 +5317,7 @@ function renderPopup() {
       tx('<p><b style="color:var(--gold2);font-weight:normal">«Последние годы Константинополя»</b> — пошаговая историческая стратегия.</p>','<p><b style="color:var(--gold2);font-weight:normal">The Last Years of Constantinople</b> is a turn-based historical strategy game.</p>') +
       tx('<p>© 2026 Craiden_x. Все права защищены.<br>Идея, геймдизайн и историческая редактура — Craiden_x.<br>Код, тексты и иллюстрации созданы с помощью ИИ.</p>','<p>© 2026 Craiden_x. All rights reserved.<br>Concept, game design and historical editing – Craiden_x.<br>Code, text and illustrations created with the assistance of AI.</p>') +
       tx('<div class="lh" style="margin-top:12px"><span>ЧТО НОВОГО</span></div><ul>','<div class="lh" style="margin-top:12px"><span>WHAT\'S NEW</span></div><ul>') +
+tx('<li><b>1.17.0</b> — подсказки во всех мини-играх: у слабого соперника без ограничений, у среднего три за партию, у сильного их нет. Новые звуки, задники и анимации.</li>','<li><b>1.17.0</b> – hints in every mini-game: unlimited against the weakest opponent, three per game against the middle one, none against the strongest. New sounds, backdrops and animations.</li>') +
 tx('<li><b>1.16.0</b> — все шесть игр готовы: затрикион, шахматы на круглой доске, для Иоанна и цыканион, конная игра с мячом, для Константина.</li>','<li><b>1.16.0</b> – all six games are ready: zatrikion, chess on a round board, for John, and tzykanion, the ball game on horseback, for Constantine.</li>') +
       tx('<li><b>1.15.0</b> — охота Иоанна целиком: найти след на трёх развилках, догнать зверя верхом и не промахнуться из лука. Награда как в других играх.</li>','<li><b>1.15.0</b> – John\'s hunt in full: find the trail at three forks, run the quarry down on horseback and make the shot count. The reward is the same as in the other games.</li>') +
       tx('<li><b>1.14.0</b> — первая часть охоты Иоанна: погоня верхом за зайцем, оленем или кабаном. Пока без ставок, для пробы.</li>','<li><b>1.14.0</b> – the first part of John\'s hunt: a mounted chase after a hare, a deer or a boar. No wagers yet, just a trial.</li>') +
@@ -5245,6 +5355,7 @@ tx('<li><b>1.16.0</b> — все шесть игр готовы: затрики�
 }
 
 function currentSceneKey() {
+  if (miniEl && miniGame) return 'mini-' + miniGame.m.id;
   if (!S || view !== 'game' || popup) return null;
   if (S.phase === 'events' && !S.hideEvent && !S.lastResult) { var ev = G.currentEvent(S); return ev ? (SCENE_OF[ev.id] || ev.id) : null; }
   if (S.phase === 'siege') return 'cannon';
@@ -5410,7 +5521,7 @@ function leisureTab() {
     h += '<div class="gcard' + (g.ready ? '' : ' soon') + '"><div class="gh"><span class="gi">' + g.icon + '</span><div><b>' + g.name + '</b><small>' + g.desc + '</small></div><span class="gl">' + (g.ready ? tx('осталось ','left: ') + L.left(S, g.id) + tx(' из ',' of ') + C.perGame : tx('скоро','coming soon')) + '</span></div>';
     if (g.ready) {
       h += '<div class="foes">' + foes.map(function (k) { return '<button class="foe' + (k === pick ? ' on' : '') + '" data-foe="' + g.id + ':' + k + '" aria-pressed="' + (k === pick) + '">' + foePic(k, 46) + '<span><b>' + FOES[k].name + '</b><small>' + FOES[k].about + '</small></span></button>'; }).join('') + '</div>' +
-        '<div class="row">' + '<button class="btn" data-play="' + g.id + '"' + (w ? ' disabled' : '') + '>' + (g.noStake ? tx('На награду','For a reward') : tx('На деньги: ','For money: ') + '💰 ' + C.stake) + '</button><button class="btn ghost" data-fun="' + g.id + '">' + tx('В удовольствие','For pleasure') + '</button></div>' + (g.noStake && !w ? '<p class="hint center">' + tx('Ставки нет, награда за победу одна: ','There is no stake, and the reward for winning is always the same: ') + '💰 +' + C.winGold + tx(' или ',' or ') + '🤝 +' + C.winUnity + '.</p>' : w ? '<p class="hint center">' + whyText(w) + '</p>' : '');
+        '<p class="hint center hrule">' + hintText(g.id, pick) + '</p><div class="row">' + '<button class="btn" data-play="' + g.id + '"' + (w ? ' disabled' : '') + '>' + (g.noStake ? tx('На награду','For a reward') : tx('На деньги: ','For money: ') + '💰 ' + C.stake) + '</button><button class="btn ghost" data-fun="' + g.id + '">' + tx('В удовольствие','For pleasure') + '</button></div>' + (g.noStake && !w ? '<p class="hint center">' + tx('Ставки нет, награда за победу одна: ','There is no stake, and the reward for winning is always the same: ') + '💰 +' + C.winGold + tx(' или ',' or ') + '🤝 +' + C.winUnity + '.</p>' : w ? '<p class="hint center">' + whyText(w) + '</p>' : '');
     }
     h += '</div>';
   });
@@ -5418,18 +5529,19 @@ function leisureTab() {
 }
 
 // ---- Оболочка мини-игры: отдельный слой поверх партии, render() его не трогает ----
+var MINI_BACK = { dice: 'tavern', morra: 'tavern', tavli: 'court', zatrikion: 'library', hunt: 'mountains', polo: 'hippodrome' };
 var miniFresh = null, miniEl = null, miniGame = null, miniTimers = [], miniBack = null;
 function miniLater(f, ms) { var id = setTimeout(function () { miniTimers.splice(miniTimers.indexOf(id), 1); f(); }, ms); miniTimers.push(id); return id; }
 function miniClearTimers() { miniTimers.forEach(clearTimeout); miniTimers = []; }
 function openMini(m, fun) {
   if (miniEl) return;
   miniEl = document.createElement('div'); miniEl.id = 'mini';
-  miniEl.innerHTML = kiot('<div class="overlay"><div class="modal minig"><div class="mbar"><button class="icon-btn" data-m="help" aria-label="' + tx('Правила','Rules') + '">?</button><div class="mt"><h2>' + ML.gameById(m.id).name + '</h2><small>' + (fun ? tx('В удовольствие','For pleasure') : ML.gameById(m.id).noStake ? tx('Без ставки','No stake') : tx('Ставка: ','Stake: ') + '<span id="mstake">' + m.stake + '</span> 💰') + '</small></div><button class="icon-btn" data-m="exit" aria-label="' + tx('Выйти','Leave') + '">✕</button></div><div class="mfield"></div><div class="mcover" hidden></div></div></div>');
+  miniEl.innerHTML = '<div class="mback">' + backdropSVG(MINI_BACK[m.id]) + '</div>' + kiot('<div class="overlay"><div class="modal minig"><div class="mbar"><button class="icon-btn" data-m="help" aria-label="' + tx('Правила','Rules') + '">?</button><button class="icon-btn mhint" data-m="hint" hidden></button><div class="mt"><h2>' + ML.gameById(m.id).name + '</h2><small>' + (fun ? tx('В удовольствие','For pleasure') : ML.gameById(m.id).noStake ? tx('Без ставки','No stake') : tx('Ставка: ','Stake: ') + '<span id="mstake">' + m.stake + '</span> 💰') + '</small></div><button class="icon-btn" data-m="exit" aria-label="' + tx('Выйти','Leave') + '">✕</button></div><div class="mfield"></div><div class="mcover" hidden></div></div></div>');
   document.body.appendChild(miniEl); app.inert = true; document.body.classList.add('mini-on');
   miniEl.addEventListener('click', miniClick); document.addEventListener('keydown', miniKey); document.addEventListener('visibilitychange', miniHide);
-  miniGame = MINI_UI[m.id]({ m: m, fun: fun, field: miniEl.querySelector('.mfield'), save: function () { if (!fun) save(); }, onEnd: function () { miniResult(); },
+  miniGame = MINI_UI[m.id]({ m: m, fun: fun, hinted: function (k) { return m.hk === k; }, field: miniEl.querySelector('.mfield'), save: function () { if (!fun) save(); }, onEnd: function () { miniResult(); },
     canRaise: function () { return !fun && ML.Leisure.canRaise(S, G); }, raise: function () { var ok = ML.Leisure.raise(S, G); if (ok) miniEl.querySelector('#mstake').textContent = S.mini.stake; return ok; } });
-  miniGame.fun = fun; miniGame.m = m;
+  miniGame.fun = fun; miniGame.m = m; miniHintBtn(); try { Ambience.set(currentSceneKey()); } catch (e) {}
   if (m.state.over) miniResult();
   else { SETTINGS.miniSeen = SETTINGS.miniSeen || {}; if (!SETTINGS.miniSeen[m.id]) { SETTINGS.miniSeen[m.id] = 1; saveSettings(); miniRules(); } else miniGame.start(); }
 }
@@ -5438,16 +5550,35 @@ function closeMini() {
   miniClearTimers(); if (miniGame) miniGame.destroy();
   document.removeEventListener('keydown', miniKey); document.removeEventListener('visibilitychange', miniHide); miniEl.parentNode.removeChild(miniEl);
   miniEl = miniGame = miniBack = null; app.inert = false; document.body.classList.remove('mini-on');
-  render(); checkAchievements();
+  render(); checkAchievements(); try { Ambience.set(currentSceneKey()); } catch (e) {}
 }
+// ---- Подсказки: сколько осталось — на кнопке; сильный соперник подсказок не оставляет, и кнопки нет ----
+function hintLeft(m) { var n = ML.Hints.left(m); return n === Infinity ? '∞' : String(n); }
+function miniHintBtn() {
+  var b = miniEl.querySelector('.mhint'), m = miniGame.m, n = hintLeft(m); b.hidden = !ML.Hints.max(m.id, m.opp) || !miniEl.querySelector('.mcover').hidden;
+  b.innerHTML = '💡<span>' + tx('Подсказка','Hint') + '</span><b>' + n + '</b>'; b.setAttribute('aria-label', tx('Подсказка, осталось: ','Hint, left: ') + (n === '∞' ? tx('без ограничений','unlimited') : n)); b.title = tx('Клавиша H','Key H');
+  b.classList.toggle('off', n === '0');
+}
+function miniHint() {
+  var m = miniGame.m, k = miniGame.hint && !miniEl.querySelector('.mfield').hidden && ML.Hints.max(m.id, m.opp) ? miniGame.hint() : null;
+  if (k === null) return false;
+  if (!k) { miniGame.note(tx('Подсказка доступна, когда выбор за вами.','A hint is available when the choice is yours.')); return false; }
+  var fresh = m.hk !== k; if (!ML.Hints.use(m, k)) { miniGame.note(tx('Подсказки в этой партии закончились.','No hints are left in this game.')); Sound.unselect(); return false; }
+  if (!miniGame.fun) save(); miniHintBtn(); if (fresh) Sound.hint(); miniGame.showHint(); return true;
+}
+function hintText(id, opp) {
+  var n = ML.Hints.max(id, opp); return '💡 ' + (n < 0 ? tx('Подсказки: без ограничений','Hints: unlimited') : n ? tx('Подсказок за партию: ','Hints per game: ') + n : tx('Без подсказок','No hints'));
+}
+function confetti() { return !SETTINGS.anim ? '' : '<div class="conf" aria-hidden="true">' + rep(26, function (i) { return '<i style="left:' + (i * 37 % 100) + '%;background:' + ['#f0d78c', '#8e1c2c', '#6d2a86', '#2e6e8e', '#fff2c0'][i % 5] + ';animation-delay:' + (i * 0.083 % 0.9).toFixed(2) + 's;animation-duration:' + (1.9 + i % 5 * 0.3).toFixed(1) + 's;--sw:' + ((i % 2 ? 1 : -1) * (14 + i % 4 * 9)) + 'px"></i>'; }) + '</div>'; }
 function miniCover(html) {
   var c = miniEl.querySelector('.mcover'), fl = miniEl.querySelector('.mfield');
-  c.hidden = !html; c.innerHTML = html || ''; fl.hidden = !!html; miniEl.querySelector('.modal').scrollTop = 0;
+  c.hidden = !html; c.innerHTML = html || ''; fl.hidden = !!html; miniHintBtn(); miniEl.querySelector('.modal').scrollTop = 0;
   var b = c.querySelector('.btn'); if (b) b.focus({ preventScroll: true });
 }
 function miniRules() {
+  var hn = ML.Hints.max(miniGame.m.id, miniGame.m.opp), hint = '💡 ' + (hn ? miniGame.hintRule + ' ' + (hn < 0 ? tx('С этим соперником их можно просить сколько угодно.','Against this opponent you may ask as often as you like.') : tx('С этим соперником их три на партию.','Against this opponent you have three per game.')) : tx('С этим соперником подсказок нет.','There are no hints against this opponent.'));
   miniGame.pause(); miniBack = 'play';
-  miniCover('<ol class="mrules">' + miniGame.rules().map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ol><div class="row"><button class="btn" data-m="play">' + tx('К игре','To the game') + '</button>' + (miniGame.timed ? '<button class="btn ghost" data-m="calm">' + calmLabel() + '</button>' : '') + '</div>' + (miniGame.timed ? '<p class="hint center">' + (miniGame.calmNote || tx('Спокойный темп даёт на раздумье 6 секунд вместо 3.','The relaxed pace gives you 6 seconds to think instead of 3.')) + '</p>' : ''));
+  miniCover('<ol class="mrules">' + miniGame.rules().map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ol><p class="hint hrule">' + hint + '</p><div class="row"><button class="btn" data-m="play">' + tx('К игре','To the game') + '</button>' + (miniGame.timed ? '<button class="btn ghost" data-m="calm">' + calmLabel() + '</button>' : '') + '</div>' + (miniGame.timed ? '<p class="hint center">' + (miniGame.calmNote || tx('Спокойный темп даёт на раздумье 6 секунд вместо 3.','The relaxed pace gives you 6 seconds to think instead of 3.')) + '</p>' : ''));
 }
 function miniExit() {
   if (miniGame.m.state.over) return;
@@ -5458,7 +5589,7 @@ function miniExit() {
 function miniResult() {
   var m = miniGame.m, win = m.state.over === 'win', C = ML.CFG; miniBack = null;
   var draw = m.state.over === 'draw', hunt = m.id === 'hunt'; win ? Sound.win() : draw ? Sound.confirm() : Sound.fail();
-  var h = '<div class="center mres"><div class="mico">' + (win && miniGame.trophy ? miniGame.trophy() : win ? '🏆' : ML.gameById(m.id).icon) + '</div><h3>' + (win ? tx('Победа!','Victory!') : draw ? tx('Ничья','Draw') : tx('Поражение','Defeat')) + '</h3><p>' + miniGame.summary() + '</p>';
+  var h = (win ? confetti() : '') + '<div class="center mres' + (win ? ' won' : '') + '"><div class="mico">' + (win && miniGame.trophy ? miniGame.trophy() : win ? '🏆' : ML.gameById(m.id).icon) + '</div><h3>' + (win ? tx('Победа!','Victory!') : draw ? tx('Ничья','Draw') : tx('Поражение','Defeat')) + '</h3><p>' + miniGame.summary() + '</p>';
   if (miniGame.fun) h += '<div class="row"><button class="btn" data-m="again">' + tx('Ещё раз','Play again') + '</button><button class="btn ghost" data-m="close">' + tx('Закрыть','Close') + '</button></div>';
   else if (win) h += '<p>' + (m.stake ? tx('Ставка возвращается. Как поступить с выигрышем?','Your stake is returned. What will you do with the winnings?') : hunt ? tx('Добычу можно продать или раздать.','The quarry may be sold or given away.') : tx('Как поступить с наградой?','What will you do with the reward?')) + '</p><div class="mprize"><button class="btn" data-m="gold">' + tx('Забрать себе','Keep it') + '<small>💰 +' + C.winGold * ML.Leisure.times(m) + '</small></button><button class="btn" data-m="unity">' + tx('Раздать горожанам','Give it to the citizens') + '<small>🤝 +' + C.winUnity * ML.Leisure.times(m) + '</small></button></div>';
   else h += '<p>' + (draw ? m.stake ? tx('Ставка возвращается.','Your stake is returned.') : tx('Награды нет.','There is no reward.') : m.stake ? tx('Ставка досталась сопернику.','Your opponent takes the stake.') : hunt ? tx('В этот раз без добычи.','No quarry this time.') : tx('В этот раз без награды.','No reward this time.')) + '</p><div class="row"><button class="btn" data-m="lost">' + tx('Закрыть','Close') + '</button></div>';
@@ -5482,6 +5613,7 @@ function miniClick(e) {
   if (!a) { if (!e.target.closest('.mcover')) miniGame.tap(b, e); return; }
   if (a === 'help') { Sound.page(); miniRules(); }
   else if (a === 'calm') { SETTINGS.calm = !calmOn(); saveSettings(); Sound.click(); b.textContent = calmLabel(); }
+  else if (a === 'hint') miniHint();
   else if (a === 'exit') miniExit();
   else if (a === 'play') { Sound.click(); miniBack = null; miniCover(''); miniGame.start(); }
   else if (a === 'giveup') { ML.Leisure.giveUp(S); miniSettle('lost'); }
@@ -5501,6 +5633,7 @@ function miniKey(e) {
     if (f.length && (i < 0 || (e.shiftKey ? i === 0 : i === f.length - 1))) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
     return;
   }
+  if (e.code === 'KeyH' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) { miniHint(); return; }
   if (!miniEl.querySelector('.mfield').hidden && miniGame.key && !e.ctrlKey && !e.metaKey && !e.altKey) miniGame.key(e);
 }
 function playFun(id, opp) { openMini({ id: id, opp: opp, stake: 0, state: ML.ENGINES[id].start(Math.floor(Math.random() * 4294967296), opp) }, true); }
@@ -5514,17 +5647,18 @@ function dieFace(n, plain) {
 }
 var MINI_UI = {
   dice: function (ctx) {
-    var st = ctx.m.state, D = ML.Dice, T = ML.CFG.dice.target, foe = FOES[ctx.m.opp], f = ctx.field, busy = false, live = false, fast = null, sayAt = -3, tumble = null, from = 'me';
+    var st = ctx.m.state, D = ML.Dice, T = ML.CFG.dice.target, foe = FOES[ctx.m.opp], f = ctx.field, busy = false, live = false, fast = null, X = ML.Hints, sayAt = -3, tumble = null, from = 'me';
     var meP = S && S.flags.constantine ? 'const11' : 'john8', meN = meP === 'john8' ? tx('Иоанн VIII','John VIII') : tx('Константин XI','Constantine XI');
     var side = function (k, pic, name) { return '<div class="dp" data-side="' + k + '">' + portrait(PORTRAITS[pic], 54) + '<div class="dn"><span>' + name + '</span><b>0</b><div class="dbar"><i></i><em></em></div></div></div>'; };
     f.innerHTML = '<div class="dps">' + side('me', meP, meN) + side('foe', foe.pic, foe.name) + '</div>' +
-      '<div class="dtable"><svg viewBox="0 0 400 190" aria-hidden="true"><defs><radialGradient id="dtb" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#7a4a26"/><stop offset="1" stop-color="#3a1f12"/></radialGradient></defs>' +
+      '<div class="dtable"><svg viewBox="0 0 400 190" aria-hidden="true"><defs><radialGradient id="dtb" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#8a552c"/><stop offset="1" stop-color="#3a1f12"/></radialGradient><radialGradient id="dcl" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs>' +
       '<rect x="3" y="3" width="394" height="184" rx="22" fill="url(#dtb)" stroke="#d8b45a" stroke-width="2"/><g stroke="#2a140a" stroke-width="1" opacity=".5" fill="none"><path d="M10 50 Q120 42 200 52 T390 46 M10 98 Q150 108 250 96 T390 102 M10 146 Q100 138 220 148 T390 142"/></g>' +
-      '<rect x="16" y="16" width="368" height="158" rx="13" fill="var(--purple)" opacity=".5"/><rect x="16" y="16" width="368" height="158" rx="13" fill="none" stroke="#f0d78c" stroke-dasharray="3 5" opacity=".6"/>' +
-      '<g class="dcup"><path d="M-26 -30 L-20 30 Q0 40 20 30 L26 -30 Z" fill="#8a4a22" stroke="#2a140a" stroke-width="2"/><ellipse cy="-30" rx="26" ry="9" fill="#1c0d08" stroke="#d8b45a" stroke-width="2"/><path d="M-24 -10 Q0 0 24 -10 M-22 14 Q0 24 22 14" fill="none" stroke="#d8b45a" stroke-width="2.500"/></g><g class="ddice"></g></svg>' +
+      '<rect x="16" y="16" width="368" height="158" rx="13" fill="var(--purple)" opacity=".62"/><rect x="16" y="16" width="368" height="158" rx="13" fill="url(#silk)" opacity=".38"/><rect x="16" y="16" width="368" height="158" rx="13" fill="url(#dcl)"/><rect x="16" y="16" width="368" height="158" rx="13" fill="none" stroke="#f0d78c" stroke-dasharray="3 5" opacity=".6"/>' +
+      '<ellipse cx="36" cy="54" rx="13" ry="3.500" fill="#000" opacity=".35"/>' + candle(36, 53) + '<ellipse cx="366" cy="53" rx="12" ry="3" fill="#000" opacity=".35"/><path d="M356 26 h20 q0 14 -8 16 v7 l6 3 h-16 l6 -3 v-7 q-8 -2 -8 -16 z" fill="#d8b45a" stroke="#6a4a10"/><ellipse cx="366" cy="26" rx="10" ry="2.800" fill="#6a1424" stroke="#6a4a10"/><g class="dcoins"></g>' +
+      '<g class="dcup"><g class="dcupi"><path d="M-26 -30 L-20 30 Q0 40 20 30 L26 -30 Z" fill="#8a4a22" stroke="#2a140a" stroke-width="2"/><ellipse cy="-30" rx="26" ry="9" fill="#1c0d08" stroke="#d8b45a" stroke-width="2"/><path d="M-24 -10 Q0 0 24 -10 M-22 14 Q0 24 22 14" fill="none" stroke="#d8b45a" stroke-width="2.500"/><path d="M-20 -26 L-15 28" stroke="#fff" stroke-width="4" opacity=".14"/></g></g><g class="ddice"></g></svg>' +
       '<div class="dbank"><small>' + tx('Банк хода','Turn bank') + '</small><b>0</b></div></div><p class="dmsg" aria-live="polite"></p><p class="dsay"></p>' +
       '<div class="dbtns">' + [1, 2, 3].map(function (k) { return '<button class="btn" data-roll="' + k + '"><span>' + [tx('1 кость','1 die'), tx('2 кости','2 dice'), tx('3 кости','3 dice')][k - 1] + '</span><small>' + tx('сгореть: ','burn: ') + Math.round(D.burnChance(k) * 100) + '%</small></button>'; }).join('') +
-      '<button class="btn dtake" data-roll="0"><span></span></button></div><p class="hint center dkeys">' + tx('Клавиши: 1, 2, 3 — бросок, 0 — забрать, Esc — выход','Keys: 1, 2, 3 – roll, 0 – take, Esc – leave') + '</p>';
+      '<button class="btn dtake" data-roll="0"><span></span></button></div><p class="hint center dkeys">' + tx('Клавиши: 1, 2, 3 — бросок, 0 — забрать, H — подсказка, Esc — выход','Keys: 1, 2, 3 – roll, 0 – take, H – hint, Esc – leave') + '</p>';
     var q = function (s) { return f.querySelector(s); }, dice = q('.ddice'), cup = q('.dcup'), msg = q('.dmsg'), say = q('.dsay');
     var spots = { 1: [[225, 95]], 2: [[185, 100], [265, 88]], 3: [[165, 90], [232, 118], [292, 78]] };
     // Счёт на экране может отставать от st: сначала падают кости, потом меняются числа
@@ -5534,16 +5668,21 @@ var MINI_UI = {
         el.classList.toggle('on', v.turn === k && !st.over); el.querySelector('b').textContent = sc + ' / ' + T;
         el.querySelector('i').style.width = Math.min(100, sc / T * 100) + '%'; var em = el.querySelector('em'); em.style.left = Math.min(100, sc / T * 100) + '%'; em.style.width = Math.max(0, Math.min(100 - sc / T * 100, b / T * 100)) + '%';
       });
-      q('.dbank b').textContent = v.bank;
+      q('.dbank b').textContent = v.bank; pile(v.bank);
       cup.setAttribute('transform', 'translate(' + (v.turn === 'me' ? 64 : 344) + ' 98) rotate(' + (v.turn === 'me' ? -8 : 8) + ')');
       q('.dtake span').textContent = v.turn === 'me' && v.bank ? tx('Забрать ','Take ') + v.bank : tx('Забрать','Take');
       buttons();
     }
+    // Банк хода виден и на столе: монета за каждые три очка
+    function pile(n) { q('.dcoins').innerHTML = rep(Math.min(14, Math.ceil(n / 3)), function (i) { return '<g' + (i % 7 % 2 ? '' : ' class="cn"') + '>' + coin(152 + i % 7 * 16, 166 - Math.floor(i / 7) * 5, i) + '</g>'; }); }
+    function spill(cls) { var c = q('.dcoins'); if (!SETTINGS.anim || !c.firstChild) return; var k = c.cloneNode(true); k.setAttribute('class', 'dcoins ' + cls); c.parentNode.insertBefore(k, c); miniLater(function () { if (k.parentNode) k.parentNode.removeChild(k); }, 700); }
+    function key() { return st.turn === 'me' && !busy && !st.over ? 'q' + st.turns + ':' + st.bank : ''; }
     function buttons() {
-      [].forEach.call(f.querySelectorAll('[data-roll]'), function (b) { var off = busy || st.turn !== 'me' || !!st.over || (b.getAttribute('data-roll') === '0' && !D.canTake(st)); b.setAttribute('aria-disabled', off ? 'true' : 'false'); });
+      var tip = key() && ctx.hinted(key()) ? X.dice(st) : -1;
+      [].forEach.call(f.querySelectorAll('[data-roll]'), function (b) { var off = busy || st.turn !== 'me' || !!st.over || (b.getAttribute('data-roll') === '0' && !D.canTake(st)); b.setAttribute('aria-disabled', off ? 'true' : 'false'); b.classList.toggle('tip', +b.getAttribute('data-roll') === tip); });
     }
     function draw(d, faces, spin) {
-      dice.innerHTML = d.map(function (n, i) { var p = spots[d.length][i], a = ((n * 37 + i * 53) % 50) - 25, sx = from === 'foe' ? 80 : -90; return '<g transform="translate(' + p[0] + ' ' + p[1] + ')"><g class="' + (spin ? 'dspin' : '') + '" style="--sx:' + sx + 'px;animation-delay:' + i * 60 + 'ms"><g transform="rotate(' + a + ')" data-die>' + dieFace(faces ? faces[i] : n) + '</g></g></g>'; }).join('');
+      dice.innerHTML = d.map(function (n, i) { var p = spots[d.length][i], a = ((n * 37 + i * 53) % 50) - 25, sx = from === 'foe' ? 80 : -90; return '<g transform="translate(' + p[0] + ' ' + p[1] + ')"><g class="' + (spin ? 'dspin' : n === 1 ? 'dburn' : '') + '" style="--sx:' + sx + 'px;animation-delay:' + i * 60 + 'ms"><g transform="rotate(' + a + ')" data-die>' + dieFace(faces ? faces[i] : n) + '</g></g></g>'; }).join('');
     }
     function after(r) {
       var mine = r.who === 'me';
@@ -5553,8 +5692,9 @@ var MINI_UI = {
       msg.className = 'dmsg' + (r.burn ? ' bad' : '');
     }
     function settle(r) {
+      if (r.take !== undefined) spill(r.who === 'me' ? 'tome' : 'tofoe'); else if (r.burn && r.lost) spill('gone');
       busy = false; fast = null; after(r); show(st);
-      if (r.burn) Sound.unselect(); else if (r.take !== undefined) Sound.confirm();
+      if (r.burn) Sound.burn(); else if (r.take !== undefined) Sound.coins(r.take);
       if (st.over) { busy = true; buttons(); miniLater(ctx.onEnd, SETTINGS.anim ? 900 : 0); return; }
       next();
     }
@@ -5569,7 +5709,7 @@ var MINI_UI = {
       if (busy || st.over) return;
       if (k === 0) { var t = D.take(st); if (!t) return; ctx.save(); settle(t); return; }
       var r = D.roll(st, k); if (!r) return;
-      ctx.save(); busy = true; buttons(); from = r.who; Sound.dice(k);
+      ctx.save(); busy = true; buttons(); from = r.who; Sound.dice(k); if (SETTINGS.anim) { var cp = q('.dcupi'); cp.classList.remove('go'); cp.getBoundingClientRect(); cp.classList.add('go'); }
       if (!SETTINGS.anim) { draw(r.dice); settle(r); return; }
       msg.textContent = '…'; msg.className = 'dmsg'; draw(r.dice, r.dice.map(function () { return 2 + Math.floor(Math.random() * 5); }), true);
       var n = 0, done = function () { clearInterval(tumble); tumble = null; draw(r.dice); settle(r); };
@@ -5579,6 +5719,9 @@ var MINI_UI = {
     show(st);
     if (st.last && st.last.dice) draw(st.last.dice);
     return {
+      hintRule: tx('Подсказка советует, сколько костей бросить или пора ли забрать банк.','A hint advises how many dice to roll, or whether it is time to take the bank.'),
+      hint: key, note: function (t) { say.textContent = t; },
+      showHint: function () { var k = X.dice(st); buttons(); say.textContent = k ? tx('Совет: бросайте, костей — ','Advice: roll, dice – ') + k + '.' : tx('Совет: заберите банк.','Advice: take the bank.'); },
       rules: function () { return [
         tx('Цель — первым набрать 60 очков. В свой ход бросайте одну, две или три кости: их сумма идёт в банк хода.','The goal is to be first to 60 points. On your turn roll one, two or three dice: their sum goes into the turn bank.'),
         tx('Можно бросать ещё и ещё или забрать банк в свой счёт. Забранные очки уже не сгорят.','You may keep rolling or take the bank into your score. Points you have taken can no longer burn.'),
@@ -5617,12 +5760,12 @@ function handSvg(n, skin, sleeve, flip) {
   return h + '</g></svg>';
 }
 MINI_UI.morra = function (ctx) {
-  var st = ctx.m.state, M = ML.Morra, C = ML.CFG.morra, foe = FOES[ctx.m.opp], f = ctx.field, mode = 'idle', pick = null, live = false, skip = null, until = 0, span = 0, sayAt = 0;
+  var st = ctx.m.state, M = ML.Morra, C = ML.CFG.morra, foe = FOES[ctx.m.opp], f = ctx.field, mode = 'idle', pick = null, live = false, skip = null, until = 0, span = 0, sayAt = 0, X = ML.Hints, bonus = -1;
   var con = !S || S.flags.constantine, meP = con ? 'const11' : 'john8', meN = con ? tx('Константин XI','Constantine XI') : tx('Иоанн VIII','John VIII');
   var side = function (k, pic, name) { return '<div class="dp on" data-side="' + k + '">' + portrait(PORTRAITS[pic], 54) + '<div class="dn"><span>' + name + '</span><b></b></div></div>'; };
   var five = function (attr) { return [1, 2, 3, 4, 5].map(function (n) { return '<button class="btn" ' + attr + '="' + n + '"></button>'; }).join(''); };
   f.innerHTML = '<div class="dps">' + side('me', meP, meN) + side('foe', foe.pic, foe.name) + '</div>' +
-    '<div class="mtop"><div class="mhands"><div data-hand="me"></div><div class="msum"><b></b></div><div data-hand="foe"></div></div><div class="mtape"></div></div><p class="dmsg" aria-live="polite"></p><p class="dsay"></p>' +
+    '<div class="mtop"><div class="mhands"><div class="mscene" aria-hidden="true">' + sceneSVG('tavern') + '</div><div data-hand="me"></div><div class="msum"><b></b></div><div data-hand="foe"></div></div><div class="mtape"></div></div><p class="dmsg" aria-live="polite"></p><p class="dsay"></p>' +
     '<div class="mtime"><i></i></div><div class="mpick"><span>' + tx('Ваши пальцы','Your fingers') + '</span><div data-row="f">' + five('data-fing') + '</div><span>' + tx('Сумма обеих рук','Sum of both hands') + '</span><div data-row="s">' + five('data-sum') + '</div></div>' +
     '<p class="hint center dkeys">' + tx('Клавиши: сначала 1–5 — свои пальцы, затем 1–5 — сколько ждёте от соперника','Keys: first 1–5 for your own fingers, then 1–5 for how many you expect from your opponent') + '</p>';
   var q = function (s) { return f.querySelector(s); }, msg = q('.dmsg'), say = q('.dsay'), bar = q('.mtime i');
@@ -5637,16 +5780,18 @@ MINI_UI.morra = function (ctx) {
     };
     q('.mtape').innerHTML = '<small class="tt">' + tx('Последние раунды: пальцы','Recent rounds: fingers') + '<span>' + tx(' и названная сумма',' and the sum called') + '</span></small>' + row('me', 'a', tx('Вы','You')) + row('foe', 'b', foe.name);
   }
+  function key() { return mode === 'pick' ? 'r' + st.rounds : ''; }
   function buttons() {
+    var tips = key() && ctx.hinted(key()) ? X.morra(st) : null;
     [].forEach.call(f.querySelectorAll('[data-fing]'), function (b) { var n = +b.getAttribute('data-fing'); b.textContent = n; b.setAttribute('aria-pressed', pick === n); b.classList.toggle('on', pick === n); b.setAttribute('aria-disabled', mode !== 'pick'); });
-    [].forEach.call(f.querySelectorAll('[data-sum]'), function (b) { var n = +b.getAttribute('data-sum'); b.innerHTML = pick ? pick + n + '<small>' + pick + ' + ' + n + '</small>' : '?<small>&nbsp;</small>'; b.setAttribute('aria-disabled', mode !== 'pick' || !pick); });
+    [].forEach.call(f.querySelectorAll('[data-sum]'), function (b) { var n = +b.getAttribute('data-sum'); b.innerHTML = pick ? pick + n + '<small>' + pick + ' + ' + n + '</small>' : '?<small>' + (tips ? '+' + n : '&nbsp;') + '</small>'; b.setAttribute('aria-disabled', mode !== 'pick' || !pick); b.classList.toggle('tip', !!tips && tips.indexOf(n) >= 0); b.classList.toggle('no', !!tips && tips.indexOf(n) < 0); });
   }
   function count(n) {
-    mode = 'count'; pick = null; hands(0, 0); buttons(); q('.msum b').textContent = n; text(tx('Приготовьтесь…','Get ready…')); Sound.tick();
+    mode = 'count'; pick = null; hands(0, 0); q('.mhands').classList.remove('pop', 'wme', 'wfoe'); buttons(); q('.msum b').textContent = n; text(tx('Приготовьтесь…','Get ready…')); Sound.tick();
     miniLater(function () { n > 1 ? count(n - 1) : round(); }, 600);
   }
   function round() {
-    mode = 'pick'; pick = null; skip = null; st.open = 1; ctx.save(); hands(0, 0); buttons(); q('.msum b').textContent = '?'; text(tx('Покажите пальцы и назовите сумму!','Show your fingers and call the sum!'));
+    mode = 'pick'; pick = null; skip = null; st.open = 1; ctx.save(); hands(0, 0); q('.mhands').classList.remove('pop', 'wme', 'wfoe'); buttons(); q('.msum b').textContent = '?'; text(tx('Покажите пальцы и назовите сумму!','Show your fingers and call the sum!'));
     span = calmOn() ? C.secondsCalm : C.seconds; until = performance.now() + span * 1000; clock();
   }
   function clock() {
@@ -5659,13 +5804,14 @@ MINI_UI.morra = function (ctx) {
     miniClearTimers(); var r = M.play(st, pick, sum); ctx.save(); mode = 'show'; buttons(); bar.style.width = '0';
     if (!SETTINGS.anim) { reveal(r); return; }
     var hs = q('.mhands'); hs.classList.add('pump'); text('…');
-    miniLater(function () { hs.classList.remove('pump'); reveal(r); }, 380);
+    [0, 200, 400].forEach(function (t) { miniLater(Sound.shake, t); });
+    miniLater(function () { hs.classList.remove('pump'); reveal(r); }, 600);
   }
   function reveal(r) {
-    Sound.clap(); hands(r.a, r.b); q('.msum b').textContent = r.a + r.b; score();
+    Sound.clap(); hands(r.a, r.b); var mh = q('.mhands'); mh.classList.remove('pop', 'wme', 'wfoe'); mh.getBoundingClientRect(); mh.classList.add('pop'); if (r.w) mh.classList.add('w' + r.w); q('.msum b').textContent = r.a + r.b; score();
     var t = r.late ? tx('Вы не успели назвать сумму. ','You did not call a sum in time. ') : '';
-    if (r.w === 'me') { text(tx('Вы угадали! Очко ваше.','You guessed it! The point is yours.'), 'good'); miniLater(Sound.select, 150); }
-    else if (r.w === 'foe') { text(t + foe.name + tx(' угадал: ',' guessed it: ') + r.sb + '.', 'bad'); miniLater(Sound.unselect, 150); }
+    if (r.w === 'me') { text(tx('Вы угадали! Очко ваше.','You guessed it! The point is yours.'), 'good'); miniLater(function () { Sound.select(); Sound.cheer(.35); }, 150); }
+    else if (r.w === 'foe') { text(t + foe.name + tx(' угадал: ',' guessed it: ') + r.sb + '.', 'bad'); miniLater(function () { Sound.unselect(); Sound.groan(.35); }, 150); }
     else text(t + (r.both ? tx('Угадали оба: очков нет.','Both guessed it: no points.') : tx('Никто не угадал. Соперник назвал: ','No one guessed it. Your opponent called: ') + r.sb + '.'));
     if (st.rounds - sayAt >= 3 && !st.over) { sayAt = st.rounds; say.textContent = tx('«','"') + foe.say[Math.floor(st.rounds / 3) % foe.say.length] + tx('»','"'); }
     skip = st.over ? ctx.onEnd : round; miniLater(skip, 1500);
@@ -5673,7 +5819,9 @@ MINI_UI.morra = function (ctx) {
   if (st.open) { M.play(st, null, null); ctx.save(); say.textContent = tx('Прерванный раунд засчитан как пропущенный.','The interrupted round counts as missed.'); }   // перезагрузка не даёт передумать
   hands(0, 0); score(); buttons();
   return {
-    timed: true,
+    timed: true, hint: key, note: function (t) { text(t); },
+    hintRule: tx('Подсказка оставляет три числа из пяти, одно из них соперник покажет, и добавляет 2 секунды.','A hint narrows five numbers down to three, one of which your opponent will show, and adds 2 seconds.'),
+    showHint: function () { if (bonus !== st.rounds) { bonus = st.rounds; until += 2000; span = Math.max(span, (until - performance.now()) / 1000); } buttons(); text(tx('Соперник покажет ','Your opponent will show ') + X.morra(st).join(', ').replace(/, (\d)$/, tx(' или $1',' or $1')) + '.', 'good'); },
     rules: function () { return [
       tx('Оба одновременно показывают от одного до пяти пальцев и называют сумму обеих рук.','Both players show one to five fingers at the same time and call the sum of both hands.'),
       tx('Сначала выберите свои пальцы, потом сумму. Время ограничено: не успели — значит, не угадали.','First choose your fingers, then the sum. Time is limited: too late counts as a wrong guess.'),
@@ -5698,7 +5846,7 @@ MINI_UI.morra = function (ctx) {
 
 // ---- Тавла ----
 MINI_UI.tavli = function (ctx) {
-  var st = ctx.m.state, T = ML.Tavli, N = ML.CFG.tavli.men, foe = FOES[ctx.m.opp], f = ctx.field, live = false, busy = false, sel = null, cur = -1, wait = null, sayAt = -4, shown = null;
+  var st = ctx.m.state, T = ML.Tavli, N = ML.CFG.tavli.men, foe = FOES[ctx.m.opp], f = ctx.field, live = false, busy = false, sel = null, cur = -1, wait = null, sayAt = -4, X0 = ML.Hints, memo = null;
   var con = !S || S.flags.constantine, meP = con ? 'const11' : 'john8', meN = con ? tx('Константин XI','Constantine XI') : tx('Иоанн VIII','John VIII');
   var side = function (k, pic, name) { return '<div class="dp" data-side="' + k + '">' + portrait(PORTRAITS[pic], 54) + '<div class="dn"><span>' + name + '</span><b></b><small></small></div></div>'; };
   // Доска: нижний ряд слева направо 1–12, верхний справа налево 13–24; слева вход (внизу) и выход (вверху)
@@ -5710,8 +5858,8 @@ MINI_UI.tavli = function (ctx) {
   }
   function man(k, x, y, cls, d) {
     return '<g class="' + (cls || '') + '" ' + (d ? 'style="--dx:' + d[0] + 'px;--dy:' + d[1] + 'px"' : '') + '><g transform="translate(' + x + ' ' + y + ')">' + (k === 'me' ?
-      '<circle r="12" cy="1.500" fill="#1a0c08" opacity=".5"/><circle r="12" fill="#f1e4c4" stroke="#9a7430" stroke-width="1.800"/><path d="M0 -7 V7 M-7 0 H7" stroke="#8a3aa0" stroke-width="3" stroke-linecap="round"/>' :
-      '<path d="M-5 -10.500 H5 L12 -4 V6 L5 13 H-5 L-12 6 V-4Z" fill="#1a0c08" opacity=".5"/><path d="M-5 -12 H5 L12 -5 V5 L5 12 H-5 L-12 5 V-5Z" fill="#4a1420" stroke="#e0a858" stroke-width="1.800"/><rect x="-4" y="-4" width="8" height="8" transform="rotate(45)" fill="none" stroke="#e0a858" stroke-width="2"/>') + '</g></g>';
+      '<circle r="12" cy="1.500" fill="#1a0c08" opacity=".5"/><circle r="12" fill="#f1e4c4" stroke="#9a7430" stroke-width="1.800"/><circle r="8.800" fill="none" stroke="#c9ab6a" stroke-width=".9"/><path d="M0 -7 V7 M-7 0 H7" stroke="#8a3aa0" stroke-width="3" stroke-linecap="round"/>' :
+      '<path d="M-5 -10.500 H5 L12 -4 V6 L5 13 H-5 L-12 6 V-4Z" fill="#1a0c08" opacity=".5"/><path d="M-5 -12 H5 L12 -5 V5 L5 12 H-5 L-12 5 V-5Z" fill="#4a1420" stroke="#e0a858" stroke-width="1.800"/><rect x="-4" y="-4" width="8" height="8" transform="rotate(45)" fill="none" stroke="#e0a858" stroke-width="2"/>') + '<ellipse cx="-3" cy="-6" rx="6.500" ry="3" fill="#fff" opacity=".28" transform="rotate(-24)"/></g></g>';
   }
   f.innerHTML = '<div class="tvgrid"><div class="tvside"><div class="dps">' + side('me', meP, meN) + side('foe', foe.pic, foe.name) + '</div><p class="dmsg" aria-live="polite"></p><p class="dsay"></p></div><div class="tvboard"></div>' +
     '<div class="tvbtns"><button class="btn" data-tv="roll">' + tx('Бросить кости','Roll the dice') + '</button><button class="btn" data-tv="done">' + tx('Готово','Done') + '</button><button class="btn ghost" data-tv="undo">' + tx('Отменить','Undo') + '</button><button class="btn ghost" data-tv="double"></button><button class="btn" data-tv="yes"></button><button class="btn ghost" data-tv="no">' + tx('Сдаться','Give up') + '</button></div>' +
@@ -5725,10 +5873,10 @@ MINI_UI.tavli = function (ctx) {
   function top(p, k) { var n = p === 0 ? st.hand[k] : p === 25 ? st.off[k] : Math.max(0, st.pts[p] * T.sign(k)); return Math.max(0, p > 0 && p < 25 ? Math.min(n, 3) - 1 : n - 1); }
   function draw(anim) {
     var src = froms(); if (sel === null && src.length === 1) sel = src[0]; if (src.indexOf(sel) < 0) sel = src.length === 1 ? src[0] : null;
-    var dst = tos(), opts = sel === null ? src : dst, L = anim, h = '<svg viewBox="0 0 ' + W + ' ' + HH + '" role="img" aria-label="' + tx('Доска для тавлы','Tavli board') + '"><rect x="1.500" y="1.500" width="427" height="297" rx="12" fill="#5a3218" stroke="#d8b45a" stroke-width="2"/><rect x="58" y="10" width="360" height="280" rx="4" fill="#2c160d"/><rect x="5" y="10" width="47" height="132" rx="5" fill="#2c160d"/><rect x="5" y="158" width="47" height="132" rx="5" fill="#2c160d"/>', p, i, k;
+    var dst = tos(), opts = sel === null ? src : dst, L = anim, h = '<svg viewBox="0 0 ' + W + ' ' + HH + '" role="img" aria-label="' + tx('Доска для тавлы','Tavli board') + '"><defs><linearGradient id="tvw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5228"/><stop offset=".5" stop-color="#5a3218"/><stop offset="1" stop-color="#7a4622"/></linearGradient><linearGradient id="tvf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1d12"/><stop offset=".5" stop-color="#24110a"/><stop offset="1" stop-color="#3a1d12"/></linearGradient></defs><rect x="1.500" y="1.500" width="427" height="297" rx="12" fill="url(#tvw)" stroke="#d8b45a" stroke-width="2"/><path d="M58 5.500 H418 M58 294.500 H418" stroke="#f0d78c" stroke-width="2.500" stroke-dasharray="2 5"/><rect x="58" y="10" width="360" height="280" rx="4" fill="url(#tvf)" stroke="#1a0a06"/><path d="M238 10 V112 M238 188 V290" stroke="#d8b45a" stroke-width="1.200" opacity=".45"/><rect x="5" y="10" width="47" height="132" rx="5" fill="#2c160d"/><rect x="5" y="158" width="47" height="132" rx="5" fill="#2c160d"/>', p, i, k;
     for (p = 1; p < 25; p++) {
       var x = X(p), low = p < 13;
-      h += '<path d="M' + (x - 14) + ' ' + (low ? 290 : 10) + ' h28 L' + x + ' ' + (low ? 178 : 122) + 'Z" fill="' + (p > 18 ? (p % 2 ? '#a8772a' : '#c99a44') : p % 2 ? '#8a5a30' : '#6a2a4a') + '" opacity=".85"/>' + '<text x="' + x + '" y="' + (low ? 188 : 118) + '" class="tvn">' + p + '</text>';
+      h += '<path d="M' + (x - 14) + ' ' + (low ? 290 : 10) + ' h28 L' + x + ' ' + (low ? 178 : 122) + 'Z" fill="' + (p > 18 ? (p % 2 ? '#a8772a' : '#c99a44') : p % 2 ? '#8a5a30' : '#6a2a4a') + '" stroke="#f0d78c" stroke-width=".7" stroke-opacity=".5" opacity=".9"/><path d="M' + x + ' ' + (low ? 290 : 10) + ' L' + x + ' ' + (low ? 184 : 116) + '" stroke="#fff" stroke-width="5" opacity=".06"/>' + '<text x="' + x + '" y="' + (low ? 188 : 118) + '" class="tvn">' + p + '</text>';
     }
     h += '<path d="M70 150 H398 q10 0 10 -8" fill="none" stroke="#d8b45a" stroke-width="2" stroke-dasharray="6 5" opacity=".55"/><path d="M403 145 l5 -9 l5 9Z" fill="#d8b45a" opacity=".7"/>';
     h += '<text x="28" y="153" class="tvn">' + (st.hand.me || st.hand.foe ? tx('вход ↓','entry ↓') : tx('выход ↑','exit ↑')) + '</text>';
@@ -5737,7 +5885,8 @@ MINI_UI.tavli = function (ctx) {
       for (i = 0; i < cap; i++) {
         var a = spot(p, i, k), d = null;
         if (L && L.to === p && L.who === k && i === cap - 1) { var o = spot(L.from, L.from === 0 ? st.hand[k] : L.from > 0 && L.from < 25 ? Math.min(2, Math.max(0, st.pts[L.from] * T.sign(k))) : 0, k); d = [o[0] - a[0], o[1] - a[1]]; }
-        h += man(k, a[0], a[1], d ? 'tvm' : '', d);
+        var fly = L && L.hit && L.who !== k && p === 0 && i === cap - 1; if (fly) { var e = spot(L.to, 0, k); d = [e[0] - a[0], e[1] - a[1]]; }   // сбитая шашка улетает за доску
+        h += man(k, a[0], a[1], fly ? 'tvm tvhit' : d ? 'tvm' : '', d);
       }
       if (p > 0 && p < 25 && n >= 3) { var c = spot(p, 2, k); h += '<circle cx="' + (c[0] + 9) + '" cy="' + (c[1] - 8) + '" r="8" fill="#120a18" stroke="#f0d78c"/><text x="' + (c[0] + 9) + '" y="' + (c[1] - 4) + '" class="tvc">' + n + '</text>'; }
     });
@@ -5748,6 +5897,10 @@ MINI_UI.tavli = function (ctx) {
       if (p === 25) h += '<rect x="7" y="12" width="43" height="128" rx="5" fill="#7fd08a" fill-opacity=".22" stroke="#7fd08a" stroke-width="2.500" stroke-dasharray="6 4"/>';
       else { var low = p < 13; h += '<rect x="' + (X(p) - 14) + '" y="' + (low ? 176 : 11) + '" width="28" height="113" rx="5" fill="#7fd08a" fill-opacity=".2" stroke="#7fd08a" stroke-width="2.500" stroke-dasharray="6 4"/><path d="M' + (X(p) - 6) + ' ' + (low ? 164 : 128) + 'h12 l-6 ' + (low ? 8 : -8) + 'Z" fill="#7fd08a"/>'; }
     });
+    var tip = advice(); if (tip) {
+      var A = spot(tip[0], top(tip[0], 'me'), 'me'), B = spot(tip[1], tip[1] === 25 ? st.off.me : Math.min(2, Math.max(0, st.pts[tip[1]])), 'me'), up = tip[0] < 13 === tip[1] < 13 ? (tip[0] < 13 ? -70 : 70) : 0;
+      h += '<g class="tvtip"><path d="M' + A[0] + ' ' + A[1] + ' Q' + (A[0] + B[0]) / 2 + ' ' + ((A[1] + B[1]) / 2 + up) + ' ' + B[0] + ' ' + B[1] + '" fill="none" stroke="#0a2630" stroke-width="8" opacity=".6"/><path d="M' + A[0] + ' ' + A[1] + ' Q' + (A[0] + B[0]) / 2 + ' ' + ((A[1] + B[1]) / 2 + up) + ' ' + B[0] + ' ' + B[1] + '" fill="none" stroke="#7fe0ff" stroke-width="4" stroke-dasharray="9 6"/><circle cx="' + A[0] + '" cy="' + A[1] + '" r="15.500" fill="none" stroke="#7fe0ff" stroke-width="3.500"/><circle cx="' + B[0] + '" cy="' + B[1] + '" r="13" fill="#7fe0ff" fill-opacity=".35" stroke="#7fe0ff" stroke-width="3.500"/></g>';
+    }
     if (cur >= 0 && opts.length) { var c = opts[cur % opts.length], a = spot(c, 0, 'me'); h += '<rect x="' + (a[0] - 15) + '" y="' + (c === 25 || c > 12 ? 9 : 175) + '" width="30" height="116" rx="6" fill="none" stroke="#fff" stroke-width="3"/>'; }
     if (st.roll) {
       var rest = st.left.slice();
@@ -5755,6 +5908,9 @@ MINI_UI.tavli = function (ctx) {
     }
     board.innerHTML = h + '</svg>'; seats(); buttons();
   }
+  // Одна подсказка ведёт весь бросок: после каждого хода показывает следующий лучший
+  function key() { return mine() && st.roll && T.moves(st).length ? 't' + st.turns : ''; }
+  function advice() { if (!key() || !ctx.hinted(key())) return null; var k = st.turns + '|' + st.pts.join() + '|' + st.left.join() + st.hand.me; if (!memo || memo.k !== k) memo = { k: k, m: X0.tavli(st) }; return memo.m; }
   function seats() {
     ['me', 'foe'].forEach(function (k) { var el = q('[data-side="' + k + '"]'); el.classList.toggle('on', st.turn === k && !st.over); el.querySelector('b').textContent = tx('Снято ','Off ') + st.off[k] + ' / ' + N; el.querySelector('small').textContent = tx('путь: ','to go: ') + T.path(st, k); });
   }
@@ -5767,7 +5923,7 @@ MINI_UI.tavli = function (ctx) {
   function later(fn, ms) { wait = function () { wait = null; fn(); }; var id = miniLater(function () { if (wait) wait(); }, SETTINGS.anim ? ms : Math.min(ms, 350)); wait.id = id; }
   function hurry() { if (!wait) return; var w = wait; clearTimeout(w.id); miniTimers.splice(miniTimers.indexOf(w.id), 1); w(); }
   function finish() { busy = true; draw(); later(ctx.onEnd, 900); }
-  function step(m) { cur = -1; sel = null; draw(SETTINGS.anim ? m : null); Sound.piece(); if (m.hit) { miniLater(m.who === 'me' ? Sound.select : Sound.unselect, 120); } }
+  function step(m) { cur = -1; sel = null; draw(SETTINGS.anim ? m : null); Sound.slide(); miniLater(m.hit ? Sound.knockout : Sound.piece, SETTINGS.anim ? 300 : 0); if (m.hit) miniLater(m.who === 'me' ? Sound.select : Sound.unselect, 520); }
   function next() {
     if (!live) return;
     if (st.over) { finish(); return; }
@@ -5820,6 +5976,8 @@ MINI_UI.tavli = function (ctx) {
   }
   draw(); if (st.offer === 'foe') buttons();
   return {
+    hint: key, note: function (t) { text(t); }, showHint: function () { sel = null; cur = -1; draw(); text(tx('Лучший ход показан голубой стрелкой.','The best move is shown by the blue arrow.'), 'good'); },
+    hintRule: tx('Подсказка показывает лучший ход стрелкой и ведёт вас до конца броска.','A hint shows the best move with an arrow and guides you to the end of the roll.'),
     rules: function () { return [
       tx('У каждого 5 шашек за доской. Обе стороны идут одним путём, от пункта 1 к пункту 24, и снимают шашки. Кто первым снял все пять, тот победил.','Each side has 5 pieces off the board. Both travel the same way, from point 1 to point 24, and then bear off. First to bear off all five wins.'),
       tx('За ход бросают три кости, каждая даёт один ход на своё число. Пока есть своя шашка за доской, сначала вводят её.','Three dice are rolled each turn, and each gives one move of its number. While you have a piece off the board, you must enter it first.'),
@@ -5954,7 +6112,7 @@ function signPic(s, fresh) {
   return '<svg viewBox="0 0 50 50" width="46" height="46" aria-hidden="true"><rect width="50" height="50" rx="9" fill="' + (s === 'birds' ? '#41527a' : '#54432c') + '"/><g>' + h + '</g></svg>';
 }
 MINI_UI.hunt = function (ctx) {
-  var st = ctx.m.state, H = ML.Hunt, C = ML.CFG.hunt, foe = FOES[ctx.m.opp], f = ctx.field, live = false, raf = 0, last = 0, acc = 0, phase = 0, bphase = 0, flash = 0, shake = 0, bits = [], tickN = 0, count = 0, layers = null, W = 0, HH = 260, scale = 1, dpr = 1, GY = 214, HX = 84, robe = getComputedStyle(document.documentElement).getPropertyValue('--purple2').trim() || '#6d2a86', hoof = 0, beastJump = 0, fps = [];
+  var st = ctx.m.state, H = ML.Hunt, C = ML.CFG.hunt, foe = FOES[ctx.m.opp], f = ctx.field, live = false, raf = 0, last = 0, acc = 0, phase = 0, bphase = 0, flash = 0, shake = 0, bits = [], tickN = 0, count = 0, layers = null, W = 0, HH = 260, scale = 1, dpr = 1, GY = 214, HX = 84, robe = getComputedStyle(document.documentElement).getPropertyValue('--purple2').trim() || '#6d2a86', hoof = 0, beastJump = 0, fps = [], X0 = ML.Hints, easy = X0.level('hunt', ctx.m.opp) === 0, clock = 0;
   robe = getComputedStyle(document.body).getPropertyValue('--purple2').trim() || robe;
   var bar = function (k, name) { return '<div class="hb" data-hb="' + k + '"><small>' + name + ' <b></b></small><div class="dbar"><i></i></div></div>'; };
   f.innerHTML = '<div class="htrail"></div><div class="hplay" hidden><div class="hbars">' + bar('dist', tx('До зверя','To the quarry')) + bar('str', tx('Силы коня','Horse\'s strength')) + bar('time', tx('Время','Time')) + '</div><div class="hfield"><canvas role="img" aria-label="' + tx('Погоня за зверем','The chase') + '"></canvas><div class="hcount" aria-live="polite"></div></div>' +
@@ -5975,12 +6133,11 @@ MINI_UI.hunt = function (ctx) {
       h += '<button class="tpath' + cls + '" data-path="' + i + '" aria-disabled="' + done + '"><b>' + names[i] + (done && i === fk.right ? ' ✓' : done && i === fk.pick ? ' ✕' : '') + '</b><span class="tsigns">' + p.map(function (x) { var s = SIGNS[x.s]; return '<span class="tsign' + (done || fk.look ? x.fresh ? ' fr' : ' ol' : '') + '">' + signPic(x.s, x.fresh) + '<small><em>' + ((done || fk.look) && x.fresh ? '✓ ' : '') + s.name + '</em> ' + s[x.fresh ? 'fresh' : 'old'][x.v] + (done || fk.look ? '<u>' + (x.fresh ? tx('свежая примета','fresh sign') : tx('старая примета','old sign')) + '</u>' : '') + '</small></span>'; }).join('') + '</span></button>';
     });
     h += '</div><p class="dmsg' + (done ? fk.pick === fk.right ? ' good' : ' bad' : '') + '" aria-live="polite">' + (done ? (fk.pick === fk.right ? tx('Верно! Зверь прошёл здесь.','Right! The quarry passed here.') : tx('Не та тропа: пришлось вернуться.','The wrong path: you had to turn back.')) + (st.at === C.forks - 1 ? ' ' + tx('До зверя: ','Distance to the quarry: ') + C.start[st.found] + '.' : '') : '') + '</p><div class="row">' +
-      (done ? '<button class="btn" data-tr="next">' + (st.at === C.forks - 1 ? tx('В погоню!','To the chase!') : tx('Дальше','Onward')) + '</button>' : '<button class="btn ghost" data-tr="look" aria-disabled="' + st.looked + '">👁 ' + (st.looked ? tx('Уже присматривались','Already looked closely') : tx('Присмотреться (один раз)','Look closely (once)')) + '</button>') + '</div><p class="hint center dkeys">' + tx('Клавиши: 1, 2, 3 — тропа, 0 — присмотреться, Enter — дальше','Keys: 1, 2, 3 – path, 0 – look closely, Enter – onward') + '</p>';
+      (done ? '<button class="btn" data-tr="next">' + (st.at === C.forks - 1 ? tx('В погоню!','To the chase!') : tx('Дальше','Onward')) + '</button>' : !X0.max('hunt', ctx.m.opp) ? '' : '<button class="btn ghost" data-m="hint" aria-disabled="' + (fk.look || !X0.left(ctx.m)) + '">👁 ' + (fk.look ? tx('Приметы разобраны','The signs are read') : tx('Присмотреться: ','Look closely: ') + hintLeft(ctx.m)) + '</button>') + '</div><p class="hint center dkeys">' + tx('Клавиши: 1, 2, 3 — тропа, 0 — присмотреться, Enter — дальше','Keys: 1, 2, 3 – path, 0 – look closely, Enter – onward') + '</p>';
     q('.htrail').innerHTML = h;
   }
   function trailDo(a) {
-    if (a === 'look') { if (H.look(st)) { Sound.page(); trail(); } }
-    else if (a === 'next') { var fk = H.fork(st); if (!fk || fk.pick < 0) return; H.onward(st); Sound.click(); miniEl.querySelector('.modal').scrollTop = 0; if (st.stage === 'trail') trail(); else api.start(); }
+    if (a === 'next') { var fk = H.fork(st); if (!fk || fk.pick < 0) return; H.onward(st); Sound.click(); miniEl.querySelector('.modal').scrollTop = 0; if (st.stage === 'trail') trail(); else api.start(); }
     else { var ok = H.choose(st, a); if (ok === null) return; ok ? Sound.confirm() : Sound.unselect(); trail(); q('[data-tr="next"]').scrollIntoView({ block: 'nearest' }); }
   }
   // Слои фона готовятся один раз и дальше только сдвигаются
@@ -5992,7 +6149,9 @@ MINI_UI.hunt = function (ctx) {
     cv.style.height = h + 'px'; dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); scale = h / HH; W = w / scale;
     var sky = layer(W, function (g, w) {
       var s = g.createLinearGradient(0, 0, 0, GY); s.addColorStop(0, '#2a2350'); s.addColorStop(.55, '#8a4a68'); s.addColorStop(1, '#eab06a'); g.fillStyle = s; g.fillRect(0, 0, w, HH);
-      g.fillStyle = '#ffe2a0'; g.beginPath(); g.arc(w * .72, 96, 24, 0, 7); g.fill(); g.globalAlpha = .25; g.beginPath(); g.arc(w * .72, 96, 40, 0, 7); g.fill(); g.globalAlpha = 1;
+      g.fillStyle = '#ffe2a0'; g.beginPath(); g.arc(w * .72, 96, 24, 0, 7); g.fill(); g.globalAlpha = .25; g.beginPath(); g.arc(w * .72, 96, 40, 0, 7); g.fill();
+      g.globalAlpha = .07; for (var i = 0; i < 9; i++) { var a = 1.9 + i * .3; g.beginPath(); g.moveTo(w * .72, 96); g.lineTo(w * .72 + Math.cos(a) * 520, 96 + Math.sin(a) * 520); g.lineTo(w * .72 + Math.cos(a + .11) * 520, 96 + Math.sin(a + .11) * 520); g.fill(); }
+      [[.16, 44, 1], [.46, 30, .8], [.9, 52, 1.1]].forEach(function (c) { g.globalAlpha = .3; g.fillStyle = '#ffd9b0'; [[-26, 4, 15], [-8, -3, 19], [14, 1, 16], [32, 6, 11]].forEach(function (q) { g.beginPath(); g.ellipse(w * c[0] + q[0] * c[2], c[1] + q[1], q[2] * c[2], q[2] * .5 * c[2], 0, 0, 7); g.fill(); }); }); g.globalAlpha = 1;
     });
     var hills = function (w, y, a, col, seed) { return function (g) { g.fillStyle = col; g.beginPath(); g.moveTo(0, HH); for (var x = 0; x <= w; x += 8) g.lineTo(x, y + Math.sin(x / w * 6.2832 * 2 + seed) * a + Math.sin(x / w * 6.2832 * 5 + seed * 2) * a * .4); g.lineTo(w, HH); g.fill(); }; };
     var far = layer(900, function (g, w) {
@@ -6000,6 +6159,7 @@ MINI_UI.hunt = function (ctx) {
       g.beginPath(); g.arc(425, 122, 17, Math.PI, 0); g.fill(); g.strokeStyle = '#d8b45a'; g.lineWidth = 1.5; g.beginPath(); g.arc(425, 122, 17, Math.PI, 0); g.moveTo(425, 105); g.lineTo(425, 95); g.moveTo(421, 99); g.lineTo(429, 99); g.stroke();
     });
     var mid = layer(1000, function (g, w) {
+      var fog = g.createLinearGradient(0, 128, 0, 186); fog.addColorStop(0, 'rgba(240,190,140,0)'); fog.addColorStop(1, 'rgba(240,190,140,.4)'); g.fillStyle = fog; g.fillRect(0, 128, w, 60);
       hills(w, 186, 9, '#34402f', 3)(g);
       for (var i = 0; i < 17; i++) {
         var x = 30 + i * 56 + rand(i) * 22, h = 46 + rand(i + 40) * 44, y = 200;
@@ -6011,7 +6171,11 @@ MINI_UI.hunt = function (ctx) {
       var s = g.createLinearGradient(0, GY - 12, 0, HH); s.addColorStop(0, '#6a5a30'); s.addColorStop(.3, '#4c3a24'); s.addColorStop(1, '#241710'); g.fillStyle = s; g.fillRect(0, GY - 10, w, HH); g.fillStyle = '#d8b45a'; g.globalAlpha = .6; g.fillRect(0, GY - 10, w, 1.4); g.globalAlpha = 1;
       for (var i = 0; i < 54; i++) { var x = i * 10 + rand(i) * 6, y = GY - 8 + rand(i + 9) * 46; if (rand(i + 3) < .6) { g.strokeStyle = y < GY + 6 ? '#8a7a3a' : '#5e4a2a'; g.lineWidth = 1.3; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 2, y - 6); g.moveTo(x, y); g.lineTo(x + 2, y - 7); g.stroke(); } else { g.fillStyle = '#6a5238'; g.beginPath(); g.ellipse(x, y, 3 + rand(i) * 3, 1.6, 0, 0, 7); g.fill(); } }
     });
-    layers = { sky: sky, far: far, mid: mid, ground: ground };
+    // Ближний план: туман у земли и кусты, которые проносятся быстрее коня
+    var front = layer(820, function (g, w) {
+      for (var i = 0; i < 9; i++) { var x = i * 92 + rand(i + 60) * 40, y = HH + 2; if (i % 3 === 2) { g.strokeStyle = '#2a2414'; g.lineWidth = 2; for (var j = 0; j < 7; j++) { g.beginPath(); g.moveTo(x + j * 4, y); g.quadraticCurveTo(x + j * 4 + (j - 3) * 1.5, y - 12, x + j * 4 + (j - 3) * 4, y - 17 - rand(i + j) * 8); g.stroke(); } } else [[-13, 0, 11], [0, -5, 14], [14, 0, 11]].forEach(function (c) { g.fillStyle = i % 2 ? '#1c2a1e' : '#3a2216'; g.beginPath(); g.arc(x + c[0], y + c[1], c[2], 0, 7); g.fill(); g.strokeStyle = 'rgba(216,180,90,.35)'; g.lineWidth = .8; g.stroke(); }); }
+    });
+    layers = { sky: sky, far: far, mid: mid, ground: ground, front: front };
   }
   function tile(l, off) { var o = ((off % l.w) + l.w) % l.w; for (var x = -o; x < W; x += l.w) g.drawImage(l.c, x, 0, l.w + .6, HH); }
   function obstacle(o, x) {
@@ -6033,15 +6197,20 @@ MINI_UI.hunt = function (ctx) {
     g.setTransform(k, 0, 0, k, 0, 0); g.drawImage(layers.sky.c, 0, 0, W, HH);
     if (shake > 0 && par) g.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake);
     tile(layers.far, x * .06 * par); tile(layers.mid, x * .3 * par); tile(layers.ground, x);
-    st.obs.forEach(function (o) { var sx = HX + o.x - x; if (sx < W + 90 && sx > -140) obstacle(o, sx); });
+    flock(); st.obs.forEach(function (o) { var sx = HX + o.x - x; if (sx < W + 90 && sx > -140) { obstacle(o, sx); if (easy && !o.done && !o.hit && sx > HX - 10) cue(o, sx); } });
     // зверь: чем меньше осталось, тем он ближе; в конце виден рядом с конём
     var bx = HX + 78 + (W - HX - 118) * Math.min(1, st.dist / 100), bw = x + bx - HX, near = st.obs.some(function (o) { return o.k !== 'branch' && o.x - 38 < bw && o.x + o.w + 24 > bw; });
     beastJump += ((near ? 1 : 0) - beastJump) * .16; shadow(bx, 24, beastJump); g.save(); g.translate(bx, GY + 6 - beastJump * 34); var bs = { hare: 1.15, deer: .92, boar: 1 }[ctx.m.opp]; g.scale(bs, bs); BEASTS[ctx.m.opp](g, bphase); g.restore();
     shadow(HX, 38, jump / C.height); g.save(); g.translate(HX, GY + 8 - jump); if (flash > 0) g.globalAlpha = Math.floor(flash * 12) % 2 ? .45 : 1;
     var u = st.air / C.air; BEASTS.rider(g, phase, { air: st.air >= 0 ? 1.1 - u * 1.9 : 0, duck: st.duck > 0 && st.air < 0 ? 1 : 0, robe: robe }); g.restore();
     bits.forEach(function (b) { g.globalAlpha = Math.max(0, b.l); g.fillStyle = b.c; g.beginPath(); g.arc(b.x, b.y, b.r, 0, 7); g.fill(); }); g.globalAlpha = 1;
+    if (par) tile(layers.front, x * 1.45); leaves(x * par);
     if (st.slow > 0) { g.fillStyle = 'rgba(200,60,50,' + .16 * st.slow + ')'; g.fillRect(0, 0, W, HH); }
   }
+  // Подсказка новичку: что делать с этим препятствием
+  function cue(o, sx) { var up = o.k !== 'branch', y = up ? GY - 52 : GY - 58, cx = sx + o.w / 2; if (!up) cx = sx - 26; shape(g, '#7fe0ff', '#0a2630', 2, function (g) { var s = up ? 1 : -1; g.moveTo(cx, y - 12 * s); g.lineTo(cx + 10, y); g.lineTo(cx + 4, y); g.lineTo(cx + 4, y + 11 * s); g.lineTo(cx - 4, y + 11 * s); g.lineTo(cx - 4, y); g.lineTo(cx - 10, y); g.closePath(); }); }
+  function flock() { if (!SETTINGS.anim) return; clock += 1 / 60; g.strokeStyle = 'rgba(30,16,36,.7)'; g.lineWidth = 1.6; for (var i = 0; i < 5; i++) { var x = (W + 80) - (clock * 16 + i * 17 + 40) % (W + 160), y = 46 + i % 3 * 8 + Math.sin(clock + i) * 3, f = Math.sin(clock * 7 + i) * 3; g.beginPath(); g.moveTo(x - 6, y - f); g.quadraticCurveTo(x - 2, y - 3, x, y); g.quadraticCurveTo(x + 2, y - 3, x + 6, y - f); g.stroke(); } }
+  function leaves(sh) { if (!SETTINGS.anim) return; for (var i = 0; i < 12; i++) { var s = 1 + i % 3 * .4, span = W + 40, x = span - 20 - ((clock * 26 * s + sh * .7 * s + i * 71) % span + span) % span, y = (clock * 20 * s + i * 47) % (HH - 20) + Math.sin(clock * 2 + i) * 6; g.fillStyle = ['#d88a34', '#b8502a', '#e8b850', '#8a6a2a'][i % 4]; g.beginPath(); g.ellipse(x, y, 4, 1.9, clock * 2.4 + i, 0, 7); g.fill(); } }
   function shadow(x, r, up) { g.fillStyle = 'rgba(10,4,8,.38)'; g.beginPath(); g.ellipse(x, GY + 8, r * (1 - up * .35), 4.5 * (1 - up * .35), 0, 0, 7); g.fill(); }
   function dust(n, c) { if (!SETTINGS.anim) return; for (var i = 0; i < n && bits.length < 40; i++) bits.push({ x: HX - 24 + Math.random() * 34, y: GY + 4, vx: -90 - Math.random() * 90, vy: -30 - Math.random() * 80, r: 1.5 + Math.random() * 2.5, l: .9, c: c }); }
   function hud() {
@@ -6058,7 +6227,7 @@ MINI_UI.hunt = function (ctx) {
       bits = bits.filter(function (b) { b.x += b.vx / 60; b.y += b.vy / 60; b.vy += 5; b.l -= .035; return b.l > 0; });
       if (st.air < 0 && phase - hoof > 6.28) { hoof = phase; Sound.hoof(); dust(2, '#a08858'); }
       ev.forEach(function (e) {
-        if (e === 'land') { Sound.hoof(); dust(6, '#a08858'); } else if (e === 'hit') { Sound.thud(); flash = .9; shake = 9; dust(9, '#c8a068'); say(tx('Удар! Силы коня: −','Hit! Horse\'s strength: −') + C.beasts[ctx.m.opp].hurt, true); }
+        if (e === 'land') { Sound.hoof(1.5); dust(6, '#a08858'); } else if (e === 'hit') { var ob = st.obs.filter(function (o) { return o.hit; }).pop(); if (ob && ob.k === 'stream') { Sound.splash(); dust(12, '#bfe4f0'); } else if (ob && ob.k === 'branch') { Sound.rustle(); Sound.thud(); } else Sound.thud(); miniLater(Sound.snort, 180); flash = .9; shake = 9; dust(9, '#c8a068'); say(tx('Удар! Силы коня: −','Hit! Horse\'s strength: −') + C.beasts[ctx.m.opp].hurt, true); }
         else if (e === 'end') { hud(); stop(); draw(0); if (st.over) ctx.save(); else Sound.horn(); say(ENDS()[st.end], st.over === 'lose', true); miniLater(st.over ? ctx.onEnd : api.start, SETTINGS.anim ? 1400 : 700); }
       });
       if (!live) return;
@@ -6076,7 +6245,7 @@ MINI_UI.hunt = function (ctx) {
       if (st.over) { gone += 1 / 60; s.x += s.dir * 300 / 60; continue; }
       H.stepShot(st, sp / 60).forEach(function (e) {
         if (e === 'strike') { Sound.strike(); say(st.shot.hit >= st.shot.need ? tx('Точно в цель!','Right on target!') : tx('Попадание! Нужно ещё одно.','A hit! One more is needed.')); }
-        else if (e === 'miss') { Sound.thud(); say(tx('Мимо!','Missed!'), true); }
+        else if (e === 'miss') { Sound.earth(); say(tx('Мимо!','Missed!'), true); }
         else if (e === 'end') { ctx.save(); if (st.over === 'win') Sound.horn(); else say(ENDS()[st.end], true, true); miniLater(function () { stop(); ctx.onEnd(); }, SETTINGS.anim ? 1700 : 800); }
       });
     }
@@ -6087,12 +6256,14 @@ MINI_UI.hunt = function (ctx) {
   function drawShot() {
     if (!layers) resize(); if (!layers) return;
     var s = st.shot, k = scale * dpr, ox = (W - C.shot.w) / 2, t = H.target(st), a = H.aim(st), bs = { hare: 1.15, deer: .92, boar: 1 }[ctx.m.opp] * (s.far ? C.shot.farScale : C.shot.nearScale);
-    g.setTransform(k, 0, 0, k, 0, 0); g.drawImage(layers.sky.c, 0, 0, W, HH); tile(layers.far, 40); tile(layers.mid, 210); tile(layers.ground, 0);
+    g.setTransform(k, 0, 0, k, 0, 0); g.drawImage(layers.sky.c, 0, 0, W, HH); tile(layers.far, 40); tile(layers.mid, 210); tile(layers.ground, 0); flock();
     g.save(); g.translate(ox + t.x, t.ground); g.fillStyle = 'rgba(10,4,8,.38)'; g.beginPath(); g.ellipse(0, 2, 26 * bs, 4, 0, 0, 7); g.fill(); g.scale(bs * s.dir, bs); BEASTS[ctx.m.opp](g, bphase); g.restore();
     [[-14, 1], [W + 14, -1]].forEach(function (e) {   // чаща по краям: за ней скрывается зверь
       g.strokeStyle = '#3a2618'; g.lineCap = 'round'; g.lineWidth = 20; g.beginPath(); g.moveTo(e[0], HH); g.lineTo(e[0] + e[1] * 8, -10); g.stroke(); g.lineWidth = 9; g.beginPath(); g.moveTo(e[0] + e[1] * 34, HH); g.lineTo(e[0] + e[1] * 30, 60); g.stroke();
       ['#5c5a2a', '#7a5a26', '#8a4a24', '#4c5228', '#6a4a22'].forEach(function (c, i) { shape(g, c, 'rgba(240,215,140,.45)', 1, function (g) { g.arc(e[0] + e[1] * (8 + i % 2 * 24), 20 + i * 17, 22, 0, 7); }); shape(g, ['#27402c', '#33482c'][i % 2], 'rgba(216,180,90,.4)', 1, function (g) { g.arc(e[0] + e[1] * (4 + i * 9), HH - 6 - (4 - i) * 5, 15, 0, 7); }); });
     });
+    leaves(0);
+    if (!s.fly && !st.over && ctx.hinted('s' + s.arrows)) { var lead = X0.shot(st), lx = ox + lead.x, lr = 9 + Math.sin(clock * 6) * 1.5; [['#0a2630', 6], ['#7fe0ff', 3]].forEach(function (c) { g.strokeStyle = c[0]; g.lineWidth = c[1]; g.beginPath(); g.arc(lx, lead.y, lr, 0, 7); g.moveTo(lx + 2, lead.y); g.arc(lx, lead.y, 2, 0, 7); g.stroke(); }); }
     if (s.fly) {   // стрела уменьшается по мере полёта
       var u = Math.min(1, s.fly.t / s.fly.T), x0 = W / 2, y0 = HH + 14, tx1 = ox + s.fly.x, P = function (v) { return [x0 + (tx1 - x0) * v, y0 + (s.fly.y - y0) * v - Math.sin(v * 3.14) * 26]; }, p1 = P(u), p0 = P(Math.max(0, u - .16)), z = 1 - u * .6;
       g.strokeStyle = '#f4e4b8'; g.lineWidth = 3.4 * z; g.beginPath(); g.moveTo(p0[0], p0[1]); g.lineTo(p1[0], p1[1]); g.stroke(); g.strokeStyle = '#c04040'; g.lineWidth = 6 * z; g.beginPath(); g.moveTo(p0[0], p0[1]); g.lineTo(p0[0] + (p1[0] - p0[0]) * .22, p0[1] + (p1[1] - p0[1]) * .22); g.stroke();
@@ -6113,7 +6284,7 @@ MINI_UI.hunt = function (ctx) {
   var sayT = 0;
   function say(t, bad, keep) { big.textContent = t; big.className = 'hcount on' + (bad ? ' bad' : '') + (/^\d$/.test(t) ? ' num' : ''); if (sayT) { clearTimeout(sayT); miniTimers.splice(miniTimers.indexOf(sayT) >>> 0, 1); sayT = 0; } if (!keep) sayT = miniLater(function () { sayT = 0; big.className = 'hcount'; }, 900); }
   function stop() { live = false; cancelAnimationFrame(raf); }
-  function act(a) { if (!live || st.stage !== 'chase') return; var was = st.air; H.press(st, a); if (a === 'jump' && was < 0) Sound.leap(); }
+  function act(a) { if (!live || st.stage !== 'chase') return; var was = st.air; H.press(st, a); if (a === 'jump' && was < 0) Sound.leap(); else if (a === 'duck' && was < 0) Sound.rustle(); }
   function down(e) {
     var b = e.target.closest('[data-act]'); if (!b && e.target !== cv) return; e.preventDefault(); Music.gesture();
     if (st.stage === 'shot') { if (b) shoot(); else { drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; if (e.pointerType === 'mouse') { aimAt(e); shoot(); } } return; }
@@ -6125,9 +6296,13 @@ MINI_UI.hunt = function (ctx) {
   function paint() { if (st.stage === 'shot') { drawShot(); shotHud(); } else { draw(0); hud(); } }
   f.addEventListener('pointerdown', down); window.addEventListener('pointermove', aimAt); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up); document.addEventListener('keyup', keyup); window.addEventListener('resize', onsize);
   var api = {
-    timed: true, calmNote: tx('Спокойный темп замедляет погоню и выстрел почти на треть.','The relaxed pace slows the chase and the shot by almost a third.'),
+    timed: true, note: function (t) { if (st.stage === 'trail') q('.htrail .dmsg').textContent = t; else say(t); },
+    hint: function () { var fk = H.fork(st); return fk ? fk.pick < 0 ? 'f' + st.at : '' : st.stage === 'shot' && live && !st.shot.fly && st.shot.arrows && !st.over ? 's' + st.shot.arrows : ''; },
+    showHint: function () { if (st.stage === 'trail') { H.look(st); trail(); } else say(tx('Цельтесь в голубую метку!','Aim at the blue mark!')); },
+    hintRule: tx('Подсказка на развилке отличает свежие приметы от старых, а при выстреле ставит метку, куда целиться.','At a fork, a hint tells fresh signs from old ones; for the shot it marks where to aim.') + (easy ? ' ' + tx('В погоне за зайцем стрелки над препятствиями напоминают, что делать.','While you chase the hare, arrows above the obstacles remind you what to do.') : ''),
+    calmNote: tx('Спокойный темп замедляет погоню и выстрел почти на треть.','The relaxed pace slows the chase and the shot by almost a third.'),
     rules: function () { return [
-      tx('След. На трёх развилках ищите тропу, где свежих примет больше всего. Чем точнее выбор, тем ближе зверь. Один раз за охоту можно присмотреться.','The trail. At three forks, find the path with the most fresh signs. The better you choose, the closer the quarry. Once per hunt you may look closely.'),
+      tx('След. На трёх развилках ищите тропу, где свежих примет больше всего. Чем точнее выбор, тем ближе зверь. Приметы помогает разобрать подсказка.','The trail. At three forks, find the path with the most fresh signs. The better you choose, the closer the quarry. A hint helps you read the signs.'),
       tx('Погоня. Бревно и ручей перепрыгивайте: правая половина поля, кнопка или ↑. Под веткой пригибайтесь: левая половина или ↓.','The chase. Jump over logs and streams: the right half of the field, the button or ↑. Duck under branches: the left half or ↓.'),
       tx('Удар отнимает силы коня и даёт зверю оторваться. На погоню 45 секунд. Если зверь к концу ближе 30, стрелять придётся издалека.','A hit costs the horse strength and lets the quarry pull away. The chase lasts 45 seconds. If the quarry is within 30 at the end, you will shoot from afar.'),
       tx('Выстрел. Стрела летит не сразу, поэтому цельтесь чуть впереди зверя. Стрел три. Зайцу хватит одного попадания, оленю и кабану нужно два.','The shot. The arrow takes time to fly, so aim a little ahead of the quarry. You have three arrows. One hit is enough for a hare, a deer or a boar needs two.')]; },
@@ -6141,7 +6316,7 @@ MINI_UI.hunt = function (ctx) {
     tap: function (b) { if (!b || st.stage !== 'trail') return; if (b.hasAttribute('data-path')) trailDo(+b.getAttribute('data-path')); else if (b.hasAttribute('data-tr')) trailDo(b.getAttribute('data-tr')); },
     key: function (e) {
       if (st.stage === 'trail') {
-        if (/^[1-3]$/.test(e.key)) trailDo(+e.key - 1); else if (e.key === '0') trailDo('look');
+        if (/^[1-3]$/.test(e.key)) trailDo(+e.key - 1); else if (e.key === '0') miniHint();
         else if (e.key === 'Enter' && !e.repeat && !(document.activeElement && document.activeElement.closest('#mini button:not([aria-disabled="true"])'))) trailDo('next'); return;
       }
       if (st.stage === 'shot') { if (/^Arrow/.test(e.code)) { e.preventDefault(); keys[e.code] = 1; } else if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) shoot(); } return; }
@@ -6165,10 +6340,10 @@ var ZT_PATHS = [null,
   'M-7 10 L-8 -1 Q-8 -6 -3 -6 Q-1.500 -6 0 -4 Q1.500 -6 3 -6 Q8 -6 8 -1 L7 10Z M-1.300 -5 V-9 H-4 V-11.500 H-1.300 V-14 H1.300 V-11.500 H4 V-9 H1.300 V-5Z'];
 function ztMan(p, x, y, k, extra) {
   var me = p > 0, a = Math.abs(p);
-  return '<g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + k + ')">' + (extra || '') + '<ellipse cy="10.500" rx="9.500" ry="3" fill="#1a0c08" opacity=".5"/><path d="' + ZT_PATHS[a] + '" fill="' + (me ? '#f6ead0' : '#5a1424') + '" stroke="' + (me ? '#6a3a86' : '#f0b868') + '" stroke-width="1.700" stroke-linejoin="round"/>' + (a === 2 ? '<circle cx="6" cy="-4" r="1.200" fill="' + (me ? '#6a3a86' : '#f0b868') + '"/>' : a === 4 ? '<circle cx="0" cy="-5.500" r="1.200" fill="' + (me ? '#6a3a86' : '#f0b868') + '"/>' : '') + '</g>';
+  return '<g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + k + ')">' + (extra || '') + '<ellipse cy="10.500" rx="9.500" ry="3" fill="#1a0c08" opacity=".5"/><path d="' + ZT_PATHS[a] + '" fill="' + (me ? '#f6ead0' : '#5a1424') + '" stroke="' + (me ? '#6a3a86' : '#f0b868') + '" stroke-width="1.700" stroke-linejoin="round"/><path d="' + ZT_PATHS[a] + '" fill="none" stroke="#fff" stroke-width=".8" opacity="' + (me ? .55 : .22) + '" transform="translate(-.6 .2) scale(.76)"/>' + (a === 2 ? '<circle cx="6" cy="-4" r="1.200" fill="' + (me ? '#6a3a86' : '#f0b868') + '"/>' : a === 4 ? '<circle cx="0" cy="-5.500" r="1.200" fill="' + (me ? '#6a3a86' : '#f0b868') + '"/>' : '') + '</g>';
 }
 MINI_UI.zatrikion = function (ctx) {
-  var st = ctx.m.state, Z = ML.Zat, foe = FOES[ctx.m.opp], f = ctx.field, live = false, busy = false, sel = -1, cur = -1, wait = null, sayAt = -8;
+  var st = ctx.m.state, Z = ML.Zat, foe = FOES[ctx.m.opp], f = ctx.field, live = false, busy = false, sel = -1, cur = -1, wait = null, sayAt = -8, X0 = ML.Hints, memo = null;
   var con = S && S.flags.constantine, C0 = 220, R0 = 60, RW = 38, SEC = Math.PI / 8;
   var side = function (k, pic, name) { return '<div class="dp" data-side="' + k + '">' + portrait(PORTRAITS[pic], 54) + '<div class="dn"><span>' + name + '</span><b></b><small></small></div></div>'; };
   f.innerHTML = '<div class="tvgrid zt"><div class="tvside"><div class="dps">' + side('me', con ? 'const11' : 'john8', con ? tx('Константин XI','Constantine XI') : tx('Иоанн VIII','John VIII')) + side('foe', foe.pic, foe.name) + '</div><p class="dmsg" aria-live="polite"></p><p class="dsay"></p></div><div class="tvboard"></div>' +
@@ -6186,9 +6361,10 @@ MINI_UI.zatrikion = function (ctx) {
   function froms() { var o = []; if (mine()) Z.legal(st).forEach(function (m) { if (o.indexOf(m[0]) < 0) o.push(m[0]); }); return o; }
   function tos() { return mine() && sel >= 0 ? Z.legal(st).filter(function (m) { return m[0] === sel; }).map(function (m) { return m[1]; }) : []; }
   var base = '';
-  for (var i0 = 0; i0 < 64; i0++) base += '<path d="' + cell(i0, 0) + '" fill="' + (((i0 >> 4) + i0) % 2 ? '#8a5a30' : '#d9bd88') + '" stroke="#3a1c10" stroke-width=".8"/>';
+  for (var i0 = 0; i0 < 64; i0++) base += '<path d="' + cell(i0, 0) + '" fill="' + (((i0 >> 4) + i0) % 2 ? 'url(#ztd)' : 'url(#ztl)') + '" stroke="#3a1c10" stroke-width=".8"/>';
+  for (i0 = 0; i0 < 32; i0++) { var za = (i0 + .5) * SEC / 2; base += '<circle cx="' + (C0 + Math.cos(za) * 215).toFixed(1) + '" cy="' + (C0 + Math.sin(za) * 215).toFixed(1) + '" r="' + (i0 % 2 ? 1.2 : 2) + '" fill="' + (i0 % 2 ? '#f0d78c' : i0 % 4 ? '#a02424' : '#2e6e8e') + '"/>'; }
   function draw(anim) {
-    var src = froms(), dst = tos(), k = st.turn === 'me' ? 1 : -1, h = '<svg viewBox="0 0 440 440" role="img" aria-label="' + tx('Круглая доска для затрикиона','Round zatrikion board') + '"><circle cx="220" cy="220" r="218" fill="#4a2614" stroke="#d8b45a" stroke-width="2.500"/>' + base + '<circle cx="220" cy="220" r="212" fill="none" stroke="#d8b45a" stroke-width="1.500"/>';
+    var src = froms(), dst = tos(), k = st.turn === 'me' ? 1 : -1, h = '<svg viewBox="0 0 440 440" role="img" aria-label="' + tx('Круглая доска для затрикиона','Round zatrikion board') + '"><defs><radialGradient id="ztl" gradientUnits="userSpaceOnUse" cx="190" cy="160" r="260"><stop offset="0" stop-color="#f0d8a8"/><stop offset="1" stop-color="#b8935a"/></radialGradient><radialGradient id="ztd" gradientUnits="userSpaceOnUse" cx="190" cy="160" r="260"><stop offset="0" stop-color="#a06a3a"/><stop offset="1" stop-color="#5f3a1c"/></radialGradient></defs><circle cx="220" cy="220" r="218" fill="#4a2614" stroke="#d8b45a" stroke-width="2.500"/>' + base + '<circle cx="220" cy="220" r="212" fill="none" stroke="#d8b45a" stroke-width="1.500"/>';
     if (st.last) [st.last.from, st.last.to].forEach(function (i) { h += '<path d="' + cell(i, 1.5) + '" fill="#f0c040" fill-opacity=".45" stroke="#f0c040" stroke-width="1.500"/>'; });
     if (st.end === 'mate' || !st.over && Z.check(st.b, k)) h += '<path d="' + cell(st.b.indexOf(6 * k), 1.5) + '" fill="#d02a2a" fill-opacity=".75" stroke="#ffb0a0" stroke-width="2"/>';
     if (sel >= 0) h += '<path d="' + cell(sel, 1.5) + '" fill="#fff6dc" fill-opacity=".75" stroke="#fff" stroke-width="2"/>';
@@ -6199,6 +6375,8 @@ MINI_UI.zatrikion = function (ctx) {
       if (Math.abs(p) === 1) { var d = Z.dir(p, i & 15), t = ang(i & 15) + d * Math.PI / 2; x = '<path d="M13.500 0 l-5 -4 v8Z" transform="rotate(' + (t * 180 / Math.PI).toFixed(1) + ')" fill="' + (p > 0 ? '#5a2a78' : '#5a1424') + '" stroke="#fff2cc" stroke-width=".8"/>'; }
       if (anim && L && L.to === i) { var o = at(L.from); h += '<g class="tvm" style="--dx:' + (o[0] - a[0]).toFixed(1) + 'px;--dy:' + (o[1] - a[1]).toFixed(1) + 'px">' + ztMan(p, a[0], a[1], z, x) + '</g>'; } else h += ztMan(p, a[0], a[1], z, x);
     });
+    if (anim && st.last && st.last.took) { var ga = at(st.last.to); h += '<g class="ztgone" style="transform-origin:' + ga[0].toFixed(1) + 'px ' + ga[1].toFixed(1) + 'px">' + ztMan(st.last.who === 'me' ? -Math.abs(st.last.took) : Math.abs(st.last.took), ga[0], ga[1], 1.1) + '</g>'; }
+    var tip = advice(); if (tip) { var A = at(tip[0]), B = at(tip[1]), mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2, md = Math.hypot(mx - C0, my - C0) || 1, bend = 1 + 16 / md; h += '<g class="tvtip"><path d="' + cell(tip[0], 2) + '" fill="none" stroke="#7fe0ff" stroke-width="4"/><path d="' + cell(tip[1], 2) + '" fill="#7fe0ff" fill-opacity=".35" stroke="#7fe0ff" stroke-width="4"/><path d="M' + A[0].toFixed(1) + ' ' + A[1].toFixed(1) + ' Q' + (C0 + (mx - C0) * bend).toFixed(1) + ' ' + (C0 + (my - C0) * bend).toFixed(1) + ' ' + B[0].toFixed(1) + ' ' + B[1].toFixed(1) + '" fill="none" stroke="#7fe0ff" stroke-width="4" stroke-dasharray="9 6"/></g>'; }
     if (sel < 0) src.forEach(function (i) { h += '<path d="' + cell(i, 2) + '" fill="none" stroke="#7fd08a" stroke-width="1.800"/>'; });
     if (cur >= 0) h += '<path d="' + cell(cur, 1) + '" fill="none" stroke="#fff" stroke-width="3.500" stroke-dasharray="5 3"/>';
     board.innerHTML = h + '</svg>';
@@ -6208,6 +6386,8 @@ MINI_UI.zatrikion = function (ctx) {
     });
   }
   function later(fn, ms) { wait = function () { wait = null; fn(); }; var id = miniLater(function () { if (wait) wait(); }, SETTINGS.anim ? ms : Math.min(ms, 300)); wait.id = id; }
+  function key() { return mine() ? 'p' + st.ply : ''; }
+  function advice() { if (!key() || !ctx.hinted(key())) return null; if (!memo || memo.k !== st.ply) memo = { k: st.ply, m: X0.zatrikion(st) }; return memo.m; }
   function hint() {
     var chk = Z.check(st.b, 1);
     if (sel >= 0) text(ZT_NAMES[st.b[sel]] + ': ' + ZT_HOW[st.b[sel]]);
@@ -6221,9 +6401,9 @@ MINI_UI.zatrikion = function (ctx) {
     if (st.turn === 'me') { busy = false; draw(anim); hint(); return; }
     busy = true; draw(anim); text((Z.check(st.b, -1) ? tx('Шах! ','Check! ') : '') + tx('Соперник думает…','Your opponent is thinking…'), Z.check(st.b, -1) ? 'good' : '');
     if (st.ply - sayAt >= 10) { sayAt = st.ply; say.textContent = tx('«','"') + foe.say[Math.floor(st.ply / 10) % foe.say.length] + tx('»','"'); }
-    later(function () { var m = Z.foePlan(st), r = Z.move(st, m[0], m[1]); ctx.save(); r.took ? Sound.unselect() : Sound.piece(); next(SETTINGS.anim); }, 750);
+    later(function () { var m = Z.foePlan(st), r = Z.move(st, m[0], m[1]); ctx.save(); Sound.slide(); miniLater(r.took ? Sound.knockout : Sound.piece, SETTINGS.anim ? 300 : 0); next(SETTINGS.anim); }, 750);
   }
-  function go(to) { var r = mine() && Z.move(st, sel, to); if (!r) return; sel = cur = -1; ctx.save(); r.promo ? Sound.confirm() : r.took ? Sound.select() : Sound.piece(); next(SETTINGS.anim); }
+  function go(to) { var r = mine() && Z.move(st, sel, to); if (!r) return; sel = cur = -1; ctx.save(); Sound.slide(); miniLater(r.promo ? Sound.confirm : r.took ? Sound.knockout : Sound.piece, SETTINGS.anim ? 300 : 0); next(SETTINGS.anim); }
   function choose(i) {
     if (!mine()) return;
     if (tos().indexOf(i) >= 0) { go(i); return; }
@@ -6234,6 +6414,8 @@ MINI_UI.zatrikion = function (ctx) {
     bare: st.over === 'win' ? tx('У соперника остался один король.','Your opponent has only the king left.') : tx('У вас остался один король.','You have only the king left.'), repeat: tx('Позиция повторилась трижды.','The position has repeated three times.'), count: tx('Ходы закончились, судьи считают фигуры.','The moves have run out, and the pieces are counted.') }; }
   draw();
   return {
+    hint: key, note: function (t) { text(t); }, showHint: function () { sel = cur = -1; draw(); var m = advice(); text(tx('Совет: ','Advice: ') + ZT_NAMES[st.b[m[0]]].toLowerCase() + tx(' по голубой стрелке.',' along the blue arrow.'), 'good'); },
+    hintRule: tx('Подсказка показывает стрелкой сильный ход.','A hint shows a strong move with an arrow.'),
     rules: function () { return [
       tx('Это шахматы на круглой доске. Цель — поставить мат королю. Ваши фигуры внизу, чужие вверху, и напасть можно с обеих сторон круга.','This is chess on a round board. The aim is to checkmate the king. Your pieces are at the bottom, the enemy\'s at the top, and attacks may come from both sides of the circle.'),
       tx('Ходы старинные: ферзь идёт на одну клетку наискось, слон прыгает ровно на две. Нажмите на фигуру, и игра напомнит, как она ходит, и подсветит клетки.','The moves are the old ones: the counsellor goes one cell diagonally, the elephant leaps exactly two. Tap a piece, and the game will remind you how it moves and highlight the cells.'),
@@ -6278,7 +6460,7 @@ function poloHorse(g, o) {   // o: p фаза, robe, coat, mane, trim, me, ball
   if (o.me) { g.fillStyle = '#a02040'; g.beginPath(); g.arc(-.3, 0, .38, 0, 7); g.fill(); }
 }
 MINI_UI.polo = function (ctx) {
-  var st = ctx.m.state, P = ML.Polo, C = ML.CFG.polo, f = ctx.field, live = false, raf = 0, last = 0, acc = 0, count = 0, tickN = 0, scale = 1, dpr = 1, rot = false, M = 4, bg = null, keys = {}, grip = null, gait = [0, 1, 2, 3, 4, 5], bits = [], fps = [], sayT = 0, hoof = 0, robe = getComputedStyle(document.body).getPropertyValue('--purple2').trim() || '#6d2a86';
+  var st = ctx.m.state, P = ML.Polo, C = ML.CFG.polo, f = ctx.field, live = false, raf = 0, last = 0, acc = 0, count = 0, tickN = 0, scale = 1, dpr = 1, rot = false, M = 4, bg = null, keys = {}, grip = null, gait = [0, 1, 2, 3, 4, 5], bits = [], fps = [], sayT = 0, hoof = 0, X0 = ML.Hints, tutor = 0, tkey = '', adv = null, robe = getComputedStyle(document.body).getPropertyValue('--purple2').trim() || '#6d2a86';
   f.innerHTML = '<div class="hplay hs po"><div class="hbars"><div class="hb"><small>' + tx('Счёт','Score') + ' <b data-po="score"></b></small></div><div class="hb"><small>' + tx('Время','Time') + ' <b data-po="time"></b></small></div><div class="hb"><small>' + tx('Силы','Strength') + '</small><div class="dbar"><i></i></div></div></div>' +
     '<div class="hfield"><canvas role="img" aria-label="' + tx('Поле для цыканиона','Tzykanion field') + '"></canvas><div class="hcount" aria-live="polite"></div></div>' +
     '<div class="hbtns"><button class="btn" data-act="pass">' + tx('Пас','Pass') + '</button><button class="btn" data-act="shoot">' + tx('Бросок','Shoot') + '</button><button class="btn" data-act="dash">' + tx('Рывок','Dash') + '</button></div><p class="hint center dkeys">' + tx('Мышь или стрелки — куда скакать, щелчок или пробел — бросок, правая кнопка или X — пас, Shift — рывок','Mouse or arrows – ride, click or Space – shoot, right button or X – pass, Shift – dash') + '</p></div>';
@@ -6289,12 +6471,21 @@ MINI_UI.polo = function (ctx) {
     var LW = (rot ? 60 : 100) + M * 2, LH = (rot ? 100 : 60) + M * 2, h = Math.min(w * LH / LW, Math.max(150, innerHeight * (innerHeight < 480 ? .6 : rot ? .56 : .45))), cw = h * LW / LH;
     cv.style.height = Math.round(h) + 'px'; cv.style.width = Math.round(cw) + 'px'; cv.style.margin = '0 auto'; dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(cw * dpr); cv.height = Math.round(h * dpr); scale = h / LH;
     bg = document.createElement('canvas'); bg.width = cv.width; bg.height = cv.height; var b = bg.getContext('2d'), i, x; view(b, scale * dpr);
-    b.fillStyle = '#5a4020'; b.fillRect(-M, -M, 100 + M * 2, 60 + M * 2); for (i = 0; i < 90; i++) { b.fillStyle = ['#8a3a30', '#d8b45a', '#41527a', '#e8dcc0', '#5a2a78'][i % 5]; b.beginPath(); b.arc(2 + (i % 45) * 2.200, i < 45 ? -2.500 + i % 3 * .5 : 62.500 - i % 3 * .5, .75, 0, 7); b.fill(); }
+    b.fillStyle = '#5a4020'; b.fillRect(-M, -M, 100 + M * 2, 60 + M * 2); 
+    [-4, 60].forEach(function (y0) {   // трибуны: ступени, зрители и навесы
+      b.fillStyle = '#7a5a34'; b.fillRect(-M, y0, 100 + M * 2, 4); b.fillStyle = '#5e4326'; b.fillRect(-M, y0 + (y0 < 0 ? 0 : 2), 100 + M * 2, 2); b.fillStyle = '#d8b45a'; b.fillRect(-M, y0 < 0 ? -.45 : 60, 100 + M * 2, .45);
+      for (i = 0; i < 116; i++) { var u = Math.sin(i * 57.3) * .5 + .5, px = -3 + (i % 58) * 1.830 + u * .6, row = i < 58, py = y0 < 0 ? (row ? -3 : -1.500) : (row ? 63 : 61.500); b.fillStyle = ['#8a3a30', '#d8b45a', '#41527a', '#e8dcc0', '#5a2a78', '#3a6a4a'][Math.floor(u * 5.99)]; b.beginPath(); b.arc(px, py + (y0 < 0 ? .35 : .35), .72, 0, 7); b.fill(); b.fillStyle = '#d9a57c'; b.beginPath(); b.arc(px, py - .15, .42, 0, 7); b.fill(); }
+      for (i = 0; i < 5; i++) { b.fillStyle = i % 2 ? '#8e1c2c' : robe; b.strokeStyle = '#f0d78c'; b.lineWidth = .22; b.beginPath(); b.rect(4 + i * 21, y0 < 0 ? -4 : 62.600, 9, 1.400); b.fill(); b.stroke(); }
+    });
     for (i = 0; i < 10; i++) { b.fillStyle = i % 2 ? '#4d6b34' : '#577639'; b.fillRect(i * 10, 0, 10.100, 60); }
+    for (i = 0; i < 420; i++) { var gx = Math.abs(Math.sin(i * 12.9)) * 100, gy = Math.abs(Math.sin(i * 78.2)) * 60; b.strokeStyle = i % 3 ? 'rgba(190,210,120,.28)' : 'rgba(40,50,20,.3)'; b.lineWidth = .16; b.beginPath(); b.moveTo(gx, gy); b.lineTo(gx + .5, gy - 1); b.stroke(); }
+    [[50, 30, 7], [12, 30, 5], [88, 30, 5], [30, 16, 3.500], [70, 44, 3.500]].forEach(function (d) { var wg = b.createRadialGradient(d[0], d[1], 0, d[0], d[1], d[2]); wg.addColorStop(0, 'rgba(150,115,65,.5)'); wg.addColorStop(1, 'rgba(150,115,65,0)'); b.fillStyle = wg; b.fillRect(d[0] - d[2], d[1] - d[2], d[2] * 2, d[2] * 2); });
+    var lit = b.createLinearGradient(0, 0, 100, 60); lit.addColorStop(0, 'rgba(255,230,160,.16)'); lit.addColorStop(1, 'rgba(20,10,40,.24)'); b.fillStyle = lit; b.fillRect(0, 0, 100, 60);
     b.strokeStyle = 'rgba(240,226,190,.75)'; b.lineWidth = .4; b.strokeRect(0, 0, 100, 60); b.beginPath(); b.moveTo(50, 0); b.lineTo(50, 60); b.stroke(); b.beginPath(); b.arc(50, 30, 9, 0, 7); b.stroke(); b.lineWidth = .3; [0, 100].forEach(function (x) { b.beginPath(); b.arc(x, 30, 15, 0, 7); b.save(); b.beginPath(); b.rect(0, 0, 100, 60); b.clip(); b.beginPath(); b.arc(x, 30, 15, 0, 7); b.stroke(); b.restore(); });
     [[-3, robe], [100, '#e8dcc0']].forEach(function (z) { b.fillStyle = z[1]; b.fillRect(z[0], 30 - C.goal / 2, 3, C.goal); b.strokeStyle = 'rgba(20,10,10,.45)'; b.lineWidth = .18; for (i = 0; i <= C.goal; i += 1.500) { b.beginPath(); b.moveTo(z[0], 30 - C.goal / 2 + i); b.lineTo(z[0] + 3, 30 - C.goal / 2 + i); b.stroke(); } for (x = -1; x < 2; x += 2) shape(b, '#f0d78c', '#4a2614', .3, function (b) { b.arc(z[0] > 0 ? 100 : 0, 30 + x * C.goal / 2, 1.200, 0, 7); }); });
   }
   function hud() {
+    var tip = tutor > 0 && adv ? adv.act : null; ['pass', 'shoot', 'dash'].forEach(function (a) { q('[data-act="' + a + '"]').classList.toggle('tip', a === tip); });
     q('[data-po="score"]').textContent = st.me + ' : ' + st.foe; var t = Math.max(0, Math.ceil(C.time - st.time)); q('[data-po="time"]').textContent = Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2);
     q('.dbar i').style.width = st.r[0].str + '%'; q('.dbar').parentNode.classList.toggle('bad', st.r[0].str < C.dashCost);
     var own = st.ball.own, pb = q('[data-act="pass"]'), ask = own > 0 && own < 3, lab = ask ? tx('Проси пас','Call') : tx('Пас','Pass'); if (pb.textContent !== lab) pb.textContent = lab;
@@ -6303,7 +6494,8 @@ MINI_UI.polo = function (ctx) {
   function draw() {
     if (!bg) resize(); if (!bg) return; var k = scale * dpr, b = st.ball, me = st.r[0];
     g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(bg, 0, 0); view(g, k);
-    bits.forEach(function (z) { g.globalAlpha = z.l * .5; g.fillStyle = '#d8c49a'; g.beginPath(); g.arc(z.x, z.y, z.r, 0, 7); g.fill(); }); g.globalAlpha = 1;
+    bits.forEach(function (z) { g.globalAlpha = z.l * .5; if (z.c) g.globalAlpha = Math.min(1, z.l * 1.6); g.fillStyle = z.c || '#d8c49a'; g.beginPath(); g.arc(z.x, z.y, z.r, 0, 7); g.fill(); }); g.globalAlpha = 1;
+    if (tutor > 0 && adv) { [['rgba(10,38,48,.6)', 1.500], ['#7fe0ff', .75]].forEach(function (c) { g.strokeStyle = c[0]; g.lineWidth = c[1]; g.setLineDash([2, 1.300]); g.beginPath(); g.moveTo(me.x, me.y); g.lineTo(adv.x, adv.y); g.stroke(); g.setLineDash([]); g.beginPath(); g.arc(adv.x, adv.y, 2.300, 0, 7); g.stroke(); }); }
     g.strokeStyle = '#ffe28a'; g.lineWidth = .45; g.beginPath(); g.arc(me.x, me.y, 5.200, 0, 7); g.stroke(); if (st.aim) { g.save(); g.translate(me.x, me.y); g.rotate(st.aim.a); shape(g, '#ffe28a', null, 0, function (g) { g.moveTo(8.200, 0); g.lineTo(6.200, -1.200); g.lineTo(6.200, 1.200); }); g.restore(); }
     st.r.forEach(function (r, i) {
       if (b.own === i && i) { g.strokeStyle = i < 3 ? '#fff2c0' : '#ff8a70'; g.lineWidth = .35; g.setLineDash([1.200, .9]); g.beginPath(); g.arc(r.x, r.y, 5, 0, 7); g.stroke(); g.setLineDash([]); }
@@ -6323,30 +6515,31 @@ MINI_UI.polo = function (ctx) {
   function frame(now) {
     if (!live) return; raf = requestAnimationFrame(frame); var dt = Math.min(.25, (now - last) / 1000 || 0), n = 0, sp = calmOn() ? C.calm : 1; last = now; acc += dt; if (fps.length < 9000) fps.push(dt);
     while (acc >= 1 / 60 && n++ < 5) {
-      acc -= 1 / 60; steerKeys(); steerTo(); var was = st.ball.own;
+      acc -= 1 / 60; if (tutor > 0) { tutor -= 1 / 60; if (tickN % 6 === 0 || !adv) adv = X0.polo(st); if (tutor <= 0) { adv = null; tkey = ''; } } steerKeys(); steerTo(); var was = st.ball.own;
       P.step(st, sp / 60).forEach(function (e) {
-        if (e === 'go') Sound.horn(); else if (e === 'take') { Sound.piece(); if (st.ball.own === 0) say(tx('Мяч у вас!','You have the ball!')); }
-        else if (e === 'pass' || e === 'shot') Sound.leap();
+        if (e === 'go') Sound.horn(); else if (e === 'take') { Sound.catchBall(); if (st.ball.own === 0) say(tx('Мяч у вас!','You have the ball!')); }
+        else if (e === 'pass' || e === 'shot') Sound.mallet();
         else if (e === 'steal') { Sound.thud(); if (was === 0) say(tx('Мяч выбит!','You lost the ball!'), true); }
         else if (e === 'clash') Sound.thud();
-        else if (e === 'goal') { Sound.clap(); say(tx('Гол! ','Goal! ') + st.me + ' : ' + st.foe); grip = grip && grip.type === 'mouse' ? grip : null; }
-        else if (e === 'against') { Sound.unselect(); say(tx('Вам забили. ','They scored. ') + st.me + ' : ' + st.foe, true); grip = grip && grip.type === 'mouse' ? grip : null; }
+        else if (e === 'goal') { Sound.cheer(); petals(); say(tx('Гол! ','Goal! ') + st.me + ' : ' + st.foe); grip = grip && grip.type === 'mouse' ? grip : null; }
+        else if (e === 'against') { Sound.groan(1.2); say(tx('Вам забили. ','They scored. ') + st.me + ' : ' + st.foe, true); grip = grip && grip.type === 'mouse' ? grip : null; }
         else if (e === 'end') { stop(); ctx.save(); say(ENDS(), st.over === 'lose', true); miniLater(ctx.onEnd, SETTINGS.anim ? 1600 : 800); }
       });
       st.r.forEach(function (r, i) { gait[i] += r.v * .022 * sp; if (SETTINGS.anim && r.v > 9 && Math.random() < (r.dash > 0 ? .4 : .07)) bits.push({ x: r.x - Math.cos(r.a) * 4, y: r.y - Math.sin(r.a) * 4, r: .5 + Math.random() * .7, l: 1 }); });
-      bits = bits.filter(function (z) { z.l -= .035; z.r += .02; return z.l > 0; });
+      bits = bits.filter(function (z) { if (z.c) { z.l -= .009; z.x += z.vx; z.y += z.vy; } else { z.l -= .035; z.r += .02; } return z.l > 0; });
       if (st.wait <= 0 && gait[0] - hoof > 6.280) { hoof = gait[0]; Sound.hoof(); }
       if (!live) break;
     }
     if (n >= 5) acc = 0; draw(); if (++tickN % 5 === 0 || !live) hud();
   }
   function ENDS() { return st.end === 'goals' ? st.over === 'win' ? tx('Три мяча в воротах: победа!','Three goals: victory!') : tx('Соперник забил третий мяч.','Your opponents scored their third goal.') : st.over === 'win' ? tx('Время вышло, и вы впереди!','Time is up, and you are ahead!') : st.over === 'lose' ? tx('Время вышло, соперник впереди.','Time is up, and your opponents are ahead.') : tx('Время вышло, счёт равный.','Time is up, and the score is level.'); }
+  function petals() { if (SETTINGS.anim) for (var i = 0; i < 46; i++) bits.push({ x: Math.random() * 100, y: i % 2 ? -1 : 61, vx: (Math.random() - .5) * .12, vy: (i % 2 ? 1 : -1) * (.06 + Math.random() * .16), r: .35 + Math.random() * .35, l: 1, c: ['#f0d78c', '#c04040', '#fff2d8', '#a070c8'][i % 4] }); }   // зрители бросают лепестки
   function stop() { live = false; cancelAnimationFrame(raf); }
   function act(a) {
     if (!live) return; var own = st.ball.own;
-    if (a === 'shoot') { if (P.shoot(st)) Sound.leap(); else if (st.wait <= 0) say(tx('Мяч не у вас','You do not have the ball')); }
-    else if (a === 'dash') { if (P.dash(st)) Sound.hoof(); else if (st.r[0].str < C.dashCost) say(tx('Коню нужно отдышаться','The horse needs a breather')); }
-    else if (own === 0) { if (P.pass(st)) Sound.leap(); else say(tx('Впереди никого из своих','No teammate ahead')); }
+    if (a === 'shoot') { if (P.shoot(st)) Sound.mallet(); else if (st.wait <= 0) say(tx('Мяч не у вас','You do not have the ball')); }
+    else if (a === 'dash') { if (P.dash(st)) { Sound.hoof(1.6); Sound.snort(); } else if (st.r[0].str < C.dashCost) say(tx('Коню нужно отдышаться','The horse needs a breather')); }
+    else if (own === 0) { if (P.pass(st)) Sound.mallet(); else say(tx('Впереди никого из своих','No teammate ahead')); }
     else if (P.ask(st)) say(tx('Пас сюда!','Pass it here!'));
     else if (st.wait <= 0) say(tx('Мяч не у ваших','Your side does not have the ball'));
     hud();
@@ -6364,7 +6557,11 @@ MINI_UI.polo = function (ctx) {
   function onsize() { bg = null; draw(); }
   f.addEventListener('pointerdown', down); f.addEventListener('contextmenu', menu); window.addEventListener('pointermove', moved); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up); document.addEventListener('keyup', keyup); window.addEventListener('resize', onsize);
   return {
-    timed: true, calmNote: tx('Спокойный темп замедляет игру почти на треть.','The relaxed pace slows the game by almost a third.'),
+    timed: true, note: function (t) { say(t); },
+    hint: function () { return !live || st.wait > 0 ? '' : tutor > 0 ? tkey : 'm' + Math.floor(st.time * 10); },
+    showHint: function () { if (tutor > 0) return; tutor = 8; tkey = ctx.m.hk; adv = null; say(tx('Скачите по голубой линии!','Follow the blue line!')); },
+    hintRule: tx('Подсказка на 8 секунд рисует голубую линию, куда скакать, и подсвечивает нужную кнопку.','For 8 seconds a hint draws a blue line to ride along and lights up the right button.'),
+    calmNote: tx('Спокойный темп замедляет игру почти на треть.','The relaxed pace slows the game by almost a third.'),
     fps: function () { return fps; },
     rules: function () { return [
       tx('Две команды по три всадника. Вы — Константин в золотом круге, напарники скачут сами. Побеждает тот, кто забил три мяча или больше за две минуты.','Two teams of three riders. You are Constantine in the golden ring, and your teammates ride by themselves. Three goals win, or the most goals in two minutes.'),
