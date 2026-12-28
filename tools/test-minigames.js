@@ -59,6 +59,18 @@ for (const opp in M.CFG.dice.foes) {
   assert(res[0][0] > res[1][0] && res[1][0] > res[2][0]); ok('тавла: соперники разной силы ходят по правилам');
 }
 
+// Охота: погоня
+{
+  const H = M.Hunt, C = M.CFG.hunt, gaps = [];
+  // Игрок, который нажимает за lead единиц пути до препятствия и промахивается с вероятностью miss
+  const ride = (i, beast, miss, dist, sp) => { const st = H.start(i * 7919 + 1, beast); st.dist = dist; const seen = new Set(); let n = 0; while (!st.over && n++ < 9000) { const o = st.obs.find(o => !o.done && !o.hit && o.x > st.x); if (o && !seen.has(o) && o.x - st.x < 62) { seen.add(o); if (Math.random() >= miss) H.press(st, o.k === 'branch' ? 'duck' : 'jump'); H.release(st); } H.step(st, (sp || 1) / 60); } assert(st.over); return st; };
+  for (const b in C.beasts) for (let i = 0; i < 1000; i++) { const st = ride(i, b, 0, 100, i % 2 ? 1 : C.calm); assert(st.hits === 0 && st.end === 'near' && st.time > 34 && st.time < 45, 'погоня непроходима: ' + st.time); }
+  for (let i = 0; i < 300; i++) { const st = H.start(i, 'deer'); st.x = 1e5; st.obs = []; st.next = st.x; H.grow(st); for (let k = 1; k < st.obs.length; k++) gaps.push((st.obs[k].x - st.obs[k - 1].x - st.obs[k - 1].w) / C.speed); }
+  assert(Math.min(...gaps) >= C.gap[0] - 1e-9 && Math.max(...gaps) <= C.gap[1] + 1e-9); ok('погоня: 3000 забегов проходимы без ударов, 100 закрывается за 34–45 с');
+  { const st = H.start(3, 'boar'); let n = 0; while (!st.over && n++ < 9000) H.step(st, 1 / 60); assert(st.end === 'spent' && st.hits === 4 && st.over === 'lose'); }
+  for (const b in C.beasts) console.log('  ', b, 'догнал или достал стрелой, если промахов 0/10/20/30/40%:', [0, .1, .2, .3, .4].map(m => { let w = 0; for (let i = 0; i < 1500; i++) w += ride(i + 9000, b, m, C.start).over === 'win'; return (w / 15).toFixed(0) + '%'; }).join(' '));
+}
+
 // Лимиты и награды
 const quiet = (sp, seed) => { const s = G.newGame(seed || 1, 'reality', false, sp || 'half'); s.queue = []; s.phase = 'actions'; return s; };
 {
