@@ -647,6 +647,21 @@ body[data-ws="full"] .wrap.out{max-width:none}
 .mrules li{margin-bottom:9px}
 .mres h3{font-weight:normal;color:var(--gold2);font-size:calc(26px*var(--fs));margin:4px 0}.mico{font-size:54px;line-height:1.1}
 .mprize{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.mprize .btn{min-width:190px}.mprize small{display:block;font-size:calc(16px*var(--fs));margin-top:3px}
+.mtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;align-items:center;margin-top:8px}
+#mini .btn{min-height:46px}
+.mhands{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;margin:0;padding:8px 6px 4px;min-width:0;border:1px solid rgba(216,180,90,.45);border-radius:14px;background:radial-gradient(ellipse at 50% 30%,var(--purple),rgba(10,5,14,.6))}
+.mhands>div{position:relative;display:flex;align-items:flex-end}.mhands svg{display:block;height:min(150px,18vh);width:auto}
+.mhands [data-hand] b{position:absolute;bottom:0;left:100%;font-weight:normal;color:var(--gold2);font-size:calc(26px*var(--fs));text-align:center}.mhands [data-hand=foe] b{left:auto;right:100%}
+.msum b{font-weight:normal;color:#fff6dc;font-size:calc(38px*var(--fs));min-width:1.4em;text-align:center}
+.pump [data-hand] svg{animation:mpump .19s ease-in-out 2 alternate}@keyframes mpump{to{transform:translateY(-14px)}}
+.dmsg.good{color:var(--good)}
+.mtime{height:9px;border-radius:5px;background:#120a18;overflow:hidden;margin:2px 0 8px}.mtime i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple2),var(--gold2))}.mtime i.hot{background:var(--bad)}
+.mpick{display:grid;grid-template-columns:auto 1fr;gap:7px 12px;align-items:center}.mpick>span{color:var(--muted);font-size:calc(14px*var(--fs))}.mpick>div{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.mpick .btn{min-height:46px;padding:3px 2px;line-height:1.1;font-size:calc(19px*var(--fs))}.mpick small{display:block;font-size:calc(12px*var(--fs));opacity:.8}.mpick .btn.on{box-shadow:0 0 0 3px var(--gold2) inset}
+.mtape{display:grid;grid-template-columns:auto repeat(6,minmax(0,1fr));gap:4px 5px;align-items:center;min-width:0}.tt{grid-column:1/-1;color:var(--muted);font-size:calc(12.5px*var(--fs))}
+.tl{font-size:calc(13px*var(--fs));color:var(--muted);max-width:7.5em;line-height:1.1}.tc{height:calc(27px*var(--fs));border:1px solid var(--line);border-radius:6px;text-align:center;white-space:nowrap;overflow:hidden;line-height:calc(25px*var(--fs));background:rgba(10,5,14,.35)}
+.tc b{font-weight:normal;color:var(--gold2);font-size:calc(17px*var(--fs));margin-right:5px}.tc i{font-style:normal;color:var(--good);font-size:calc(12px*var(--fs));margin-left:2px}.tc small{color:var(--muted);font-size:calc(12px*var(--fs))}.tc.w{border-color:var(--good);background:rgba(80,160,90,.2)}.tc.l{border-width:2px}
+@media (max-width:600px){.mpick{grid-template-columns:1fr;gap:4px}.mpick>div{gap:5px}.tc b{margin-right:2px}.tl{max-width:5em}.mtape{gap:3px}.mtop{grid-template-columns:minmax(0,1fr);gap:7px}.mhands svg{height:min(112px,13vh)}.tc small,.tt span{display:none}.mfield .mtime{margin-top:4px}.mtop~.dsay{display:none}.mtop~.dmsg{margin-top:4px}.mpick>span{line-height:1.1}}
 @media (pointer:coarse){.dkeys{display:none}}
 @media (max-width:600px){.foes{grid-template-columns:1fr}.dbtns{grid-template-columns:repeat(3,1fr);gap:7px}.dbtns .dtake{grid-column:1/-1;order:-1;min-height:48px}.dp{gap:7px;padding:6px}.dp svg{width:40px;height:auto}.dn b{font-size:calc(16px*var(--fs))}.gh{flex-wrap:wrap}.gh>div{flex:1 0 calc(100% - 60px)}.gl{margin-left:56px}.dtable{max-width:none}.qline li{flex-wrap:wrap}.qline li .btn{margin-left:48px}.qhead{align-items:flex-start}}
 </style>
@@ -677,13 +692,19 @@ var MINI_CFG = {
     merchant: { dice: 2, stop: 10 },
     noble:    { dice: 3, stop: 28 },
     monk:     { dice: 3, stop: 18, careful: 14, alarm: 48, alarmStop: 24 }
+  } },
+  // habit — сколько раз число должно повториться в ленте, чтобы соперник счёл его привычкой игрока
+  morra: { target: 3, seconds: 3, secondsCalm: 6, tape: 6, habit: 3, foes: {
+    soldier:   { read: 0.10, angry: 0.6 },      // потеряв очко, чаще показывает 5
+    mercenary: { read: 0.25, noRepeat: true },  // не повторяет прошлое число
+    sailor:    { read: 0.45, climb: 0.12 }      // иногда прошлое число + 1
   } }
 };
 var GAMES = [
   { id: 'dice',      who: 'john',        icon: '🎲', ready: true, name: tx('Кости','Dice'), desc: tx('Бросайте, копите очки и вовремя остановитесь: единица сжигает всё, что набрано за ход.','Roll, build up points and stop in time: a one burns everything gathered this turn.') },
   { id: 'zatrikion', who: 'john',        icon: '♞', name: tx('Затрикион','Zatrikion'), desc: tx('Шахматы на круглой доске.','Chess on a round board.') },
   { id: 'hunt',      who: 'john',        icon: '🏹', name: tx('Охота','The Hunt'), desc: tx('Найти след, догнать зверя и не промахнуться.','Find the trail, run down the quarry and do not miss.') },
-  { id: 'morra',     who: 'constantine', icon: '✋', name: tx('Морра','Morra'), desc: tx('Угадать сумму пальцев и разгадать соперника.','Guess the sum of fingers and read your opponent.') },
+  { id: 'morra',     who: 'constantine', icon: '✋', ready: true, name: tx('Морра','Morra'), desc: tx('Угадать сумму пальцев и разгадать соперника.','Guess the sum of fingers and read your opponent.') },
   { id: 'tavli',     who: 'constantine', icon: '⚪', name: tx('Тавла','Tavli'), desc: tx('Провести свои шашки через всю доску первым.','Be first to bring your pieces across the board.') },
   { id: 'polo',      who: 'constantine', icon: '🐎', name: tx('Цыканион','Tzykanion'), desc: tx('Придворная конная игра с мячом.','The court ball game on horseback.') }
 ];
@@ -729,6 +750,38 @@ var Dice = {
   }
 };
 
+// ---- Морра: у каждого пальцы (1–5) и названная сумма обеих рук; очко тому, кто угадал один ----
+var Morra = {
+  start: function (seed, opp) { return { seed: seed >>> 0, opp: opp, me: 0, foe: 0, rounds: 0, log: [], over: null }; },
+  // Самое частое число игрока в ленте; 0 — явной привычки нет
+  favourite: function (st) {
+    var c = {}, best = 0, val = 0;
+    st.log.forEach(function (r) { c[r.a] = (c[r.a] || 0) + 1; if (c[r.a] > best) { best = c[r.a]; val = r.a; } });
+    return best >= MINI_CFG.morra.habit ? val : 0;
+  },
+  // Выбор соперника. Получает только прошлые раунды: текущий выбор игрока сюда не передаётся
+  foePick: function (st) {
+    var f = MINI_CFG.morra.foes[st.opp], last = st.log[st.log.length - 1], any = function () { return 1 + Math.floor(rnd(st) * 5); }, n = any();
+    if (last) {
+      if (f.angry && last.w === 'me' && rnd(st) < f.angry) n = 5;
+      if (f.noRepeat) while (n === last.b) n = any();
+      if (f.climb && rnd(st) < f.climb) n = last.b % 5 + 1;
+    }
+    return { fingers: n, sum: n + ((rnd(st) < f.read && Morra.favourite(st)) || any()) };
+  },
+  // fingers и sum игрока; null — не успел
+  play: function (st, fingers, sum) {
+    if (st.over) return null;
+    var foe = Morra.foePick(st), a = fingers >= 1 && fingers <= 5 ? fingers : 1 + Math.floor(rnd(st) * 5), late = !(sum >= a + 1 && sum <= a + 5);
+    var total = a + foe.fingers, mine = !late && sum === total, his = foe.sum === total;
+    var r = { a: a, b: foe.fingers, sa: late ? 0 : sum, sb: foe.sum, w: mine === his ? '' : mine ? 'me' : 'foe', both: mine && his, late: late };
+    if (r.w) st[r.w]++;
+    st.rounds++; st.log.push(r); if (st.log.length > MINI_CFG.morra.tape) st.log.shift();
+    if (st.me >= MINI_CFG.morra.target) st.over = 'win'; else if (st.foe >= MINI_CFG.morra.target) st.over = 'lose';
+    return r;
+  }
+};
+
 // ---- Партии на деньги: лимиты, ставка и награда. G — логика игры ----
 var Leisure = {
   data: function (s) { return s.leisure || { played: {}, won: {}, t: -1, now: [] }; },
@@ -769,8 +822,8 @@ var Leisure = {
   },
   giveUp: function (s) { if (s.mini && !s.mini.state.over) s.mini.state.over = 'lose'; }
 };
-var ENGINES = { dice: Dice };
-root.MiniLogic = { CFG: MINI_CFG, GAMES: GAMES, gameById: gameById, ENGINES: ENGINES, Dice: Dice, Leisure: Leisure, rnd: rnd };
+var ENGINES = { dice: Dice, morra: Morra };
+root.MiniLogic = { CFG: MINI_CFG, GAMES: GAMES, gameById: gameById, ENGINES: ENGINES, Dice: Dice, Morra: Morra, Leisure: Leisure, rnd: rnd };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script id="game-logic">
@@ -2413,7 +2466,7 @@ var ENDINGS = {
 };
 
 root.Game = {
-  armySize: armySize, minorOutcomes: minorOutcomes, EPILOGUES: EPILOGUES, VERSION: '1.11.0', LAST_TURN: LAST_TURN, STATS: STATS, ACTIONS: ACTIONS, HIST: HIST, RANDOM: RANDOM, ENDINGS: ENDINGS,
+  armySize: armySize, minorOutcomes: minorOutcomes, EPILOGUES: EPILOGUES, VERSION: '1.12.0', LAST_TURN: LAST_TURN, STATS: STATS, ACTIONS: ACTIONS, HIST: HIST, RANDOM: RANDOM, ENDINGS: ENDINGS,
   DIFFS: DIFFS, RULERS: RULERS, forecast: forecast, untilSiege: untilSiege,
   rewind: rewind, rewindsLeft: rewindsLeft, canRewind: canRewind, omen: omen, councilOpen: councilOpen,
   SPEEDS: SPEEDS, lastTurn: lastTurn, H: H, P: P, urbanChance: urbanChance, dateOf: function (s) { return dateLabel(s.t, s.speed); },
@@ -2839,6 +2892,8 @@ var Sound = (function () {
     crackle: function () { if (!live()) return; noise(0, 0.02 + Math.random() * 0.03, 0.03 + Math.random() * 0.03, 2500 + Math.random() * 2500); },
     distantDrum: function (v) { if (!live()) return; var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(90, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.35); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45); o.connect(g); g.connect(bus(c)); o.start(t); o.stop(t + 0.5); },
     dice:   function (k) { for (var i = 0; i < k * 2 + 1; i++) noise(0.08 + i * 0.09 + Math.random() * 0.05, 0.035, 0.14, 1500 + Math.random() * 1700); noise(0.7, 0.05, 0.12, 1100); },
+    tick:   function () { tone(740, 0, 0.06, 'triangle', 0.05); },
+    clap:   function () { noise(0, 0.05, 0.16, 1300); noise(0.02, 0.07, 0.08, 700); },
     coin:   function () { tone(1760, 0, 0.12, 'triangle', 0.05); tone(2349, 0.06, 0.18, 'triangle', 0.04); tone(2093, 0.13, 0.25, 'sine', 0.03); },
     page:   function () { noise(0, 0.18, 0.06, 3000); noise(0.12, 0.12, 0.04, 2200); },
     toll:   function () { bell(196, 0, 0.12); bell(196, 1.4, 0.07); },
@@ -4689,7 +4744,7 @@ function renderPopup() {
       tx('<div class="lh" style="margin-top:12px"><span>ПЛЕЕР</span></div><div class="tabs">','<div class="lh" style="margin-top:12px"><span>MUSIC PLAYER</span></div><div class="tabs">') + Object.keys(TRACKS).map(function (k) { return '<button class="tab ' + ((SETTINGS.track || 'auto') === k ? 'on' : '') + '" data-track="' + k + '">' + ((SETTINGS.track || 'auto') === k ? '▶ ' : '') + TRACKS[k] + '</button>'; }).join('') + '</div>' +
       '<div class="np"><button class="btn ghost" data-a="next-track">⏭ ' + tx('Следующая','Next') + '</button><span>' + tx('Сейчас играет: ','Now playing: ') + '<b id="nowPlaying">' + (Music.now() ? TRACKS[Music.now()] : '—') + '</b><br><small>' + tx('«Авто» меняет темы сама, выбранная тема играет по кругу.','"Auto" changes themes by itself; a chosen theme plays on repeat.') + '</small></span></div>' +
       '<div class="row" style="justify-content:flex-start"><button class="btn ghost" data-a="amb">' + (SETTINGS.ambience ? tx('🌊 Фоновые звуки событий: вкл','🌊 Ambient event sounds: on') : tx('🌊 Фоновые звуки событий: выкл','🌊 Ambient event sounds: off')) + '</button>' +
-      '<button class="btn ghost" data-a="anim">' + (SETTINGS.anim ? tx('✨ Анимации: вкл','✨ Animations: on') : tx('✨ Анимации: выкл','✨ Animations: off')) + '</button></div>' +
+      '<button class="btn ghost" data-a="anim">' + (SETTINGS.anim ? tx('✨ Анимации: вкл','✨ Animations: on') : tx('✨ Анимации: выкл','✨ Animations: off')) + '</button><button class="btn ghost" data-a="calm">' + calmLabel() + '</button></div>' +
       tx('<div class="lh" style="margin-top:12px"><span>ЦВЕТ ИГРЫ</span></div><div class="tabs">','<div class="lh" style="margin-top:12px"><span>COLOUR THEME</span></div><div class="tabs">') + Object.keys(COLORS).map(function (k) { return '<button class="tab sw-' + k + ' ' + ((SETTINGS.color || 'purple') === k ? 'on' : '') + '" data-color="' + k + '"><i class="sw"></i>' + COLORS[k] + '</button>'; }).join('') + '</div>' +
       tx('<div class="lh" style="margin-top:12px"><span>ФОН ИГРЫ</span></div><div class="tabs">','<div class="lh" style="margin-top:12px"><span>BACKGROUND</span></div><div class="tabs">') + Object.keys(BG_VARIANTS).map(function (k) { return '<button class="tab ' + ((SETTINGS.bg || 'auto') === k ? 'on' : '') + '" data-bg="' + k + '">' + BG_VARIANTS[k] + '</button>'; }).join('') + '</div>' +
       tx('<div class="row"><button class="btn" data-a="close-popup">Готово</button></div></div></div>','<div class="row"><button class="btn" data-a="close-popup">Done</button></div></div></div>');
@@ -4699,6 +4754,7 @@ function renderPopup() {
       tx('<p><b style="color:var(--gold2);font-weight:normal">«Последние годы Константинополя»</b> — пошаговая историческая стратегия.</p>','<p><b style="color:var(--gold2);font-weight:normal">The Last Years of Constantinople</b> is a turn-based historical strategy game.</p>') +
       tx('<p>© 2026 Craiden_x. Все права защищены.<br>Идея, геймдизайн и историческая редактура — Craiden_x.<br>Код, тексты и иллюстрации созданы с помощью ИИ.</p>','<p>© 2026 Craiden_x. All rights reserved.<br>Concept, game design and historical editing – Craiden_x.<br>Code, text and illustrations created with the assistance of AI.</p>') +
       tx('<div class="lh" style="margin-top:12px"><span>ЧТО НОВОГО</span></div><ul>','<div class="lh" style="margin-top:12px"><span>WHAT\'S NEW</span></div><ul>') +
+      tx('<li><b>1.12.0</b> — на досуге Константин играет в морру: три соперника, и у каждого своя привычка. В настройках появился спокойный темп.</li>','<li><b>1.12.0</b> – at leisure Constantine plays morra: three opponents, each with a habit of their own. A relaxed pace has been added to the settings.</li>') +
       tx('<li><b>1.11.0</b> — новый раздел «Активности»: дело Плифона теперь идёт по датам и не зависит от случая; на досуге можно сыграть в кости.</li>','<li><b>1.11.0</b> – new "Activities" section: Plethon\'s cause now follows set dates and no longer depends on chance; at leisure you can play dice.</li>') +
       tx('<li><b>1.10.0</b> — музыка на телефонах больше не хрипит и не пропадает; темы сменяют друг друга, в плеере есть кнопка «Следующая»; шкала громкости с шагом 10%; выбор размера текста на старте.</li>','<li><b>1.10.0</b> – music on phones no longer crackles or cuts out; themes now change by themselves, with a "Next" button in the player; volume scale in 10% steps; text size selection at the start.</li>') +
       tx('<li><b>1.9.0</b> — текст и игровое окно стали крупнее; в настройках можно выбрать размер текста и окна.</li>','<li><b>1.9.0</b> – larger text and game window; text and window size can be chosen in the settings.</li>') +
@@ -4802,7 +4858,16 @@ var ML = MiniLogic, actTab = null;
 PORTRAITS.foe_merchant = { mood: 'kind', hat: 'cap', beard: 'short', robe: '#7a4a24', capColor: '#8a2a2a', bg: 'lagoon', dress: 'fur', hair: '#5a3420', fw: 1.08, acc: 'chain' };
 PORTRAITS.foe_noble = { mood: 'proud', hat: 'tall', beard: 'pointed', robe: '#2e5a5a', capColor: '#7a2a4a', bg: 'silk', dress: 'pomegr', hair: '#2a1c18', nose: 'hook', fw: .95 };
 PORTRAITS.foe_monk = { mood: 'calm', hat: 'hood', beard: 'long', grey: true, robe: '#2a2430', bg: 'books', dress: 'monk', acc: 'book', fw: .94 };
+PORTRAITS.foe_soldier = { mood: 'fierce', hat: 'cap', beard: 'mustache', robe: '#6a2a2a', capColor: '#4a4a52', bg: 'camp', dress: 'mail', scar: true, skin: '#c08a62', hair: '#3a2418', acc: 'sword' };
+PORTRAITS.foe_mercenary = { mood: 'proud', hat: 'sallet', beard: 'short', robe: '#2a4a6a', bg: 'lagoon', dress: 'plate', hair: '#7a4a28', fw: .96 };
+PORTRAITS.foe_sailor = { mood: 'kind', hat: 'cap', beard: 'long', grey: true, robe: '#2a4a5a', capColor: '#2a5a6a', bg: 'lagoon', skin: '#b07a54', fw: 1.05 };
 var FOES = {
+  soldier: { pic: 'foe_soldier', name: tx('Солдат','Soldier'), about: tx('Горяч: терпеть не может проигрывать.','Hot-headed: cannot stand losing.'),
+    say: [tx('На стенах от скуки только морра и спасает.','On the walls, only morra saves us from boredom.'), tx('Ещё раз! Я почти угадал!','Again! I almost had it!'), tx('В карауле я обыграл всю башню.','On watch I beat the whole tower.')] },
+  mercenary: { pic: 'foe_mercenary', name: tx('Генуэзский наёмник','Genoese Mercenary'), about: tx('Изворотлив: уверен, что его не угадать.','Slippery: sure that no one can guess him.'),
+    say: [tx('В Генуе в это играют раньше, чем начинают ходить.','In Genoa we play this before we learn to walk.'), tx('Меня не прочесть, синьор император.','You cannot read me, signor Emperor.'), tx('Плата вперёд, удача потом.','Payment first, luck later.')] },
+  sailor: { pic: 'foe_sailor', name: tx('Старый моряк','Old Sailor'), about: tx('Наблюдателен: быстро замечает чужие привычки.','Observant: quick to notice the habits of others.'),
+    say: [tx('Море учит смотреть, государь, а не болтать.','The sea teaches one to watch, Sire, not to chatter.'), tx('Волна за волной, и каждая чуть выше.','Wave after wave, and each a little higher.'), tx('Вы это уже показывали. Я запомнил.','You have shown that before. I remember.')] },
   merchant: { pic: 'foe_merchant', name: tx('Купец','Merchant'), about: tx('Осторожен: берёт своё понемногу.','Cautious: takes his gains little by little.'),
     say: [tx('Малая прибыль — тоже прибыль, василевс.','A small profit is still a profit, my Emperor.'), tx('В порту и не такие ставки видали.','They have seen bolder wagers down at the harbour.'), tx('Считать я умею лучше, чем рисковать.','I am better at counting than at taking risks.')] },
   noble: { pic: 'foe_noble', name: tx('Вельможа','Nobleman'), about: tx('Азартен: бросает до последнего.','Reckless: keeps rolling to the last.'),
@@ -4810,7 +4875,10 @@ var FOES = {
   monk: { pic: 'foe_monk', name: tx('Учёный монах','Learned Monk'), about: tx('Расчётлив: меняет игру, когда вы близки к победе.','Calculating: changes his play when you are close to winning.'),
     say: [tx('Числа не лгут, государь. Лгут надежды.','Numbers do not lie, Sire. Hopes do.'), tx('Грех невелик, если играть без жадности.','It is a small sin, if one plays without greed.'), tx('Всё сущее есть число, учили древние.','All things are number, the ancients taught.')] }
 };
-var GAME_FOES = { dice: ['merchant', 'noble', 'monk'] };
+var GAME_FOES = { dice: ['merchant', 'noble', 'monk'], morra: ['soldier', 'mercenary', 'sailor'] };
+// Спокойный темп: пока игрок не выбрал сам, берётся из настроек системы
+function calmOn() { return SETTINGS.calm === undefined ? !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) : SETTINGS.calm; }
+function calmLabel() { return calmOn() ? tx('🐢 Спокойный темп: вкл','🐢 Relaxed pace: on') : tx('🐢 Спокойный темп: выкл','🐢 Relaxed pace: off'); }
 var foePick = {};
 function questReady() { return S && G.QUEST.some(function (q) { return G.questState(S, q.id) === 'open'; }); }
 function actsBtnLabel() { return tx('🎭 Активности','🎭 Activities') + (questReady() ? ' <span class="star">★</span>' : ''); }
@@ -4872,7 +4940,7 @@ function openMini(m, fun) {
   miniEl = document.createElement('div'); miniEl.id = 'mini';
   miniEl.innerHTML = kiot('<div class="overlay"><div class="modal minig"><div class="mbar"><button class="icon-btn" data-m="help" aria-label="' + tx('Правила','Rules') + '">?</button><div class="mt"><h2>' + ML.gameById(m.id).name + '</h2><small>' + (fun ? tx('В удовольствие','For pleasure') : tx('Ставка: ','Stake: ') + m.stake + ' 💰') + '</small></div><button class="icon-btn" data-m="exit" aria-label="' + tx('Выйти','Leave') + '">✕</button></div><div class="mfield"></div><div class="mcover" hidden></div></div></div>');
   document.body.appendChild(miniEl); app.inert = true; document.body.classList.add('mini-on');
-  miniEl.addEventListener('click', miniClick); document.addEventListener('keydown', miniKey);
+  miniEl.addEventListener('click', miniClick); document.addEventListener('keydown', miniKey); document.addEventListener('visibilitychange', miniHide);
   miniGame = MINI_UI[m.id]({ m: m, fun: fun, field: miniEl.querySelector('.mfield'), save: function () { if (!fun) save(); }, onEnd: function () { miniResult(); } });
   miniGame.fun = fun; miniGame.m = m;
   if (m.state.over) miniResult();
@@ -4881,7 +4949,7 @@ function openMini(m, fun) {
 function closeMini() {
   if (!miniEl) return;
   miniClearTimers(); if (miniGame) miniGame.destroy();
-  document.removeEventListener('keydown', miniKey); miniEl.parentNode.removeChild(miniEl);
+  document.removeEventListener('keydown', miniKey); document.removeEventListener('visibilitychange', miniHide); miniEl.parentNode.removeChild(miniEl);
   miniEl = miniGame = miniBack = null; app.inert = false; document.body.classList.remove('mini-on');
   render(); checkAchievements();
 }
@@ -4892,7 +4960,7 @@ function miniCover(html) {
 }
 function miniRules() {
   miniGame.pause(); miniBack = 'play';
-  miniCover('<ol class="mrules">' + miniGame.rules().map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ol><div class="row"><button class="btn" data-m="play">' + tx('К игре','To the game') + '</button></div>');
+  miniCover('<ol class="mrules">' + miniGame.rules().map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ol><div class="row"><button class="btn" data-m="play">' + tx('К игре','To the game') + '</button>' + (miniGame.timed ? '<button class="btn ghost" data-m="calm">' + calmLabel() + '</button>' : '') + '</div>' + (miniGame.timed ? '<p class="hint center">' + tx('Спокойный темп даёт на раздумье 6 секунд вместо 3.','The relaxed pace gives you 6 seconds to think instead of 3.') + '</p>' : ''));
 }
 function miniExit() {
   if (miniGame.m.state.over) return;
@@ -4923,12 +4991,18 @@ function miniClick(e) {
   if (b && b.getAttribute('aria-disabled') === 'true') return;
   if (!a) { if (!e.target.closest('.mcover')) miniGame.tap(b); return; }
   if (a === 'help') { Sound.page(); miniRules(); }
+  else if (a === 'calm') { SETTINGS.calm = !calmOn(); saveSettings(); Sound.click(); b.textContent = calmLabel(); }
   else if (a === 'exit') miniExit();
   else if (a === 'play') { Sound.click(); miniBack = null; miniCover(''); miniGame.start(); }
   else if (a === 'giveup') { ML.Leisure.giveUp(S); miniSettle('lost'); }
   else if (a === 'again') { var m = miniGame.m; closeMini(); playFun(m.id, m.opp); }
   else if (a === 'close') { Sound.click(); closeMini(); }
   else miniSettle(a);
+}
+function miniHide() {   // свёрнутая вкладка не должна проигрывать раунды за игрока
+  if (!document.hidden || !miniGame || !miniGame.timed || miniBack || miniGame.m.state.over) return;
+  miniGame.pause(); miniBack = 'play';
+  miniCover('<div class="center"><p>' + tx('Партия на паузе.','The game is paused.') + '</p><div class="row"><button class="btn" data-m="play">' + tx('Продолжить игру','Keep playing') + '</button></div></div>');
 }
 function miniKey(e) {
   if (e.key === 'Escape') { e.preventDefault(); if (miniBack === 'play') { miniBack = null; miniCover(''); miniGame.start(); } else miniExit(); return; }
@@ -5038,6 +5112,99 @@ var MINI_UI = {
   }
 };
 
+// ---- Морра ----
+function handSvg(n, skin, sleeve, flip) {
+  // Пальцы по порядку: указательный, средний, безымянный, мизинец; пятым раскрывается большой
+  var F = [[27, 44, -7], [42, 50, -2], [57, 46, 3], [71, 37, 9]], dk = '#3a1c14', h = '<svg viewBox="-16 0 142 150" aria-hidden="true"><g' + (flip ? ' transform="translate(110 0) scale(-1 1)"' : '') + ' stroke="' + dk + '" stroke-width="2" stroke-linejoin="round">';
+  var thumb = n === 5 ? '<rect x="-7" y="-44" width="15" height="50" rx="7.500" transform="translate(24 92) rotate(-52)" fill="' + skin + '"/><path d="M-3 -38 q3.500 -4 7 0" transform="translate(24 92) rotate(-52)" fill="none" opacity=".5"/>' : '';
+  h += thumb + F.map(function (f, i) {
+    var up = n > i, len = up ? f[1] + 14 : 22;
+    return '<g transform="translate(' + f[0] + ' 72) rotate(' + (up ? f[2] : 0) + ')"><rect x="-7" y="' + -len + '" width="14" height="' + (len + 12) + '" rx="7" fill="' + skin + '"/>' + (up ? '<path d="M-3.500 ' + (5 - len) + ' q3.500 -4 7 0 M-4 ' + -len * .5 + ' h8" fill="none" stroke-width="1.300" opacity=".5"/>' : '<path d="M-4 -12 h8" fill="none" stroke-width="1.300" opacity=".5"/>') + '</g>';
+  }).join('');
+  h += '<path d="M19 70 Q49 60 79 68 Q83 94 74 114 L30 114 Q15 94 19 70Z" fill="' + skin + '"/>';
+  if (n !== 5) h += '<rect x="-7" y="-36" width="14" height="42" rx="7" transform="translate(23 96) rotate(56)" fill="' + skin + '"/>';
+  h += '<path d="M24 112 H80 L88 148 H16Z" fill="' + sleeve + '"/><path d="M23 114 H81 L83 123 H21Z" fill="#d8b45a"/>' + [30, 41, 52, 63, 74].map(function (x, i) { return '<circle cx="' + x + '" cy="118.500" r="2.400" fill="' + (i % 2 ? '#2a6a9a' : '#a02424') + '" stroke="none"/>'; }).join('');
+  return h + '</g></svg>';
+}
+MINI_UI.morra = function (ctx) {
+  var st = ctx.m.state, M = ML.Morra, C = ML.CFG.morra, foe = FOES[ctx.m.opp], f = ctx.field, mode = 'idle', pick = null, live = false, skip = null, until = 0, span = 0, sayAt = 0;
+  var con = !S || S.flags.constantine, meP = con ? 'const11' : 'john8', meN = con ? tx('Константин XI','Constantine XI') : tx('Иоанн VIII','John VIII');
+  var side = function (k, pic, name) { return '<div class="dp on" data-side="' + k + '">' + portrait(PORTRAITS[pic], 54) + '<div class="dn"><span>' + name + '</span><b></b></div></div>'; };
+  var five = function (attr) { return [1, 2, 3, 4, 5].map(function (n) { return '<button class="btn" ' + attr + '="' + n + '"></button>'; }).join(''); };
+  f.innerHTML = '<div class="dps">' + side('me', meP, meN) + side('foe', foe.pic, foe.name) + '</div>' +
+    '<div class="mtop"><div class="mhands"><div data-hand="me"></div><div class="msum"><b></b></div><div data-hand="foe"></div></div><div class="mtape"></div></div><p class="dmsg" aria-live="polite"></p><p class="dsay"></p>' +
+    '<div class="mtime"><i></i></div><div class="mpick"><span>' + tx('Ваши пальцы','Your fingers') + '</span><div data-row="f">' + five('data-fing') + '</div><span>' + tx('Сумма обеих рук','Sum of both hands') + '</span><div data-row="s">' + five('data-sum') + '</div></div>' +
+    '<p class="hint center dkeys">' + tx('Клавиши: сначала 1–5 — свои пальцы, затем 1–5 — сколько ждёте от соперника','Keys: first 1–5 for your own fingers, then 1–5 for how many you expect from your opponent') + '</p>';
+  var q = function (s) { return f.querySelector(s); }, msg = q('.dmsg'), say = q('.dsay'), bar = q('.mtime i');
+  function hands(a, b) { q('[data-hand="me"]').innerHTML = handSvg(a, '#d9a57c', PORTRAITS[meP].robe) + '<b>' + (a || '') + '</b>'; q('[data-hand="foe"]').innerHTML = handSvg(b, '#c08a62', PORTRAITS[foe.pic].robe, true) + '<b>' + (b || '') + '</b>'; }
+  function text(t, cls) { msg.textContent = t; msg.className = 'dmsg' + (cls ? ' ' + cls : ''); }
+  function score() {
+    ['me', 'foe'].forEach(function (k) { var o = ''; for (var i = 0; i < C.target; i++) o += i < st[k] ? '●' : '○'; q('[data-side="' + k + '"] b').textContent = o + ' ' + st[k]; });
+    var row = function (k, x, name) {
+      var h = '<div class="tl">' + name + '</div>';
+      for (var i = 0; i < C.tape; i++) { var r = st.log[i]; h += r ? '<div class="tc' + (r.w === k ? ' w' : '') + (i === st.log.length - 1 ? ' l' : '') + '"><b>' + r[x] + '</b><small>' + (r['s' + x] || '—') + '</small>' + (r.w === k ? '<i>✓</i>' : '') + '</div>' : '<div class="tc"></div>'; }
+      return h;
+    };
+    q('.mtape').innerHTML = '<small class="tt">' + tx('Последние раунды: пальцы','Recent rounds: fingers') + '<span>' + tx(' и названная сумма',' and the sum called') + '</span></small>' + row('me', 'a', tx('Вы','You')) + row('foe', 'b', foe.name);
+  }
+  function buttons() {
+    [].forEach.call(f.querySelectorAll('[data-fing]'), function (b) { var n = +b.getAttribute('data-fing'); b.textContent = n; b.setAttribute('aria-pressed', pick === n); b.classList.toggle('on', pick === n); b.setAttribute('aria-disabled', mode !== 'pick'); });
+    [].forEach.call(f.querySelectorAll('[data-sum]'), function (b) { var n = +b.getAttribute('data-sum'); b.innerHTML = pick ? pick + n + '<small>' + pick + ' + ' + n + '</small>' : '?<small>&nbsp;</small>'; b.setAttribute('aria-disabled', mode !== 'pick' || !pick); });
+  }
+  function count(n) {
+    mode = 'count'; pick = null; hands(0, 0); buttons(); q('.msum b').textContent = n; text(tx('Приготовьтесь…','Get ready…')); Sound.tick();
+    miniLater(function () { n > 1 ? count(n - 1) : round(); }, 600);
+  }
+  function round() {
+    mode = 'pick'; pick = null; skip = null; hands(0, 0); buttons(); q('.msum b').textContent = '?'; text(tx('Покажите пальцы и назовите сумму!','Show your fingers and call the sum!'));
+    span = calmOn() ? C.secondsCalm : C.seconds; until = performance.now() + span * 1000; clock();
+  }
+  function clock() {
+    var left = until - performance.now(); bar.style.width = Math.max(0, left / span / 10) + '%'; bar.classList.toggle('hot', left < 1000);
+    if (left <= 0) { act(null); return; }
+    miniLater(clock, 50);
+  }
+  function act(sum) {
+    if (mode !== 'pick') return;
+    miniClearTimers(); var r = M.play(st, pick, sum); ctx.save(); mode = 'show'; buttons(); bar.style.width = '0';
+    if (!SETTINGS.anim) { reveal(r); return; }
+    var hs = q('.mhands'); hs.classList.add('pump'); text('…');
+    miniLater(function () { hs.classList.remove('pump'); reveal(r); }, 380);
+  }
+  function reveal(r) {
+    Sound.clap(); hands(r.a, r.b); q('.msum b').textContent = r.a + r.b; score();
+    var t = r.late ? tx('Вы не успели назвать сумму. ','You did not call a sum in time. ') : '';
+    if (r.w === 'me') { text(tx('Вы угадали! Очко ваше.','You guessed it! The point is yours.'), 'good'); miniLater(Sound.select, 150); }
+    else if (r.w === 'foe') { text(t + foe.name + tx(' угадал: ',' guessed it: ') + r.sb + '.', 'bad'); miniLater(Sound.unselect, 150); }
+    else text(t + (r.both ? tx('Угадали оба: очков нет.','Both guessed it: no points.') : tx('Никто не угадал. Соперник назвал: ','No one guessed it. Your opponent called: ') + r.sb + '.'));
+    if (st.rounds - sayAt >= 3 && !st.over) { sayAt = st.rounds; say.textContent = tx('«','"') + foe.say[Math.floor(st.rounds / 3) % foe.say.length] + tx('»','"'); }
+    skip = st.over ? ctx.onEnd : round; miniLater(skip, 1500);
+  }
+  hands(0, 0); score(); buttons();
+  return {
+    timed: true,
+    rules: function () { return [
+      tx('Оба одновременно показывают от одного до пяти пальцев и называют сумму обеих рук.','Both players show one to five fingers at the same time and call the sum of both hands.'),
+      tx('Сначала выберите свои пальцы, потом сумму. Время ограничено: не успели — значит, не угадали.','First choose your fingers, then the sum. Time is limited: too late counts as a wrong guess.'),
+      tx('Угадал только один — ему очко. Угадали оба или никто — очков нет. Побеждает первый, кто наберёт три.','If only one player guesses right, they score a point. If both or neither do, nobody scores. First to three wins.'),
+      tx('Следите за лентой раундов: у каждого соперника есть привычка. И сами не показывайте одно и то же, вас тоже читают.','Watch the record of rounds: every opponent has a habit. And do not keep showing the same number yourself, for they read you too.')]; },
+    start: function () { live = true; score(); say.textContent = say.textContent || foe.about; count(3); },
+    pause: function () { live = false; mode = 'idle'; miniClearTimers(); q('.mhands').classList.remove('pump'); if (st.over) miniLater(ctx.onEnd, 0); },
+    destroy: function () { live = false; mode = 'idle'; },
+    tap: function (b) {
+      if (b && b.hasAttribute('data-fing')) { if (mode === 'pick') { pick = +b.getAttribute('data-fing'); Sound.click(); buttons(); } return; }
+      if (b && b.hasAttribute('data-sum')) { if (pick) act(pick + +b.getAttribute('data-sum')); return; }
+      if (mode === 'show' && skip) { var go = skip; skip = null; miniClearTimers(); go(); }   // нажатие по столу — сразу дальше
+    },
+    key: function (e) {
+      if (mode !== 'pick' || e.repeat) return;
+      if (/^[1-5]$/.test(e.key)) { e.preventDefault(); if (pick) act(pick + +e.key); else { pick = +e.key; Sound.click(); buttons(); } }
+      else if (e.key === 'Backspace') { e.preventDefault(); pick = null; buttons(); }
+    },
+    summary: function () { return tx('Счёт: ','Score: ') + st.me + ' : ' + st.foe + '.'; }
+  };
+};
+
 // ---------- Обработка нажатий ----------
 app.addEventListener('change', function (e) { if (e.target.id === 'shuffle') pendingShuffle = e.target.checked; });
 app.addEventListener('toggle', function (e) {
@@ -5103,6 +5270,7 @@ app.addEventListener('click', function (e) {
     case 'music': SETTINGS.music = !SETTINGS.music; saveSettings(); break;
     case 'muteall': var anyOn = Sound.isOn() || SETTINGS.music; if (Sound.isOn() === anyOn) Sound.toggle(); SETTINGS.music = !anyOn; if (!anyOn && !Sound.isOn()) Sound.toggle(); saveSettings(); break;
     case 'amb': SETTINGS.ambience = !SETTINGS.ambience; saveSettings(); break;
+    case 'calm': SETTINGS.calm = !calmOn(); saveSettings(); break;
     case 'anim': SETTINGS.anim = !SETTINGS.anim; saveSettings(); break;
     case 'vol-up': setVolume(Math.round(SETTINGS.volume * 10) + 1); break;
     case 'vol-down': setVolume(Math.round(SETTINGS.volume * 10) - 1); break;

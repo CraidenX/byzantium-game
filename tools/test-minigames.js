@@ -25,11 +25,27 @@ for (const opp in M.CFG.dice.foes) {
 // Партия после сохранения идёт так же
 { const a = D.start(5, 'noble'), b = JSON.parse(JSON.stringify(a)); for (let i = 0; i < 30 && !a.over; i++) { D.roll(a, 2); const c = JSON.parse(JSON.stringify(b)); D.roll(c, 2); Object.assign(b, c); assert.deepStrictEqual(a, b); } ok('перезагрузка не меняет броски'); }
 
+// Морра
+{
+  const R = M.Morra, copy = x => JSON.parse(JSON.stringify(x)), seen = { me: 0, foe: 0, both: 0, none: 0 }, five = () => 1 + Math.floor(Math.random() * 5);
+  for (const opp in M.CFG.morra.foes) for (let i = 0; i < 4000; i++) {
+    const st = R.start(i * 31 + 7, opp); for (let k = 0; k < i % 9 && !st.over; k++) R.play(st, five(), 6); if (st.over) continue;
+    const foe = R.foePick(copy(st)), a = five(), g = five(), n = copy(st), r = R.play(n, a, a + g), t = a + foe.fingers;
+    assert(r.b === foe.fingers && r.sb === foe.sum, 'выбор соперника зависит от хода игрока'); assert(foe.sum > foe.fingers && foe.sum <= foe.fingers + 5);
+    const me = a + g === t, he = foe.sum === t; assert.strictEqual(n.me - st.me, +(me && !he)); assert.strictEqual(n.foe - st.foe, +(he && !me)); seen[me ? he ? 'both' : 'me' : he ? 'foe' : 'none']++;
+    const l = copy(st), x = R.play(l, null, null); assert(x.late && x.a >= 1 && x.a <= 5 && l.me === st.me); assert(R.play(copy(st), 4, null).a === 4); assert(n.log.length <= 6);
+  }
+  assert(Object.values(seen).every(Boolean)); ok('четыре исхода раунда, опоздание, соперник не видит выбор игрока');
+  const guess = { soldier: l => l.w === 'me' ? 5 : five(), mercenary: l => { let g; do g = five(); while (g === l.b); return g; }, sailor: l => l.b % 5 + 1 };
+  const rate = (opp, smart, fixed) => { let w = 0; const N = 12000; for (let i = 0; i < N; i++) { const st = R.start(i * 7919 + 1, opp); while (!st.over) { const l = st.log[st.log.length - 1], a = fixed || five(); R.play(st, a, a + (smart && l ? guess[opp](l) : five())); } if (st.over === 'win') w++; } return w / N; };
+  for (const opp in guess) { const a = rate(opp), b = rate(opp, true), c = rate(opp, false, 3); console.log('  ', opp, 'наугад', (a * 100).toFixed(0) + '%, поняв привычку', (b * 100).toFixed(0) + '%, всегда показывая 3:', (c * 100).toFixed(0) + '%'); assert(a > 0.46 && a < 0.54 && b > 0.6 && b < 0.75 && c < 0.45); }
+}
+
 // Лимиты и награды
 const quiet = (sp, seed) => { const s = G.newGame(seed || 1, 'reality', false, sp || 'half'); s.queue = []; s.phase = 'actions'; return s; };
 {
   const g2 = M.gameById('zatrikion'); g2.ready = true; M.ENGINES.zatrikion = D; const g3 = M.gameById('hunt'); g3.ready = true; M.ENGINES.hunt = D;
-  const s = quiet(), g0 = s.gold, u0 = s.unity; assert.strictEqual(L.why(s, 'dice', G), null); assert.strictEqual(L.why(s, 'morra', G), 'none');
+  const s = quiet(), g0 = s.gold, u0 = s.unity; assert.strictEqual(L.why(s, 'dice', G), null); assert.strictEqual(L.why(s, 'morra', G), 'none', 'морра только для Константина');
   assert(L.start(s, 'dice', 'merchant', G)); assert.strictEqual(s.gold, g0 - 4); assert.strictEqual(L.why(s, 'zatrikion', G), 'busy');
   const t = s.t; G.endTurn(s); assert.strictEqual(s.t, t, 'ход нельзя закончить во время партии');
   assert.strictEqual(L.finish(s, 'gold', G), null); s.mini.state.over = 'win'; L.finish(s, 'gold', G); assert(s.gold === g0 + 4 && s.unity === u0 && s.mini === null);
@@ -58,4 +74,5 @@ for (const sp of ['half', 'season', 'chronicle']) {
 }
 { const s = quiet(); s.t = 2; const g = s.gold; G.startQuest(s, 'plethon'); G.leaveQuest(s); assert(s.phase === 'actions' && G.questState(s, 'plethon') === 'open'); G.startQuest(s, 'plethon'); G.resolveEvent(s, 2); assert.strictEqual(G.questState(s, 'plethon'), 'refused'); assert.strictEqual(G.questState(s, 'plethon2'), 'late');
   const z = quiet(); z.t = 10; z.used = { plethon: true, plethon2: true }; z.flags.pl1 = z.flags.pl2 = true; G.startQuest(z, 'plethon3'); G.resolveEvent(z, 1); assert.strictEqual(G.questState(z, 'plethon3'), 'wait'); z.t = 11; assert.strictEqual(G.questState(z, 'plethon3'), 'open'); z.t = 17; assert.strictEqual(G.questState(z, 'plethon3'), 'late'); ok('можно отложить, отказаться и опоздать'); }
+{ const s = quiet(); s.flags.constantine = true; assert.strictEqual(L.why(s, 'dice', G), 'none'); assert(L.start(s, 'morra', 'sailor', G)); assert(s.mini.state.log); L.giveUp(s); L.finish(s, 'lost', G); assert.strictEqual(L.why(s, 'morra', G), 'same'); ok('Константину доступна морра, кости закрыты'); }
 console.log('Все проверки пройдены');
