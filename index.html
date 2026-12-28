@@ -669,6 +669,7 @@ body[data-ws="full"] .wrap.out{max-width:none}
 .tvside .dmsg{min-height:3em;display:flex;align-items:center;justify-content:center}
 .tvm{animation:tvm .38s ease-out}@keyframes tvm{from{transform:translate(var(--dx),var(--dy))}}
 .tvroll{animation:tvroll .4s ease-out}@keyframes tvroll{from{transform:translateY(-30px);opacity:0}}
+.zt .tvboard{max-width:min(100%,62vh)}.tvboard,.hfield canvas{-webkit-tap-highlight-color:transparent}.ztc{font-size:13px;text-anchor:middle;fill:#d8b45a}.ztn{font-size:28px;text-anchor:middle;fill:#fff0c0}
 @media (max-width:600px){.tvgrid{grid-template-columns:minmax(0,1fr);gap:7px}.tvside .dps{grid-template-columns:1fr 1fr}.tvboard{grid-column:1;grid-row:auto;max-width:none}.tvside .dsay{display:none}.tvside .dmsg{min-height:2.7em}.tvgrid .dn b{font-size:calc(15px*var(--fs))}}
 .hbars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:8px}.hb small{display:block;color:var(--muted);font-size:calc(13px*var(--fs));white-space:nowrap}.hb b{font-weight:normal;color:var(--gold2);font-size:calc(16px*var(--fs))}.hb .dbar i{transition:none}.hb.bad b{color:var(--bad)}.hb.bad .dbar i{background:var(--bad)}
 .hfield{position:relative;border:2px solid var(--gold);border-radius:10px;overflow:hidden;background:#241710}.hfield canvas{display:block;width:100%;touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -677,12 +678,12 @@ body[data-ws="full"] .wrap.out{max-width:none}
 .foe img{flex:none;border-radius:7px}
 @media (max-width:600px){.hb small{white-space:normal;line-height:1.15}}
 @media (max-height:480px){#mini .minig{padding-top:2px;padding-bottom:4px}.minig .hplay:not(.hs) .hbtns,.minig .hbars+.hfield~.dkeys{display:none}.minig .mfield{margin-top:2px;position:relative}.minig .mfield:has(.hbars){margin-top:-6px}
-.minig .hbars{position:absolute;z-index:1;left:10px;right:10px;top:4px;margin:0;pointer-events:none;padding:2px 8px;border-radius:8px;background:rgba(18,10,24,.62)}.minig .hcount{top:24%}.minig .mt small,.minig .mico{display:none}.minig .hs{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.minig .hs .hbtns .btn{height:90px;padding:8px 14px}.minig .hs .hbars{right:168px}.minig .thead span,.minig .tsign u{display:none}.minig .tsign svg{width:32px;height:32px}.minig .tsigns{gap:1px}.minig .tpath{padding:4px 6px}.minig .tpath>b{margin-bottom:1px}.minig .mbar .icon-btn{height:40px}}
+.minig .hbars{position:absolute;z-index:1;left:10px;right:10px;top:4px;margin:0;pointer-events:none;padding:2px 8px;border-radius:8px;background:rgba(18,10,24,.62)}.minig .hcount{top:24%}.minig .mt small,.minig .mico{display:none}.minig .hs{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.minig .hs .hbtns .btn{height:90px;padding:8px 14px}.minig .hs .hbars{right:168px}.minig .po .hbars{right:128px;left:62px}.minig .mfield:has(.po,.zt){margin-top:-44px}.minig:has(.mfield:not([hidden]) .po) h2,.minig:has(.mfield:not([hidden]) .zt) h2{visibility:hidden}.minig .mbar .icon-btn{position:relative;z-index:2}.minig .po .hbtns{align-self:end}.minig .zt{grid-template-columns:minmax(150px,.7fr) minmax(0,1fr);align-items:start;gap:0 14px}.minig .zt .tvside{padding-top:46px}.minig .zt .tvboard{max-width:min(100%,59vh)}.minig .zt .dkeys,.minig .zt .dsay{display:none}.minig .zt .dps{gap:4px}.minig .zt .dp{padding:3px 6px;gap:6px}.minig .zt .dp svg,.minig .zt .dp img{width:30px;height:auto}.minig .zt .dn small{display:none}.minig .zt .dn span,.minig .zt .dn b,.minig .zt .dmsg{font-size:calc(13px*var(--fs));line-height:1.15}.minig .zt .dmsg{margin:3px 0 0;min-height:0}.minig .po .hbtns{grid-template-columns:1fr;gap:6px;margin:0;width:110px}.minig .po .hbtns .btn{height:auto;min-height:48px;padding:4px 6px}.minig .thead span,.minig .tsign u{display:none}.minig .tsign svg{width:32px;height:32px}.minig .tsigns{gap:1px}.minig .tpath{padding:4px 6px}.minig .tpath>b{margin-bottom:1px}.minig .mbar .icon-btn{height:40px}}
 .thead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 8px;color:var(--muted)}.thead b{font-weight:normal;color:var(--gold2)}
 .tpaths{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tpath{display:block;text-align:left;padding:10px;border:1px solid rgba(216,180,90,.45);border-radius:11px;background:linear-gradient(180deg,rgba(60,74,44,.55),rgba(60,42,26,.7));color:var(--text)}.tpath:hover{border-color:var(--gold2)}.tpath>b{display:block;font-weight:normal;color:var(--gold2);margin-bottom:7px;text-align:center}
 .tsigns{display:grid;gap:7px}.tsign{display:flex;gap:9px;align-items:center;border:1px solid transparent;border-radius:9px;padding:3px}.tsign svg{flex:none}.tsign small{font-size:calc(13.5px*var(--fs));line-height:1.2;color:var(--muted)}.tsign em{display:block;font-style:normal;color:var(--text)}.tsign u{display:block;text-decoration:none;color:var(--muted)}.tsign.fr{border-color:var(--good);background:rgba(80,160,90,.18)}.tsign.fr u{color:var(--good)}.tsign.ol{border-style:dashed;border-color:var(--line)}
 .tpath.ok{border-color:var(--good);box-shadow:0 0 0 2px var(--good) inset}.tpath.no{border-color:var(--bad);box-shadow:0 0 0 2px var(--bad) inset}.tpath.dim{opacity:.65}.htrail .row{margin-top:6px}
-.hbtns .wide{grid-column:1/-1}.mico img{border-radius:14px;border:2px solid var(--gold)}.hs canvas{cursor:none}
+.hbtns .wide{grid-column:1/-1}.mico img{border-radius:14px;border:2px solid var(--gold)}.hs canvas{cursor:none}.po canvas{cursor:crosshair}.po .hbtns{grid-template-columns:repeat(3,1fr)}.po .btn.off{opacity:.55}.po .dbar{margin-top:5px}
 @media (max-width:600px){.tpaths{grid-template-columns:1fr;gap:7px}.tpath{padding:6px 7px}.tpath>b{margin-bottom:3px}.tsigns{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.tsign{flex-direction:column;gap:3px;text-align:center;padding:2px;justify-content:flex-start}.tsign svg{width:38px;height:38px}.tsign small{font-size:calc(12px*var(--fs));line-height:1.12;overflow-wrap:anywhere}.htrail .dmsg{margin:4px 0 0;min-height:0}.tsign u{display:none}.thead{margin-bottom:5px;gap:0 10px}.thead span{font-size:calc(14px*var(--fs))}.htrail .row{margin-top:3px}.hs .hbars{grid-template-columns:auto auto auto;justify-content:space-between;gap:4px}.hs .hb small{font-size:calc(12px*var(--fs))}.hs .hb b{font-size:calc(14px*var(--fs))}.hs .hb small{white-space:nowrap}}
 @media (pointer:coarse){.dkeys{display:none}}
 @media (max-width:600px){.foes{grid-template-columns:1fr}.dbtns{grid-template-columns:repeat(3,1fr);gap:7px}.dbtns .dtake{grid-column:1/-1;order:-1;min-height:48px}.dp{gap:7px;padding:6px}.dp svg{width:40px;height:auto}.dn b{font-size:calc(16px*var(--fs))}.gh{flex-wrap:wrap}.gh>div{flex:1 0 calc(100% - 60px)}.gl{margin-left:56px}.dtable{max-width:none}.qline li{flex-wrap:wrap}.qline li .btn{margin-left:48px}.qhead{align-items:flex-start}}
@@ -731,15 +732,24 @@ var MINI_CFG = {
     width: { log: 26, stream: 66, branch: 34 }, clear: { log: 20, stream: 5 },
     // need — сколько нужно попаданий, run — скорость на поляне, mid/rx/ry — середина и размер цели
     beasts: { hare: { close: 2.8, hurt: 15, need: 1, run: 95, mid: 15, rx: 21, ry: 15 }, deer: { close: 2.35, hurt: 15, need: 2, run: 100, mid: 46, rx: 31, ry: 24 }, boar: { close: 2.6, hurt: 25, need: 2, run: 88, mid: 27, rx: 33, ry: 20 } },
-    shot: { arrows: 3, w: 370, sway: 8, flyNear: 0.4, flyFar: 0.8, nearScale: 1.15, farScale: 0.85, farRun: 0.75 } }
+    shot: { arrows: 3, w: 370, sway: 8, flyNear: 0.4, flyFar: 0.8, nearScale: 1.15, farScale: 0.85, farRun: 0.75 } },
+  // rounds — ходов каждой стороны до подсчёта; value — цена фигур: пешка, слон, ферзь, конь, ладья, король
+  zatrikion: { rounds: 30, value: [0, 1, 2, 2, 3, 5, 0], nodes: 30000, foes: {
+    page: { depth: 1, quiet: 0, noise: 90 }, envoy: { depth: 2, quiet: 2, noise: 25 }, astrologer: { depth: 3, quiet: 4, noise: 0 }
+  } },
+  // Скорости в единицах поля (100×60) за секунду; turn — поворот стоя и на полном скаку; err — разброс броска
+  polo: { time: 120, target: 3, pause: 2, calm: 0.7, goal: 12, speed: 17, accel: 22, brake: 30, turn: [5, 2.3], carry: 0.92, body: 3.2, reach: 2.5, drag: 0.42, shot: 46, pass: 32, sector: 1.3,
+    dash: 1.35, dashTime: 0.9, dashCost: 30, rest: 9, slow: 0.5, lockSelf: 0.5, lockHit: 0.5, err: [0.1, 0.022],
+    mates: { react: 0.6, err: 1.8, range: 24, pass: 0.5, dash: 0.1 },
+    foes: { youths: { react: 1, err: 2.4, range: 28, pass: 0.2, dash: 0.05 }, guards: { react: 0.45, err: 1.1, range: 23, pass: 0.45, dash: 0.2 }, stratioti: { react: 0.25, err: 0.65, range: 22, pass: 0.6, dash: 0.4 } } }
 };
 var GAMES = [
   { id: 'dice',      who: 'john',        icon: '🎲', ready: true, name: tx('Кости','Dice'), desc: tx('Бросайте, копите очки и вовремя остановитесь: единица сжигает всё, что набрано за ход.','Roll, build up points and stop in time: a one burns everything gathered this turn.') },
-  { id: 'zatrikion', who: 'john',        icon: '♞', name: tx('Затрикион','Zatrikion'), desc: tx('Шахматы на круглой доске.','Chess on a round board.') },
+  { id: 'zatrikion', who: 'john',        icon: '♞', ready: true, name: tx('Затрикион','Zatrikion'), desc: tx('Шахматы на круглой доске.','Chess on a round board.') },
   { id: 'hunt',      who: 'john',        icon: '🏹', ready: true, noStake: true, name: tx('Охота','The Hunt'), desc: tx('Найти след, догнать зверя и не промахнуться.','Find the trail, run down the quarry and do not miss.') },
   { id: 'morra',     who: 'constantine', icon: '✋', ready: true, name: tx('Морра','Morra'), desc: tx('Угадать сумму пальцев и разгадать соперника.','Guess the sum of fingers and read your opponent.') },
   { id: 'tavli',     who: 'constantine', icon: '⚪', ready: true, name: tx('Тавла','Tavli'), desc: tx('Провести свои шашки через всю доску первым.','Be first to bring your pieces across the board.') },
-  { id: 'polo',      who: 'constantine', icon: '🐎', name: tx('Цыканион','Tzykanion'), desc: tx('Придворная конная игра с мячом.','The court ball game on horseback.') }
+  { id: 'polo',      who: 'constantine', icon: '🐎', ready: true, noStake: true, name: tx('Цыканион','Tzykanion'), desc: tx('Придворная конная игра с мячом.','The court ball game on horseback.') }
 ];
 function gameById(id) { return GAMES.filter(function (g) { return g.id === id; })[0]; }
 
@@ -993,6 +1003,223 @@ var Hunt = {
   }
 };
 
+// ---- Затрикион: 4 кольца по 16 клеток, клетка = кольцо × 16 + сектор. Свои фигуры со знаком «+», чужие «−» ----
+// 1 пешка, 2 слон, 3 ферзь, 4 конь, 5 ладья, 6 король
+var Zat = {
+  start: function (seed, opp) {
+    var st = { seed: seed >>> 0, opp: opp, b: Zat.setup(), turn: 'me', ply: 0, last: null, seen: {}, end: null, over: null };
+    st.turn = rnd(st) < 0.5 ? 'me' : 'foe'; st.first = st.turn; st.seen[Zat.key(st)] = 1; return st;
+  },
+  setup: function () {
+    var b = [], r, i, back = [[6, 3], [2, 2], [4, 4], [5, 5]]; for (i = 0; i < 64; i++) b.push(0);
+    for (r = 0; r < 4; r++) { for (i = 0; i < 2; i++) { b[r * 16 + i] = back[r][i]; b[r * 16 + 8 + i] = -back[r][i]; } b[r * 16 + 2] = b[r * 16 + 15] = 1; b[r * 16 + 7] = b[r * 16 + 10] = -1; }
+    return b;
+  },
+  sign: function (side) { return side === 'me' ? 1 : -1; },
+  key: function (st) { return st.turn.charAt(0) + st.b.map(function (p) { return p > 0 ? p : p < 0 ? 'abcdef'.charAt(-p - 1) : '.'; }).join('').replace(/\.+/g, function (s) { return '-' + s.length + '-'; }); },
+  // Пешка идёт от своих фигур к чужим, поэтому направление видно по сектору, где она стоит
+  dir: function (k, c) { return (c > 1 && c < 8 ? 1 : -1) * k; },
+  LEAPS: { 6: [[0, 1], [0, -1], [1, 0], [-1, 0], [1, 1], [1, -1], [-1, 1], [-1, -1]], 3: [[1, 1], [1, -1], [-1, 1], [-1, -1]], 2: [[2, 2], [2, -2], [-2, 2], [-2, -2]], 4: [[1, 2], [1, -2], [-1, 2], [-1, -2], [2, 1], [2, -1], [-2, 1], [-2, -1]] },
+  // Ходы без проверки шаха: [откуда, куда]; caps — только взятия
+  pseudo: function (b, k, caps) {
+    var out = [], f, r, c, p, i, n, t, L;
+    for (f = 0; f < 64; f++) {
+      p = b[f] * k; if (p <= 0) continue; r = f >> 4; c = f & 15;
+      if (p === 1) {
+        n = (c + Zat.dir(k, c)) & 15;
+        if (!caps && !b[r * 16 + n]) out.push([f, r * 16 + n]);
+        if (r > 0 && b[(r - 1) * 16 + n] * k < 0) out.push([f, (r - 1) * 16 + n]); if (r < 3 && b[(r + 1) * 16 + n] * k < 0) out.push([f, (r + 1) * 16 + n]);
+      } else if (p === 5) {
+        for (i = -1; i < 2; i += 2) for (n = r + i; n >= 0 && n < 4; n += i) { t = n * 16 + c; if (b[t]) { if (b[t] * k < 0) out.push([f, t]); break; } if (!caps) out.push([f, t]); }
+        var stop = -1;
+        for (i = 1; i < 16; i++) { t = r * 16 + ((c + i) & 15); if (b[t]) { stop = t; if (b[t] * k < 0) out.push([f, t]); break; } if (!caps) out.push([f, t]); }
+        if (stop >= 0) for (i = 1; i < 16; i++) { t = r * 16 + ((c - i) & 15); if (b[t]) { if (t !== stop && b[t] * k < 0) out.push([f, t]); break; } if (!caps) out.push([f, t]); }
+      } else for (i = 0, L = Zat.LEAPS[p]; i < L.length; i++) { n = r + L[i][0]; if (n < 0 || n > 3) continue; t = n * 16 + ((c + L[i][1]) & 15); if (b[t] ? b[t] * k < 0 : !caps) out.push([f, t]); }
+    }
+    return out;
+  },
+  // Бьёт ли сторона k клетку s
+  hits: function (b, s, k) {
+    var r = s >> 4, c = s & 15, i, n, t, q, L, kinds = [6, 3, 2, 4];
+    for (q = 0; q < 4; q++) for (i = 0, L = Zat.LEAPS[kinds[q]]; i < L.length; i++) { n = r + L[i][0]; if (n >= 0 && n < 4 && b[n * 16 + ((c + L[i][1]) & 15)] === kinds[q] * k) return true; }
+    for (i = -1; i < 2; i += 2) {
+      for (n = r + i; n >= 0 && n < 4; n += i) if (b[n * 16 + c]) { if (b[n * 16 + c] === 5 * k) return true; break; }
+      for (n = 1; n < 16; n++) { t = r * 16 + ((c + i * n) & 15); if (b[t]) { if (b[t] === 5 * k) return true; break; } }
+      n = r + i; if (n >= 0 && n < 4) for (q = -1; q < 2; q += 2) { t = (c + q) & 15; if (b[n * 16 + t] === k && ((t + Zat.dir(k, t)) & 15) === c) return true; }
+    }
+    return false;
+  },
+  check: function (b, k) { return Zat.hits(b, b.indexOf(6 * k), -k); },
+  promo: function (p, t) { var c = t & 15; return p === 1 && (c === 8 || c === 9) ? 3 : p === -1 && c < 2 ? -3 : p; },
+  moves: function (b, k) {
+    return Zat.pseudo(b, k).filter(function (m) { var a = b[m[0]], x = b[m[1]]; b[m[1]] = a; b[m[0]] = 0; var bad = Zat.check(b, k); b[m[0]] = a; b[m[1]] = x; return !bad; });
+  },
+  perft: function (b, k, d) { return Zat.moves(b, k).reduce(function (n, m) { if (d < 2) return n + 1; var c = b.slice(); c[m[1]] = Zat.promo(c[m[0]], m[1]); c[m[0]] = 0; return n + Zat.perft(c, -k, d - 1); }, 0); },
+  legal: function (st) { return st.over ? [] : Zat.moves(st.b, Zat.sign(st.turn)); },
+  points: function (b, k) { var V = MINI_CFG.zatrikion.value; return b.reduce(function (n, p) { return n + (p * k > 0 ? V[p * k] : 0); }, 0); },
+  left: function (st) { return Math.ceil((MINI_CFG.zatrikion.rounds * 2 - st.ply) / 2); },
+  move: function (st, from, to) {
+    if (!Zat.legal(st).some(function (m) { return m[0] === from && m[1] === to; })) return null;
+    var k = Zat.sign(st.turn), p = st.b[from], x = st.b[to], q = Zat.promo(p, to), win = function (s, why) { st.over = s > 0 ? 'win' : s < 0 ? 'lose' : 'draw'; st.end = why; };
+    st.b[to] = q; st.b[from] = 0; st.ply++; st.last = { from: from, to: to, who: st.turn, took: Math.abs(x), promo: q !== p }; st.turn = st.turn === 'me' ? 'foe' : 'me';
+    if (x || p * k === 1) st.seen = {};   // после взятия и хода пешкой прежние позиции вернуться не могут
+    var key = Zat.key(st), n = st.seen[key] = (st.seen[key] || 0) + 1;
+    if (!Zat.moves(st.b, -k).length) win(k, Zat.check(st.b, -k) ? 'mate' : 'stuck');
+    else if (!st.b.some(function (p) { return p * k < 0 && p * k !== -6; })) win(k, 'bare');
+    else if (n >= 3) win(0, 'repeat');
+    else if (st.ply >= MINI_CFG.zatrikion.rounds * 2) win(Zat.points(st.b, 1) - Zat.points(st.b, -1), 'count');
+    return st.last;
+  },
+  score: function (b, k) {
+    var v = 0, i, p, a, c, V = MINI_CFG.zatrikion.value;
+    for (i = 0; i < 64; i++) if ((p = b[i])) { a = p < 0 ? -p : p; c = i & 15; p = p < 0 ? -1 : 1; v += p * (V[a] * 100 + (a === 1 ? 5 * (Zat.dir(p, c) > 0 ? (c - (p > 0 ? 2 : 10)) & 15 : ((p > 0 ? 15 : 7) - c) & 15) : a === 4 || a === 2 ? ((i >> 4) % 3 ? 6 : 0) + (p > 0 ? c > 2 && c < 15 : c < 7 || c > 10 ? 6 : 0) : 0)); }
+    return v * k;
+  },
+  // Альфа-бета с досмотром взятий; число узлов ограничено, поэтому ход не зависит от скорости устройства
+  search: function (b, k, d, al, be, ply, ctl) {
+    var C = MINI_CFG.zatrikion, last = ply >= C.rounds * 2, i, m, a, x, v, quiet = d <= 0, list, any = false;
+    if (last) { v = Zat.points(b, k) - Zat.points(b, -k); return v ? (v > 0 ? 20000 : -20000) + v * 100 : 0; }
+    if (quiet) { v = Zat.score(b, k); if (v >= be || d <= -ctl.quiet || ctl.nodes > C.nodes) return v; if (v > al) al = v; }
+    list = Zat.pseudo(b, k, quiet); list.sort(function (p, q) { return Math.abs(b[q[1]]) * 8 - Math.abs(b[q[0]]) - Math.abs(b[p[1]]) * 8 + Math.abs(b[p[0]]); });
+    for (i = 0; i < list.length; i++) {
+      m = list[i]; a = b[m[0]]; x = b[m[1]]; if (x === -6 * k) return 90000 - ply;
+      b[m[1]] = Zat.promo(a, m[1]); b[m[0]] = 0; ctl.nodes++;
+      if (Zat.check(b, k)) { b[m[0]] = a; b[m[1]] = x; continue; }
+      any = true; v = -Zat.search(b, -k, d - 1, -be, -al, ply + 1, ctl); b[m[0]] = a; b[m[1]] = x;
+      if (v > al) al = v; if (al >= be) return al;
+    }
+    return any || quiet ? al : -80000 + ply;
+  },
+  plan: function (st, F) {
+    var k = Zat.sign(st.turn), best = null, top = -1e9, b = st.b.slice(), ctl = { nodes: 0, quiet: F.quiet };
+    var list = Zat.moves(b, k), i, j, t; for (i = list.length - 1; i > 0; i--) { j = Math.floor(rnd(st) * (i + 1)); t = list[i]; list[i] = list[j]; list[j] = t; }   // равные ходы выбираются по-разному
+    list.forEach(function (m) {
+      var c = b.slice(), n = { b: c, turn: st.turn === 'me' ? 'foe' : 'me' }; c[m[1]] = Zat.promo(c[m[0]], m[1]); c[m[0]] = 0;
+      var v = (st.seen[Zat.key(n)] || 0) >= 2 ? 0 : -Zat.search(c, -k, F.depth - 1, -1e9, F.noise ? 1e9 : -top, st.ply + 1, ctl);
+      if (F.noise) v += (rnd(st) - 0.5) * 2 * F.noise; if (v > top) { top = v; best = m; }
+    });
+    Zat.nodes = ctl.nodes; return best;
+  },
+  foePlan: function (st) { return Zat.plan(st, MINI_CFG.zatrikion.foes[st.opp]); }
+};
+
+// ---- Цыканион: поле 100×60, трое на трое. Всадники 0–2 свои (0 — игрок), 3–5 чужие; свои бьют вправо ----
+var Polo = {
+  start: function (seed, opp) {
+    var st = { seed: seed >>> 0, opp: opp, time: 0, me: 0, foe: 0, wait: 0, call: 0, aim: null, r: [], ball: null, over: null, end: null };
+    Polo.line(st); return st;
+  },
+  line: function (st, to) {   // расстановка перед вбрасыванием; to — к кому катится мяч: −1 к своим, 1 к чужим
+    var P = [[32, 30], [36, 14], [12, 34]], old = st.r;
+    st.r = [0, 1, 2, 3, 4, 5].map(function (i) { var p = P[i % 3], me = i < 3; return { x: me ? p[0] : 100 - p[0], y: me ? p[1] : 60 - p[1], a: me ? 0 : Math.PI, v: 0, str: old[i] ? Math.max(60, old[i].str) : 100, dash: 0, slow: 0, lock: 0, bump: 0, role: null, tx: 0, ty: 0, pace: 0, think: 0 }; });
+    st.ball = { x: 50, y: 30, vx: to ? to * 7 : (rnd(st) - 0.5) * 12, vy: (rnd(st) - 0.5) * 16, own: -1, from: -1, loose: 0 }; st.aim = null; st.call = 0;
+  },
+  team: function (i) { return i < 3 ? 0 : 1; },
+  goalX: function (i) { return i < 3 ? 100 : 0; },
+  near: function (a, b) { return Math.hypot(a.x - b.x, a.y - b.y); },
+  turn: function (d) { while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; },
+  skill: function (st, i) { var C = MINI_CFG.polo; return i < 3 ? C.mates : C.foes[st.opp]; },
+  // Управление игрока: направление (радианы) и доля скорости 0–1
+  steer: function (st, a, pace) { st.aim = { a: a, pace: pace }; },
+  dash: function (st, i) { var C = MINI_CFG.polo, r = st.r[i || 0]; if (st.over || st.wait > 0 || r.dash > 0 || r.str < C.dashCost) return false; r.str -= C.dashCost; r.dash = C.dashTime; return true; },
+  free: function (st, i, a, v, lock) { var b = st.ball, r = st.r[i]; b.own = -1; b.from = i; b.loose = 0; b.vx = Math.cos(a) * v; b.vy = Math.sin(a) * v; r.lock = lock; },
+  // Бросок: чем дальше, острее угол и круче поворот от коня, тем ниже точность
+  spread: function (st, i) {
+    var C = MINI_CFG.polo, r = st.r[i], gx = Polo.goalX(i), dx = Math.abs(gx - r.x), dy = Math.abs(30 - r.y), d = Math.hypot(dx, dy), side = Math.atan2(dy, dx + 0.1), face = Math.abs(Polo.turn(Math.atan2(30 - r.y, gx - r.x) - r.a));
+    return (C.err[0] + C.err[1] * d) * (1 + side * 0.6 + face * 0.5) * (i ? Polo.skill(st, i).err : 1);
+  },
+  shoot: function (st, i) {
+    i = i || 0; if (st.over || st.wait > 0 || st.ball.own !== i) return false;
+    var C = MINI_CFG.polo, r = st.r[i], gx = Polo.goalX(i), k = null, d = 1e9; st.r.forEach(function (o, j) { if (Polo.team(j) !== Polo.team(i) && Math.abs(o.x - gx) < d) { d = Math.abs(o.x - gx); k = o; } });
+    var ty = 30 + (k.y > 30 ? -1 : 1) * C.goal * 0.22, a = Math.atan2(ty - r.y, gx - r.x) + (rnd(st) + rnd(st) - 1) * Polo.spread(st, i);
+    Polo.free(st, i, a, C.shot, C.lockSelf); return true;
+  },
+  // Пас ближайшему своему в переднем секторе; force — кому именно (просьба игрока)
+  mate: function (st, i) { var C = MINI_CFG.polo, r = st.r[i], best = -1, d0 = 1e9; st.r.forEach(function (o, j) { if (j === i || Polo.team(j) !== Polo.team(i)) return; var d = Polo.near(o, r); if (Math.abs(Polo.turn(Math.atan2(o.y - r.y, o.x - r.x) - r.a)) < C.sector && d < d0) { d0 = d; best = j; } }); return best; },
+  pass: function (st, i, to) {
+    i = i || 0; if (st.over || st.wait > 0 || st.ball.own !== i) return false;
+    var C = MINI_CFG.polo, r = st.r[i], j = to === undefined ? Polo.mate(st, i) : to; if (j < 0) return false;
+    var o = st.r[j], T = Polo.near(o, r) / C.pass, x = o.x + Math.cos(o.a) * o.v * T, y = o.y + Math.sin(o.a) * o.v * T;
+    Polo.free(st, i, Math.atan2(y - r.y, x - r.x) + (rnd(st) + rnd(st) - 1) * 0.08 * (i ? Polo.skill(st, i).err : 1), C.pass, C.lockSelf); return true;
+  },
+  ask: function (st) { if (st.over || st.wait > 0 || st.ball.own < 1 || st.ball.own > 2) return false; st.call = 1.5; return true; },
+  // Роли пересматриваются дважды в секунду: ближний к мячу преследует, другой открывается, третий у ворот
+  roles: function (st, auto) {
+    [0, 1].forEach(function (t) {
+      var b = st.ball, ids = [0, 1, 2].map(function (j) { return j + t * 3; }), gx = t ? 100 : 0, d = function (j) { return Polo.near(st.r[j], b); };
+      if (!t && !auto) { var h = d(0), held = b.own === 0; st.r[0].role = 'chase'; ids = [1, 2]; if (held || h < 9 && h < Math.min(d(1), d(2)) && b.own < 3) { ids.sort(function (p, q) { return Math.abs(st.r[p].x - gx) - Math.abs(st.r[q].x - gx); }); st.r[ids[0]].role = 'guard'; st.r[ids[1]].role = 'open'; return; } }
+      ids.sort(function (p, q) { return d(p) - d(q); }); st.r[ids[0]].role = 'chase'; ids.shift();
+      ids.sort(function (p, q) { return Math.abs(st.r[p].x - gx) - Math.abs(st.r[q].x - gx); }); st.r[ids[0]].role = 'guard'; if (ids[1] !== undefined) st.r[ids[1]].role = 'open';
+    });
+  },
+  // Один код для своих и чужих: выбрать точку, куда скакать, и решить, что делать с мячом
+  think: function (st, i) {
+    var C = MINI_CFG.polo, r = st.r[i], b = st.ball, K = Polo.skill(st, i), gx = Polo.goalX(i), s = gx ? 1 : -1, own = b.own, mine = own >= 0 && Polo.team(own) === Polo.team(i), go = function (x, y, p) { r.tx = Math.max(2, Math.min(98, x)); r.ty = Math.max(2, Math.min(58, y)); r.pace = p === undefined ? 1 : p; };
+    if (own === i) {
+      var foes = st.r.filter(function (o, j) { return Polo.team(j) !== Polo.team(i); }), dg = Math.hypot(gx - r.x, 30 - r.y), close = foes.filter(function (o) { return Polo.near(o, r) < 9 && Math.abs(Polo.turn(Math.atan2(o.y - r.y, o.x - r.x) - r.a)) < 1.9; })[0], face = Math.abs(Polo.turn(Math.atan2(30 - r.y, gx - r.x) - r.a));
+      if (i && i < 3 && st.call > 0) { st.call = 0; if (Polo.pass(st, i, 0)) return 'pass'; }
+      if (dg < K.range && face < 1.1 && (dg < 14 || rnd(st) < 0.45)) { if (Polo.shoot(st, i)) return 'shot'; }
+      if (close && rnd(st) < K.pass) { var j = Polo.mate(st, i); if (j >= 0 && (st.r[j].x - r.x) * s > -8 && Polo.pass(st, i)) return 'pass'; }
+      var y = Math.abs(gx - r.x) < 32 ? 30 : r.y + (30 - r.y) * 0.3; if (close) y = r.y + (close.y > r.y ? -12 : 12);
+      go(r.x + s * 16, y); if (Math.abs(gx - r.x) < 7) go(gx - s * 7, 30); if (close && r.str > 55 && rnd(st) < 0.35) Polo.dash(st, i); return null;
+    }
+    if (r.role === 'chase' && !mine) {
+      if (own < 0) { var T = Math.min(1.2, Polo.near(r, b) / 24); go(b.x + b.vx * T * 0.6, b.y + b.vy * T * 0.6); }
+      else { var o = st.r[own], D = Polo.near(r, o), lead = Math.min(1.1, D / 20) + 0.15; go(o.x + Math.cos(o.a) * o.v * lead, o.y + Math.sin(o.a) * o.v * lead); }
+      if (r.str > 60 && Polo.near(r, b) > 5 && Polo.near(r, b) < 22 && rnd(st) < K.dash) Polo.dash(st, i); return null;
+    }
+    if (r.role === 'guard') { var hx = gx ? 0 : 100, u = own >= 0 && !mine && Polo.near(r, b) < 14; if (u) go(b.x, b.y); else go(hx + s * (mine ? 24 : 5), 30 + Math.max(-5, Math.min(5, (b.y - 30) * 0.5))); return null; }
+    go(b.x + s * (own >= 0 && !mine ? -10 : 20), b.y < 30 ? 44 : 16); return null;
+  },
+  ride: function (st, r, a, pace, i, dt) {
+    var C = MINI_CFG.polo, top = C.speed * pace * (st.ball.own === i ? C.carry : 1) * (r.dash > 0 ? C.dash : 1) * (r.slow > 0 ? C.slow : 1);
+    r.v += Math.max(-C.brake * dt, Math.min(C.accel * dt, top - r.v));
+    if (a !== null) { var w = C.turn[0] - (C.turn[0] - C.turn[1]) * Math.min(1, r.v / C.speed), d = Polo.turn(a - r.a); r.a = Polo.turn(r.a + Math.max(-w * dt, Math.min(w * dt, d))); }
+    r.x += Math.cos(r.a) * r.v * dt; r.y += Math.sin(r.a) * r.v * dt;
+    r.x = Math.max(1.5, Math.min(98.5, r.x)); r.y = Math.max(1.5, Math.min(58.5, r.y));
+    r.dash = Math.max(0, r.dash - dt); r.slow = Math.max(0, r.slow - dt); r.lock = Math.max(0, r.lock - dt); r.bump = Math.max(0, r.bump - dt); r.str = Math.min(100, r.str + (r.dash > 0 ? 0 : C.rest) * dt);
+  },
+  // Один шаг. События: go, take, pass, shot, steal, clash, goal, against, end
+  step: function (st, dt, auto) {
+    var C = MINI_CFG.polo, ev = [], b = st.ball, i, j; if (st.over) return ev;
+    if (st.wait > 0) { st.wait -= dt; if (st.wait <= 0) { st.wait = 0; ev.push('go'); } return ev; }
+    st.time += dt; st.call = Math.max(0, st.call - dt);
+    if (Math.floor(st.time * 2) !== Math.floor((st.time - dt) * 2) || !st.r[1].role) Polo.roles(st, auto);
+    for (i = 0; i < 6; i++) {
+      var r = st.r[i];
+      if (!i && !auto) { Polo.ride(st, r, st.aim ? st.aim.a : null, st.aim ? st.aim.pace : 0, 0, dt); continue; }
+      r.think -= dt; if (r.think <= 0 || i && i < 3 && st.call > 0 && b.own === i) { r.think = Polo.skill(st, i).react * (0.8 + rnd(st) * 0.4); var did = Polo.think(st, i); if (did) ev.push(did); }
+      if (r.role === 'chase' && b.own < 0 && Polo.near(r, b) < 10) { r.tx = b.x; r.ty = b.y; r.pace = Math.abs(Polo.turn(Math.atan2(b.y - r.y, b.x - r.x) - r.a)) > 0.9 ? 0.45 : 1; }   // вблизи мяча не кружить
+      var dx = r.tx - r.x, dy = r.ty - r.y, d = Math.hypot(dx, dy); Polo.ride(st, r, d > 0.8 ? Math.atan2(dy, dx) : null, r.role === 'guard' || r.role === 'open' ? Math.min(1, d / 7) : r.pace, i, dt);
+    }
+    for (i = 0; i < 6; i++) for (j = i + 1; j < 6; j++) {   // столкновения
+      var p = st.r[i], q = st.r[j], D = Polo.near(p, q); if (D >= C.body) continue;
+      var nx = D ? (q.x - p.x) / D : 1, ny = D ? (q.y - p.y) / D : 0, h = (C.body - D) / 2; p.x -= nx * h; p.y -= ny * h; q.x += nx * h; q.y += ny * h;
+      if (Polo.team(i) === Polo.team(j) || (b.own !== i && b.own !== j)) continue;
+      var o = b.own, k = o === i ? j : i, O = st.r[o], A = st.r[k], ang = Math.abs(Polo.turn(A.a - O.a)), to = Math.abs(Polo.turn(Math.atan2(O.y - A.y, O.x - A.x) - A.a)); if (O.bump > 0 || A.v < C.speed * 0.35 || to > 1.3) continue;
+      if (ang > Math.PI / 4 && ang < Math.PI * 3 / 4) { Polo.free(st, o, A.a, 13, C.lockHit); O.bump = 0.6; ev.push('steal'); }
+      else if (ang >= Math.PI * 3 / 4) { O.slow = A.slow = 1; O.bump = 1.5; ev.push('clash'); }
+    }
+    if (b.own >= 0) { var w = st.r[b.own]; b.x = w.x + Math.cos(w.a + 0.55) * 2.6; b.y = w.y + Math.sin(w.a + 0.55) * 2.6; b.x = Math.max(0.8, Math.min(99.2, b.x)); b.y = Math.max(0.8, Math.min(59.2, b.y)); b.vx = b.vy = 0; }
+    else {
+      b.loose += dt; b.x += b.vx * dt; b.y += b.vy * dt; var f = Math.pow(C.drag, dt); b.vx *= f; b.vy *= f;
+      if (b.y < 0.8 || b.y > 59.2) { b.y = b.y < 1 ? 0.8 : 59.2; b.vy *= -0.6; }
+      if (b.x < 0.8 || b.x > 99.2) {
+        if (Math.abs(b.y - 30) < C.goal / 2) {
+          var mine = b.x > 50; st[mine ? 'me' : 'foe']++; ev.push(mine ? 'goal' : 'against');
+          if (st.me >= C.target || st.foe >= C.target) { st.over = st.me > st.foe ? 'win' : 'lose'; st.end = 'goals'; ev.push('end'); } else { Polo.line(st, mine ? 1 : -1); st.wait = C.pause; }
+          return ev;
+        }
+        b.x = b.x < 1 ? 0.8 : 99.2; b.vx *= -0.6;
+      }
+      var got = -1, near = C.reach; for (i = 0; i < 6; i++) { var e = st.r[i], z = Polo.near(e, b); if (e.lock <= 0 && z < near) { near = z; got = i; } }
+      if (got >= 0) { b.own = got; b.from = -1; ev.push('take'); }
+    }
+    if (st.time >= C.time) { st.over = st.me > st.foe ? 'win' : st.me < st.foe ? 'lose' : 'draw'; st.end = 'time'; ev.push('end'); }
+    return ev;
+  }
+};
+
 // ---- Партии на деньги: лимиты, ставка и награда. G — логика игры ----
 var Leisure = {
   data: function (s) { return s.leisure || { played: {}, won: {}, t: -1, now: [] }; },
@@ -1030,15 +1257,15 @@ var Leisure = {
   // how: 'gold' или 'unity' после победы; после поражения не важно
   finish: function (s, how, G) {
     var m = s.mini; if (!m || !m.state.over) return null;
-    var win = m.state.over === 'win', eff = {}, k = Leisure.times(m);
+    var win = m.state.over === 'win', eff = {}, k = Leisure.times(m); if (m.state.over === 'draw') eff.gold = m.stake;   // ничья возвращает ставку
     if (win) { eff.gold = m.stake + (how === 'unity' ? 0 : MINI_CFG.winGold * k); if (how === 'unity') eff.unity = MINI_CFG.winUnity * k; s.leisure.won[m.id] = (s.leisure.won[m.id] || 0) + 1; }
     G.applyEff(s, eff); s.mini = null;
-    return { win: win, how: how, eff: eff, stake: m.stake, times: k };
+    return { win: win, draw: m.state.over === 'draw', how: how, eff: eff, stake: m.stake, times: k };
   },
   giveUp: function (s) { if (s.mini && !s.mini.state.over) s.mini.state.over = 'lose'; }
 };
-var ENGINES = { dice: Dice, morra: Morra, tavli: Tavli, hunt: Hunt };
-root.MiniLogic = { CFG: MINI_CFG, GAMES: GAMES, gameById: gameById, ENGINES: ENGINES, Dice: Dice, Morra: Morra, Tavli: Tavli, Hunt: Hunt, Leisure: Leisure, rnd: rnd };
+var ENGINES = { dice: Dice, morra: Morra, tavli: Tavli, hunt: Hunt, zatrikion: Zat, polo: Polo };
+root.MiniLogic = { CFG: MINI_CFG, GAMES: GAMES, gameById: gameById, ENGINES: ENGINES, Dice: Dice, Morra: Morra, Tavli: Tavli, Hunt: Hunt, Zat: Zat, Polo: Polo, Leisure: Leisure, rnd: rnd };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script id="game-logic">
@@ -2681,7 +2908,7 @@ var ENDINGS = {
 };
 
 root.Game = {
-  armySize: armySize, minorOutcomes: minorOutcomes, EPILOGUES: EPILOGUES, VERSION: '1.15.0', LAST_TURN: LAST_TURN, STATS: STATS, ACTIONS: ACTIONS, HIST: HIST, RANDOM: RANDOM, ENDINGS: ENDINGS,
+  armySize: armySize, minorOutcomes: minorOutcomes, EPILOGUES: EPILOGUES, VERSION: '1.16.0', LAST_TURN: LAST_TURN, STATS: STATS, ACTIONS: ACTIONS, HIST: HIST, RANDOM: RANDOM, ENDINGS: ENDINGS,
   DIFFS: DIFFS, RULERS: RULERS, forecast: forecast, untilSiege: untilSiege,
   rewind: rewind, rewindsLeft: rewindsLeft, canRewind: canRewind, omen: omen, councilOpen: councilOpen,
   SPEEDS: SPEEDS, lastTurn: lastTurn, H: H, P: P, urbanChance: urbanChance, dateOf: function (s) { return dateLabel(s.t, s.speed); },
@@ -4668,9 +4895,10 @@ function renderGame() {
 
   h += renderOverlay() + renderPopup();
   app.innerHTML = h;
-  if (s.mini && !miniEl && s.mini !== miniFresh && s.mini.id === 'hunt' && !s.mini.state.over) {   // охоту на полном скаку не восстановить
-    s.mini = null; G.log(s, tx('<b>Досуг.</b> Охота прервана: император вернулся без добычи.','<b>Leisure.</b> The hunt was cut short: the Emperor returned empty-handed.')); save();
-    achQueue.push({ icon: '🏹', head: tx('Забава прервана','The pastime was interrupted'), title: tx('Охота закончилась без добычи','The hunt ended with no quarry') }); showAchToast();
+  if (s.mini && !miniEl && s.mini !== miniFresh && ML.gameById(s.mini.id).noStake && !s.mini.state.over) {   // игру на полном скаку не восстановить
+    var lostHunt = s.mini.id === 'hunt';
+    s.mini = null; G.log(s, lostHunt ? tx('<b>Досуг.</b> Охота прервана: император вернулся без добычи.','<b>Leisure.</b> The hunt was cut short: the Emperor returned empty-handed.') : tx('<b>Досуг.</b> Матч в цыканион прерван.','<b>Leisure.</b> The tzykanion match was cut short.')); save();
+    achQueue.push({ icon: lostHunt ? '🏹' : '🐎', head: tx('Забава прервана','The pastime was interrupted'), title: lostHunt ? tx('Охота закончилась без добычи','The hunt ended with no quarry') : tx('Матч закончился без награды','The match ended with no reward') }); showAchToast();
   }
   if (s.mini && !miniEl) openMini(s.mini, false);   // партия, прерванная перезагрузкой, продолжается
 }
@@ -4980,7 +5208,8 @@ function renderPopup() {
       tx('<p><b style="color:var(--gold2);font-weight:normal">«Последние годы Константинополя»</b> — пошаговая историческая стратегия.</p>','<p><b style="color:var(--gold2);font-weight:normal">The Last Years of Constantinople</b> is a turn-based historical strategy game.</p>') +
       tx('<p>© 2026 Craiden_x. Все права защищены.<br>Идея, геймдизайн и историческая редактура — Craiden_x.<br>Код, тексты и иллюстрации созданы с помощью ИИ.</p>','<p>© 2026 Craiden_x. All rights reserved.<br>Concept, game design and historical editing – Craiden_x.<br>Code, text and illustrations created with the assistance of AI.</p>') +
       tx('<div class="lh" style="margin-top:12px"><span>ЧТО НОВОГО</span></div><ul>','<div class="lh" style="margin-top:12px"><span>WHAT\'S NEW</span></div><ul>') +
-tx('<li><b>1.15.0</b> — охота Иоанна целиком: найти след на трёх развилках, догнать зверя верхом и не промахнуться из лука. Награда как в других играх.</li>','<li><b>1.15.0</b> – John\'s hunt in full: find the trail at three forks, run the quarry down on horseback and make the shot count. The reward is the same as in the other games.</li>') +
+tx('<li><b>1.16.0</b> — все шесть игр готовы: затрикион, шахматы на круглой доске, для Иоанна и цыканион, конная игра с мячом, для Константина.</li>','<li><b>1.16.0</b> – all six games are ready: zatrikion, chess on a round board, for John, and tzykanion, the ball game on horseback, for Constantine.</li>') +
+      tx('<li><b>1.15.0</b> — охота Иоанна целиком: найти след на трёх развилках, догнать зверя верхом и не промахнуться из лука. Награда как в других играх.</li>','<li><b>1.15.0</b> – John\'s hunt in full: find the trail at three forks, run the quarry down on horseback and make the shot count. The reward is the same as in the other games.</li>') +
       tx('<li><b>1.14.0</b> — первая часть охоты Иоанна: погоня верхом за зайцем, оленем или кабаном. Пока без ставок, для пробы.</li>','<li><b>1.14.0</b> – the first part of John\'s hunt: a mounted chase after a hare, a deer or a boar. No wagers yet, just a trial.</li>') +
       tx('<li><b>1.13.0</b> — вторая игра Константина: тавла, византийские нарды. Три соперника разной силы и удвоение ставки.</li>','<li><b>1.13.0</b> – Constantine\'s second game: tavli, Byzantine backgammon. Three opponents of different strength and a doubled stake.</li>') +
       tx('<li><b>1.12.0</b> — на досуге Константин играет в морру: три соперника, и у каждого своя привычка. В настройках появился спокойный темп.</li>','<li><b>1.12.0</b> – at leisure Constantine plays morra: three opponents, each with a habit of their own. A relaxed pace has been added to the settings.</li>') +
@@ -5093,8 +5322,23 @@ PORTRAITS.foe_sailor = { mood: 'kind', hat: 'cap', beard: 'long', grey: true, ro
 PORTRAITS.foe_innkeeper = { mood: 'kind', hat: 'none', beard: 'mustache', robe: '#7a5a34', bg: 'silk', hair: '#4a2a18', fw: 1.1, skin: '#d2a078' };
 PORTRAITS.foe_courtier = { mood: 'calm', hat: 'circlet', beard: 'pointed', robe: '#3a4a7a', bg: 'window', dress: 'silk', hair: '#3a2418', acc: 'scroll' };
 PORTRAITS.foe_captain = { mood: 'stern', hat: 'cap', beard: 'short', robe: '#8a2a2a', capColor: '#2a3a5a', bg: 'lagoon', dress: 'plate', hair: '#8a5a30', scar: true };
+PORTRAITS.foe_page = { mood: 'kind', hat: 'none', beard: 'none', robe: '#3a6a5a', bg: 'window', dress: 'silk', hair: '#8a5a30', fw: .92 };
+PORTRAITS.foe_envoy = { mood: 'calm', hat: 'tall', beard: 'forked', robe: '#6a4a1c', capColor: '#24506a', bg: 'mount', dress: 'pomegr', hair: '#3a2418', acc: 'scroll' };
+PORTRAITS.foe_astrologer = { mood: 'stern', hat: 'skiadion', beard: 'long', grey: true, robe: '#24305a', bg: 'books', dress: 'fur', acc: 'compass', fw: .95 };
+PORTRAITS.foe_youths = { mood: 'proud', hat: 'circlet', beard: 'none', robe: '#2e6a7a', bg: 'silk', dress: 'silk', hair: '#b0803c', fw: .93 };
+PORTRAITS.foe_guards = { mood: 'stern', hat: 'sallet', beard: 'mustache', robe: '#7a2a2a', bg: 'gold', dress: 'mail', hair: '#5a3420', acc: 'axe' };
+PORTRAITS.foe_stratioti = { mood: 'fierce', hat: 'tall', beard: 'pointed', robe: '#5a2a1c', capColor: '#7a1c24', bg: 'mount', dress: 'mail', hair: '#1c1210', skin: '#b87f58', nose: 'hook', scar: true, acc: 'bow' };
 function foePic(k, size) { return FOES[k].pic ? portrait(PORTRAITS[FOES[k].pic], size) : FOES[k].img || (FOES[k].img = beastPic(k, size)); }
 var FOES = {
+  page: { pic: 'foe_page', name: tx('Паж','Page'), about: tx('Слабый: видит только ближайший ход.','Weak: sees only the next move.'),
+    say: [tx('Я учусь, государь. Не гневайтесь на ошибки.','I am learning, Sire. Forgive my mistakes.'), tx('Конь ходит вот так? Или нет?','Does the knight move like this? Or not?'), tx('Доска круглая, и голова тоже кругом!','The board is round, and my head is spinning too!')] },
+  envoy: { pic: 'foe_envoy', name: tx('Посол Трапезунда','Envoy of Trebizond'), about: tx('Средний: осторожен и любит размены.','Average: careful and fond of exchanges.'),
+    say: [tx('За доской, как в посольстве: спешить нельзя.','At the board, as on an embassy, one must not hurry.'), tx('Уступить пешку порой выгоднее, чем слово.','It is sometimes better to yield a pawn than a word.'), tx('Удар приходит и с той стороны круга.','A blow may come from the far side of the circle too.')] },
+  astrologer: { pic: 'foe_astrologer', name: tx('Звездочёт','Astrologer'), about: tx('Сильный: считает на несколько ходов вперёд.','Strong: calculates several moves ahead.'),
+    say: [tx('Звёзды тоже ходят по кругу, государь.','The stars, too, move in circles, Sire.'), tx('Я видел этот ход раньше, чем вы.','I saw that move before you did.'), tx('Терпение. Небо никуда не торопится.','Patience. The heavens are in no hurry.')] },
+  youths: { pic: 'foe_youths', name: tx('Придворная молодёжь','Young Courtiers'), about: tx('Слабые: медлят и часто мажут.','Weak: slow to react and often miss.') },
+  guards: { pic: 'foe_guards', name: tx('Дворцовая стража','Palace Guards'), about: tx('Средние: играют ровно и слаженно.','Average: steady and well drilled.') },
+  stratioti: { pic: 'foe_stratioti', name: tx('Стратиоты','Stratioti'), about: tx('Сильные: быстрые и меткие всадники.','Strong: swift and accurate horsemen.') },
   hare: { name: tx('Заяц','Hare'), about: tx('Просто: догнать легче всех.','Easy: the simplest to run down.') },
   deer: { name: tx('Олень','Deer'), about: tx('Быстрый: ошибки почти не прощает.','Swift: forgives hardly any mistakes.') },
   boar: { name: tx('Кабан','Boar'), about: tx('Опасный: каждый удар тяжелее.','Dangerous: every hit costs more.') },
@@ -5117,7 +5361,7 @@ var FOES = {
   monk: { pic: 'foe_monk', name: tx('Учёный монах','Learned Monk'), about: tx('Расчётлив: меняет игру, когда вы близки к победе.','Calculating: changes his play when you are close to winning.'),
     say: [tx('Числа не лгут, государь. Лгут надежды.','Numbers do not lie, Sire. Hopes do.'), tx('Грех невелик, если играть без жадности.','It is a small sin, if one plays without greed.'), tx('Всё сущее есть число, учили древние.','All things are number, the ancients taught.')] }
 };
-var GAME_FOES = { dice: ['merchant', 'noble', 'monk'], morra: ['soldier', 'mercenary', 'sailor'], tavli: ['innkeeper', 'courtier', 'captain'], hunt: ['hare', 'deer', 'boar'] };
+var GAME_FOES = { dice: ['merchant', 'noble', 'monk'], morra: ['soldier', 'mercenary', 'sailor'], tavli: ['innkeeper', 'courtier', 'captain'], hunt: ['hare', 'deer', 'boar'], zatrikion: ['page', 'envoy', 'astrologer'], polo: ['youths', 'guards', 'stratioti'] };
 // Спокойный темп: пока игрок не выбрал сам, берётся из настроек системы
 function calmOn() { return SETTINGS.calm === undefined ? !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) : SETTINGS.calm; }
 function calmLabel() { return calmOn() ? tx('🐢 Спокойный темп: вкл','🐢 Relaxed pace: on') : tx('🐢 Спокойный темп: выкл','🐢 Relaxed pace: off'); }
@@ -5166,7 +5410,7 @@ function leisureTab() {
     h += '<div class="gcard' + (g.ready ? '' : ' soon') + '"><div class="gh"><span class="gi">' + g.icon + '</span><div><b>' + g.name + '</b><small>' + g.desc + '</small></div><span class="gl">' + (g.ready ? tx('осталось ','left: ') + L.left(S, g.id) + tx(' из ',' of ') + C.perGame : tx('скоро','coming soon')) + '</span></div>';
     if (g.ready) {
       h += '<div class="foes">' + foes.map(function (k) { return '<button class="foe' + (k === pick ? ' on' : '') + '" data-foe="' + g.id + ':' + k + '" aria-pressed="' + (k === pick) + '">' + foePic(k, 46) + '<span><b>' + FOES[k].name + '</b><small>' + FOES[k].about + '</small></span></button>'; }).join('') + '</div>' +
-        '<div class="row">' + '<button class="btn" data-play="' + g.id + '"' + (w ? ' disabled' : '') + '>' + (g.noStake ? tx('За добычей','For the quarry') : tx('На деньги: ','For money: ') + '💰 ' + C.stake) + '</button><button class="btn ghost" data-fun="' + g.id + '">' + tx('В удовольствие','For pleasure') + '</button></div>' + (g.noStake && !w ? '<p class="hint center">' + tx('Охота без ставки, награда за любого зверя одна: ','The hunt has no stake, and the reward is the same for any beast: ') + '💰 +' + C.winGold + tx(' или ',' or ') + '🤝 +' + C.winUnity + '.</p>' : w ? '<p class="hint center">' + whyText(w) + '</p>' : '');
+        '<div class="row">' + '<button class="btn" data-play="' + g.id + '"' + (w ? ' disabled' : '') + '>' + (g.noStake ? tx('На награду','For a reward') : tx('На деньги: ','For money: ') + '💰 ' + C.stake) + '</button><button class="btn ghost" data-fun="' + g.id + '">' + tx('В удовольствие','For pleasure') + '</button></div>' + (g.noStake && !w ? '<p class="hint center">' + tx('Ставки нет, награда за победу одна: ','There is no stake, and the reward for winning is always the same: ') + '💰 +' + C.winGold + tx(' или ',' or ') + '🤝 +' + C.winUnity + '.</p>' : w ? '<p class="hint center">' + whyText(w) + '</p>' : '');
     }
     h += '</div>';
   });
@@ -5209,15 +5453,15 @@ function miniExit() {
   if (miniGame.m.state.over) return;
   if (miniGame.fun) { Sound.click(); closeMini(); return; }
   miniGame.pause(); miniBack = 'play';
-  miniCover('<div class="center"><p>' + (ML.gameById(miniGame.m.id).noStake ? tx('Прекратить охоту? Награды не будет, а попытка засчитается.','Call off the hunt? There will be no reward and the attempt will count.') : tx('Сдаться? Ставка останется у соперника, а партия будет засчитана.','Give up? Your opponent will keep the stake and the game will count.')) + '</p><div class="row"><button class="btn" data-m="play">' + tx('Продолжить игру','Keep playing') + '</button><button class="btn ghost" data-m="giveup">' + tx('Сдаться','Give up') + '</button></div></div>');
+  miniCover('<div class="center"><p>' + (ML.gameById(miniGame.m.id).noStake ? tx('Прекратить игру? Награды не будет, а попытка засчитается.','Call off the game? There will be no reward and the attempt will count.') : tx('Сдаться? Ставка останется у соперника, а партия будет засчитана.','Give up? Your opponent will keep the stake and the game will count.')) + '</p><div class="row"><button class="btn" data-m="play">' + tx('Продолжить игру','Keep playing') + '</button><button class="btn ghost" data-m="giveup">' + tx('Сдаться','Give up') + '</button></div></div>');
 }
 function miniResult() {
   var m = miniGame.m, win = m.state.over === 'win', C = ML.CFG; miniBack = null;
-  win ? Sound.win() : Sound.fail();
-  var h = '<div class="center mres"><div class="mico">' + (win && miniGame.trophy ? miniGame.trophy() : win ? '🏆' : ML.gameById(m.id).icon) + '</div><h3>' + (win ? tx('Победа!','Victory!') : tx('Поражение','Defeat')) + '</h3><p>' + miniGame.summary() + '</p>';
+  var draw = m.state.over === 'draw', hunt = m.id === 'hunt'; win ? Sound.win() : draw ? Sound.confirm() : Sound.fail();
+  var h = '<div class="center mres"><div class="mico">' + (win && miniGame.trophy ? miniGame.trophy() : win ? '🏆' : ML.gameById(m.id).icon) + '</div><h3>' + (win ? tx('Победа!','Victory!') : draw ? tx('Ничья','Draw') : tx('Поражение','Defeat')) + '</h3><p>' + miniGame.summary() + '</p>';
   if (miniGame.fun) h += '<div class="row"><button class="btn" data-m="again">' + tx('Ещё раз','Play again') + '</button><button class="btn ghost" data-m="close">' + tx('Закрыть','Close') + '</button></div>';
-  else if (win) h += '<p>' + (m.stake ? tx('Ставка возвращается. Как поступить с выигрышем?','Your stake is returned. What will you do with the winnings?') : tx('Добычу можно продать или раздать.','The quarry may be sold or given away.')) + '</p><div class="mprize"><button class="btn" data-m="gold">' + tx('Забрать себе','Keep it') + '<small>💰 +' + C.winGold * ML.Leisure.times(m) + '</small></button><button class="btn" data-m="unity">' + tx('Раздать горожанам','Give it to the citizens') + '<small>🤝 +' + C.winUnity * ML.Leisure.times(m) + '</small></button></div>';
-  else h += '<p>' + (m.stake ? tx('Ставка досталась сопернику.','Your opponent takes the stake.') : tx('В этот раз без добычи.','No quarry this time.')) + '</p><div class="row"><button class="btn" data-m="lost">' + tx('Закрыть','Close') + '</button></div>';
+  else if (win) h += '<p>' + (m.stake ? tx('Ставка возвращается. Как поступить с выигрышем?','Your stake is returned. What will you do with the winnings?') : hunt ? tx('Добычу можно продать или раздать.','The quarry may be sold or given away.') : tx('Как поступить с наградой?','What will you do with the reward?')) + '</p><div class="mprize"><button class="btn" data-m="gold">' + tx('Забрать себе','Keep it') + '<small>💰 +' + C.winGold * ML.Leisure.times(m) + '</small></button><button class="btn" data-m="unity">' + tx('Раздать горожанам','Give it to the citizens') + '<small>🤝 +' + C.winUnity * ML.Leisure.times(m) + '</small></button></div>';
+  else h += '<p>' + (draw ? m.stake ? tx('Ставка возвращается.','Your stake is returned.') : tx('Награды нет.','There is no reward.') : m.stake ? tx('Ставка досталась сопернику.','Your opponent takes the stake.') : hunt ? tx('В этот раз без добычи.','No quarry this time.') : tx('В этот раз без награды.','No reward this time.')) + '</p><div class="row"><button class="btn" data-m="lost">' + tx('Закрыть','Close') + '</button></div>';
   miniCover(h + '</div>');
 }
 function miniSettle(how) {
@@ -5225,6 +5469,8 @@ function miniSettle(how) {
   var g = ML.gameById(id).name;
   if (r.win && how === 'unity') G.log(S, tx('<b>Досуг.</b> Император выиграл и раздал выигрыш горожанам. Игра: ','<b>Leisure.</b> The Emperor won and gave the winnings to the citizens. Game: ') + g + '. 🤝 +' + ML.CFG.winUnity * r.times);
   else if (r.win) G.log(S, tx('<b>Досуг.</b> Император выиграл партию. Игра: ','<b>Leisure.</b> The Emperor won a game. Game: ') + g + '. 💰 +' + ML.CFG.winGold * r.times);
+  else if (r.draw) G.log(S, tx('<b>Досуг.</b> Партия закончилась вничью. Игра: ','<b>Leisure.</b> The game ended in a draw. Game: ') + g + '.');
+  else if (id === 'polo') G.log(S, tx('<b>Досуг.</b> Император проиграл матч в цыканион.','<b>Leisure.</b> The Emperor lost a tzykanion match.'));
   else if (!r.stake) G.log(S, tx('<b>Досуг.</b> Император вернулся с охоты без добычи.','<b>Leisure.</b> The Emperor returned from the hunt empty-handed.'));
   else G.log(S, tx('<b>Досуг.</b> Император проиграл ставку. Игра: ','<b>Leisure.</b> The Emperor lost his stake. Game: ') + g + '. 💰 −' + r.stake);
   save(); r.win && how !== 'unity' ? Sound.coin() : Sound.confirm(); closeMini();
@@ -5905,6 +6151,239 @@ MINI_UI.hunt = function (ctx) {
     summary: function () { return (ENDS()[st.end] || tx('Охота прервана.','The hunt was called off.')) + ' ' + tx('Верных троп: ','Right paths: ') + st.found + tx(' из ',' of ') + C.forks + tx(', ударов в погоне: ',', hits in the chase: ') + st.hits + '.'; }
   };
   return api;
+};
+
+// ---- Затрикион ----
+var ZT_NAMES = [null, tx('Пешка','Pawn'), tx('Слон','Elephant'), tx('Ферзь','Counsellor'), tx('Конь','Knight'), tx('Ладья','Rook'), tx('Король','King')];
+var ZT_HOW = [null, tx('шаг вперёд по стрелке, бьёт наискось вперёд.','one step along its arrow, captures diagonally forward.'), tx('ровно две клетки наискось, перепрыгивает.','exactly two cells diagonally, jumping over.'), tx('одна клетка наискось.','one cell diagonally.'), tx('буквой «Г», перепрыгивает.','an L-shaped leap, jumping over.'), tx('по кольцу или от центра к краю, не перепрыгивает.','along the ring or between centre and rim, no jumping.'), tx('одна клетка в любую сторону.','one cell in any direction.')];
+var ZT_PATHS = [null,
+  'M-6 10 Q-5 2 -2.500 0 A4.600 4.600 0 1 1 2.500 0 Q5 2 6 10Z',
+  'M-9 10 V-1 Q-9 -9 -1 -9 Q3 -12 7 -8 Q11 -5 10 1 Q10 5 13 5 Q12 9 8.500 7 Q6 5 6 1 L4 3 V10 H0 V4 H-4 V10Z',
+  'M-7 10 L-9 -5 L-4 0 L0 -9 L4 0 L9 -5 L7 10Z',
+  'M-7 10 Q-7 3 -1 -2 L-7 1 L-9 -3 L-2 -9 L-1 -12 L2 -9.500 Q9 -6 8 10Z',
+  'M-8 10 L-6 0 H-8 V-9 H-4.500 V-6 H-1.800 V-9 H1.800 V-6 H4.500 V-9 H8 V0 H6 L8 10Z',
+  'M-7 10 L-8 -1 Q-8 -6 -3 -6 Q-1.500 -6 0 -4 Q1.500 -6 3 -6 Q8 -6 8 -1 L7 10Z M-1.300 -5 V-9 H-4 V-11.500 H-1.300 V-14 H1.300 V-11.500 H4 V-9 H1.300 V-5Z'];
+function ztMan(p, x, y, k, extra) {
+  var me = p > 0, a = Math.abs(p);
+  return '<g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + k + ')">' + (extra || '') + '<ellipse cy="10.500" rx="9.500" ry="3" fill="#1a0c08" opacity=".5"/><path d="' + ZT_PATHS[a] + '" fill="' + (me ? '#f6ead0' : '#5a1424') + '" stroke="' + (me ? '#6a3a86' : '#f0b868') + '" stroke-width="1.700" stroke-linejoin="round"/>' + (a === 2 ? '<circle cx="6" cy="-4" r="1.200" fill="' + (me ? '#6a3a86' : '#f0b868') + '"/>' : a === 4 ? '<circle cx="0" cy="-5.500" r="1.200" fill="' + (me ? '#6a3a86' : '#f0b868') + '"/>' : '') + '</g>';
+}
+MINI_UI.zatrikion = function (ctx) {
+  var st = ctx.m.state, Z = ML.Zat, foe = FOES[ctx.m.opp], f = ctx.field, live = false, busy = false, sel = -1, cur = -1, wait = null, sayAt = -8;
+  var con = S && S.flags.constantine, C0 = 220, R0 = 60, RW = 38, SEC = Math.PI / 8;
+  var side = function (k, pic, name) { return '<div class="dp" data-side="' + k + '">' + portrait(PORTRAITS[pic], 54) + '<div class="dn"><span>' + name + '</span><b></b><small></small></div></div>'; };
+  f.innerHTML = '<div class="tvgrid zt"><div class="tvside"><div class="dps">' + side('me', con ? 'const11' : 'john8', con ? tx('Константин XI','Constantine XI') : tx('Иоанн VIII','John VIII')) + side('foe', foe.pic, foe.name) + '</div><p class="dmsg" aria-live="polite"></p><p class="dsay"></p></div><div class="tvboard"></div>' +
+    '<p class="hint center dkeys">' + tx('Клавиши: ← → по кольцу, ↑ ↓ между кольцами, Enter — выбрать и пойти, Backspace — снять выбор','Keys: ← → along the ring, ↑ ↓ between rings, Enter – choose and move, Backspace – clear the choice') + '</p></div>';
+  var q = function (s) { return f.querySelector(s); }, msg = q('.dmsg'), say = q('.dsay'), board = q('.tvboard');
+  function text(t, cls) { msg.textContent = t; msg.className = 'dmsg' + (cls ? ' ' + cls : ''); }
+  // Сектор 0 и 1 — внизу, у игрока; дальше по часовой стрелке
+  function ang(c) { return Math.PI / 2 + (c - 0.5) * SEC; }
+  function at(i) { var r = R0 + ((i >> 4) + 0.5) * RW, a = ang(i & 15); return [C0 + Math.cos(a) * r, C0 + Math.sin(a) * r]; }
+  function cell(i, inset) {
+    var r1 = R0 + (i >> 4) * RW + inset, r2 = r1 + RW - inset * 2, a = ang(i & 15), d1 = SEC / 2 - inset / r1, d2 = SEC / 2 - inset / r2, P = function (r, b) { return (C0 + Math.cos(b) * r).toFixed(1) + ' ' + (C0 + Math.sin(b) * r).toFixed(1); };
+    return 'M' + P(r1, a - d1) + ' A' + r1 + ' ' + r1 + ' 0 0 1 ' + P(r1, a + d1) + ' L' + P(r2, a + d2) + ' A' + r2 + ' ' + r2 + ' 0 0 0 ' + P(r2, a - d2) + 'Z';
+  }
+  function mine() { return live && !busy && st.turn === 'me' && !st.over; }
+  function froms() { var o = []; if (mine()) Z.legal(st).forEach(function (m) { if (o.indexOf(m[0]) < 0) o.push(m[0]); }); return o; }
+  function tos() { return mine() && sel >= 0 ? Z.legal(st).filter(function (m) { return m[0] === sel; }).map(function (m) { return m[1]; }) : []; }
+  var base = '';
+  for (var i0 = 0; i0 < 64; i0++) base += '<path d="' + cell(i0, 0) + '" fill="' + (((i0 >> 4) + i0) % 2 ? '#8a5a30' : '#d9bd88') + '" stroke="#3a1c10" stroke-width=".8"/>';
+  function draw(anim) {
+    var src = froms(), dst = tos(), k = st.turn === 'me' ? 1 : -1, h = '<svg viewBox="0 0 440 440" role="img" aria-label="' + tx('Круглая доска для затрикиона','Round zatrikion board') + '"><circle cx="220" cy="220" r="218" fill="#4a2614" stroke="#d8b45a" stroke-width="2.500"/>' + base + '<circle cx="220" cy="220" r="212" fill="none" stroke="#d8b45a" stroke-width="1.500"/>';
+    if (st.last) [st.last.from, st.last.to].forEach(function (i) { h += '<path d="' + cell(i, 1.5) + '" fill="#f0c040" fill-opacity=".45" stroke="#f0c040" stroke-width="1.500"/>'; });
+    if (st.end === 'mate' || !st.over && Z.check(st.b, k)) h += '<path d="' + cell(st.b.indexOf(6 * k), 1.5) + '" fill="#d02a2a" fill-opacity=".75" stroke="#ffb0a0" stroke-width="2"/>';
+    if (sel >= 0) h += '<path d="' + cell(sel, 1.5) + '" fill="#fff6dc" fill-opacity=".75" stroke="#fff" stroke-width="2"/>';
+    dst.forEach(function (i) { var a = at(i); h += '<path d="' + cell(i, 1.5) + '" fill="#3f9a50" fill-opacity="' + (st.b[i] ? .8 : .6) + '" stroke="#b8f0c0" stroke-width="2.200"/>' + (st.b[i] ? '' : '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="4.500" fill="#e8ffe8"/>'); });
+    h += '<circle cx="220" cy="220" r="59" fill="#2c160d" stroke="#d8b45a" stroke-width="2"/><circle cx="220" cy="220" r="53" fill="none" stroke="#d8b45a" stroke-dasharray="2 4"/><text x="220" y="207" class="ztc">' + tx('осталось','moves') + '</text><text x="220" y="234" class="ztn">' + Z.left(st) + '</text><text x="220" y="250" class="ztc">' + tx('ходов','left') + '</text>';
+    st.b.forEach(function (p, i) {
+      if (!p) return; var a = at(i), z = i < 16 ? .92 : i < 32 ? 1.08 : 1.18, x = '', L = st.last;
+      if (Math.abs(p) === 1) { var d = Z.dir(p, i & 15), t = ang(i & 15) + d * Math.PI / 2; x = '<path d="M13.500 0 l-5 -4 v8Z" transform="rotate(' + (t * 180 / Math.PI).toFixed(1) + ')" fill="' + (p > 0 ? '#5a2a78' : '#5a1424') + '" stroke="#fff2cc" stroke-width=".8"/>'; }
+      if (anim && L && L.to === i) { var o = at(L.from); h += '<g class="tvm" style="--dx:' + (o[0] - a[0]).toFixed(1) + 'px;--dy:' + (o[1] - a[1]).toFixed(1) + 'px">' + ztMan(p, a[0], a[1], z, x) + '</g>'; } else h += ztMan(p, a[0], a[1], z, x);
+    });
+    if (sel < 0) src.forEach(function (i) { h += '<path d="' + cell(i, 2) + '" fill="none" stroke="#7fd08a" stroke-width="1.800"/>'; });
+    if (cur >= 0) h += '<path d="' + cell(cur, 1) + '" fill="none" stroke="#fff" stroke-width="3.500" stroke-dasharray="5 3"/>';
+    board.innerHTML = h + '</svg>';
+    ['me', 'foe'].forEach(function (k) {
+      var el = q('[data-side="' + k + '"]'), n = st.b.filter(function (p) { return p * Z.sign(k) > 0; }).length; el.classList.toggle('on', st.turn === k && !st.over);
+      el.querySelector('b').textContent = tx('Очки: ','Points: ') + Z.points(st.b, Z.sign(k)); el.querySelector('small').textContent = tx('фигур: ','pieces: ') + n;
+    });
+  }
+  function later(fn, ms) { wait = function () { wait = null; fn(); }; var id = miniLater(function () { if (wait) wait(); }, SETTINGS.anim ? ms : Math.min(ms, 300)); wait.id = id; }
+  function hint() {
+    var chk = Z.check(st.b, 1);
+    if (sel >= 0) text(ZT_NAMES[st.b[sel]] + ': ' + ZT_HOW[st.b[sel]]);
+    else if (chk) text(tx('Вам шах! Защитите короля.','You are in check! Protect your king.'), 'bad');
+    else if (st.last && st.last.who === 'foe' && st.last.took) text(tx('Соперник взял фигуру: ','Your opponent took a piece: ') + ZT_NAMES[st.last.took].toLowerCase() + tx('. Ваш ход.','. Your turn.'), 'bad');
+    else text(tx('Ваш ход: выберите фигуру.','Your turn: choose a piece.'));
+  }
+  function next(anim) {
+    if (!live) return;
+    if (st.over) { busy = true; draw(anim); text(WHY()[st.end] || '', st.over === 'win' ? 'good' : st.over === 'lose' ? 'bad' : ''); later(ctx.onEnd, 1800); return; }
+    if (st.turn === 'me') { busy = false; draw(anim); hint(); return; }
+    busy = true; draw(anim); text((Z.check(st.b, -1) ? tx('Шах! ','Check! ') : '') + tx('Соперник думает…','Your opponent is thinking…'), Z.check(st.b, -1) ? 'good' : '');
+    if (st.ply - sayAt >= 10) { sayAt = st.ply; say.textContent = tx('«','"') + foe.say[Math.floor(st.ply / 10) % foe.say.length] + tx('»','"'); }
+    later(function () { var m = Z.foePlan(st), r = Z.move(st, m[0], m[1]); ctx.save(); r.took ? Sound.unselect() : Sound.piece(); next(SETTINGS.anim); }, 750);
+  }
+  function go(to) { var r = mine() && Z.move(st, sel, to); if (!r) return; sel = cur = -1; ctx.save(); r.promo ? Sound.confirm() : r.took ? Sound.select() : Sound.piece(); next(SETTINGS.anim); }
+  function choose(i) {
+    if (!mine()) return;
+    if (tos().indexOf(i) >= 0) { go(i); return; }
+    if (st.b[i] > 0 && i !== sel) { sel = i; Sound.click(); draw(); if (tos().length) hint(); else text(ZT_NAMES[st.b[i]] + tx(': сейчас ходов нет.',': no moves right now.')); return; }
+    if (sel >= 0) { sel = -1; draw(); hint(); }
+  }
+  function WHY() { return { mate: st.over === 'win' ? tx('Мат! Вражескому королю некуда бежать.','Checkmate! The enemy king has nowhere to run.') : tx('Мат вашему королю.','Your king is checkmated.'), stuck: st.over === 'win' ? tx('Сопернику некуда ходить, и по правилам он проиграл.','Your opponent has no move and loses by the rules.') : tx('Вам некуда ходить, а это поражение.','You have no move left, and that is a defeat.'),
+    bare: st.over === 'win' ? tx('У соперника остался один король.','Your opponent has only the king left.') : tx('У вас остался один король.','You have only the king left.'), repeat: tx('Позиция повторилась трижды.','The position has repeated three times.'), count: tx('Ходы закончились, судьи считают фигуры.','The moves have run out, and the pieces are counted.') }; }
+  draw();
+  return {
+    rules: function () { return [
+      tx('Это шахматы на круглой доске. Цель — поставить мат королю. Ваши фигуры внизу, чужие вверху, и напасть можно с обеих сторон круга.','This is chess on a round board. The aim is to checkmate the king. Your pieces are at the bottom, the enemy\'s at the top, and attacks may come from both sides of the circle.'),
+      tx('Ходы старинные: ферзь идёт на одну клетку наискось, слон прыгает ровно на две. Нажмите на фигуру, и игра напомнит, как она ходит, и подсветит клетки.','The moves are the old ones: the counsellor goes one cell diagonally, the elephant leaps exactly two. Tap a piece, and the game will remind you how it moves and highlight the cells.'),
+      tx('Пешки идут по стрелке навстречу врагу и, дойдя до его начальных рядов, становятся ферзями.','Pawns follow their arrows towards the enemy and become counsellors on reaching his starting rows.'),
+      tx('У каждого 30 ходов. Если мата нет, считают фигуры: ладья 5, конь 3, слон и ферзь по 2, пешка 1. Поровну — ничья, и ставка возвращается.','Each side has 30 moves. Without a checkmate, the pieces are counted: rook 5, knight 3, elephant and counsellor 2 each, pawn 1. Equal points mean a draw, and the stake is returned.'),
+      tx('Проигрывает и тот, кому некуда ходить, и тот, у кого остался один король. Троекратное повторение позиции — ничья.','A player with no legal move loses, as does one left with a bare king. A position repeated three times is a draw.')]; },
+    start: function () { live = true; if (!st.ply) say.textContent = st.turn === 'me' ? tx('Жребий ваш: вы ходите первым.','You won the draw: you go first.') : tx('Жребий решил: первым ходит соперник.','The draw is cast: your opponent goes first.'); next(); },
+    pause: function () { live = false; busy = false; wait = null; miniClearTimers(); if (st.over) miniLater(ctx.onEnd, 0); },
+    destroy: function () { live = false; wait = null; },
+    tap: function (b, e) {
+      if (busy) { if (wait && !st.over) { var w = wait; clearTimeout(w.id); miniTimers.splice(miniTimers.indexOf(w.id), 1); w(); } return; }
+      var svg = e && e.target.closest('.tvboard') && board.querySelector('svg'); if (!svg || !mine()) return;
+      // Сначала клетка точно под пальцем, если она что-то значит; иначе ближайшая из допустимых
+      var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 440, y = (e.clientY - r.top) / r.height * 440, dx = x - C0, dy = y - C0, d = Math.hypot(dx, dy), ring = Math.floor((d - R0) / RW), c = (Math.round((Math.atan2(dy, dx) - Math.PI / 2) / SEC + 0.5) + 32) & 15, i = ring * 16 + c, T = tos();
+      cur = -1; if (ring >= 0 && ring < 4 && (T.indexOf(i) >= 0 || st.b[i] > 0)) { choose(i); return; }
+      var best = -1, d0 = 1e9; T.concat(froms()).forEach(function (j) { var a = at(j), z = Math.hypot(a[0] - x, a[1] - y); if (z < d0) { d0 = z; best = j; } });
+      if (best >= 0 && d0 < Math.max(24, 20 * 440 / r.width)) choose(best); else if (sel >= 0) { sel = -1; draw(); hint(); }
+    },
+    key: function (e) {
+      var act = document.activeElement, onBtn = act && act.closest && act.closest('#mini button:not([aria-disabled="true"])');
+      if (/^Arrow/.test(e.key)) { e.preventDefault(); if (onBtn) act.blur(); if (!mine()) return; if (cur < 0) cur = sel >= 0 ? sel : 48; else { var r = cur >> 4, c = cur & 15; if (e.key === 'ArrowLeft') c = (c + 1) & 15; if (e.key === 'ArrowRight') c = (c + 15) & 15; if (e.key === 'ArrowUp') r = Math.min(3, Math.max(0, r - 1)); if (e.key === 'ArrowDown') r = Math.min(3, r + 1); cur = r * 16 + c; } draw(); }
+      else if (e.key === 'Backspace') { e.preventDefault(); if (sel >= 0) { sel = -1; draw(); hint(); } }
+      else if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && !onBtn) { e.preventDefault(); if (cur >= 0) choose(cur); }
+    },
+    summary: function () { return (WHY()[st.end] || tx('Партия прервана.','The game was abandoned.')) + ' ' + tx('Очки: ','Points: ') + Z.points(st.b, 1) + ' : ' + Z.points(st.b, -1) + '.'; }
+  };
+};
+
+// ---- Цыканион: вид сверху. На узком высоком экране поле повёрнуто, и свои атакуют вверх ----
+function poloHorse(g, o) {   // o: p фаза, robe, coat, mane, trim, me, ball
+  var s = Math.sin(o.p) * 1.1, k = Math.cos(o.p) * 1.1;
+  g.lineCap = g.lineJoin = 'round';
+  g.fillStyle = 'rgba(10,20,8,.35)'; g.beginPath(); g.ellipse(-.3, .7, 4.300, 1.900, 0, 0, 7); g.fill();
+  g.strokeStyle = o.mane; g.lineWidth = .75; [[2, -1, s], [2, 1, -s], [-2.200, -1, k], [-2.200, 1, -k]].forEach(function (q) { g.beginPath(); g.moveTo(q[0], q[1] * .8); g.lineTo(q[0] + q[2], q[1] * 1.550); g.stroke(); });
+  g.lineWidth = .8; g.beginPath(); g.moveTo(-3.400, 0); g.quadraticCurveTo(-4.800, s * .4, -5.700, s * .8); g.stroke();
+  shape(g, o.coat, o.trim, .22, function (g) { g.moveTo(-3.600, 0); g.quadraticCurveTo(-3.500, -1.600, -1.500, -1.350); g.quadraticCurveTo(1, -1.100, 2.500, -1.250); g.quadraticCurveTo(3.700, -.8, 4.700, -.55); g.quadraticCurveTo(6.200, -.5, 6.300, 0); g.quadraticCurveTo(6.200, .5, 4.700, .55); g.quadraticCurveTo(3.700, .8, 2.500, 1.250); g.quadraticCurveTo(1, 1.100, -1.500, 1.350); g.quadraticCurveTo(-3.500, 1.600, -3.600, 0); });
+  g.strokeStyle = o.mane; g.lineWidth = .55; g.beginPath(); g.moveTo(2, 0); g.lineTo(4.700, 0); g.stroke();
+  shape(g, o.robe, o.trim, .22, function (g) { g.rect(-2.200, -1.500, 2.900, 3); });
+  g.strokeStyle = '#e8c88a'; g.lineWidth = .45; g.beginPath(); g.moveTo(.2, 1.300); g.lineTo(2, 2.300); g.stroke(); g.lineWidth = .35; g.beginPath(); g.arc(2.500, 2.500, .85, 0, 7); g.stroke(); g.lineWidth = .15; g.beginPath(); g.moveTo(1.800, 2.200); g.lineTo(3.100, 2.900); g.moveTo(2.200, 3.100); g.lineTo(2.900, 1.900); g.stroke();
+  shape(g, o.robe, o.trim, .25, function (g) { g.ellipse(-.5, 0, 1, 1.750, 0, 0, 7); });
+  shape(g, o.me ? '#f0c850' : o.hat, '#2a140a', .2, function (g) { g.arc(-.3, 0, .9, 0, 7); });
+  if (o.me) { g.fillStyle = '#a02040'; g.beginPath(); g.arc(-.3, 0, .38, 0, 7); g.fill(); }
+}
+MINI_UI.polo = function (ctx) {
+  var st = ctx.m.state, P = ML.Polo, C = ML.CFG.polo, f = ctx.field, live = false, raf = 0, last = 0, acc = 0, count = 0, tickN = 0, scale = 1, dpr = 1, rot = false, M = 4, bg = null, keys = {}, grip = null, gait = [0, 1, 2, 3, 4, 5], bits = [], fps = [], sayT = 0, hoof = 0, robe = getComputedStyle(document.body).getPropertyValue('--purple2').trim() || '#6d2a86';
+  f.innerHTML = '<div class="hplay hs po"><div class="hbars"><div class="hb"><small>' + tx('Счёт','Score') + ' <b data-po="score"></b></small></div><div class="hb"><small>' + tx('Время','Time') + ' <b data-po="time"></b></small></div><div class="hb"><small>' + tx('Силы','Strength') + '</small><div class="dbar"><i></i></div></div></div>' +
+    '<div class="hfield"><canvas role="img" aria-label="' + tx('Поле для цыканиона','Tzykanion field') + '"></canvas><div class="hcount" aria-live="polite"></div></div>' +
+    '<div class="hbtns"><button class="btn" data-act="pass">' + tx('Пас','Pass') + '</button><button class="btn" data-act="shoot">' + tx('Бросок','Shoot') + '</button><button class="btn" data-act="dash">' + tx('Рывок','Dash') + '</button></div><p class="hint center dkeys">' + tx('Мышь или стрелки — куда скакать, щелчок или пробел — бросок, правая кнопка или X — пас, Shift — рывок','Mouse or arrows – ride, click or Space – shoot, right button or X – pass, Shift – dash') + '</p></div>';
+  var q = function (s) { return f.querySelector(s); }, cv = q('canvas'), g = cv.getContext('2d'), box = q('.hfield'), big = q('.hcount');
+  function view(g, k) { if (rot) g.setTransform(0, -k, k, 0, M * k, (100 + M) * k); else g.setTransform(k, 0, 0, k, M * k, M * k); }
+  function resize() {
+    var w = box.clientWidth; if (!w) return; rot = innerHeight > innerWidth && w < 560;
+    var LW = (rot ? 60 : 100) + M * 2, LH = (rot ? 100 : 60) + M * 2, h = Math.min(w * LH / LW, Math.max(150, innerHeight * (innerHeight < 480 ? .6 : rot ? .56 : .45))), cw = h * LW / LH;
+    cv.style.height = Math.round(h) + 'px'; cv.style.width = Math.round(cw) + 'px'; cv.style.margin = '0 auto'; dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(cw * dpr); cv.height = Math.round(h * dpr); scale = h / LH;
+    bg = document.createElement('canvas'); bg.width = cv.width; bg.height = cv.height; var b = bg.getContext('2d'), i, x; view(b, scale * dpr);
+    b.fillStyle = '#5a4020'; b.fillRect(-M, -M, 100 + M * 2, 60 + M * 2); for (i = 0; i < 90; i++) { b.fillStyle = ['#8a3a30', '#d8b45a', '#41527a', '#e8dcc0', '#5a2a78'][i % 5]; b.beginPath(); b.arc(2 + (i % 45) * 2.200, i < 45 ? -2.500 + i % 3 * .5 : 62.500 - i % 3 * .5, .75, 0, 7); b.fill(); }
+    for (i = 0; i < 10; i++) { b.fillStyle = i % 2 ? '#4d6b34' : '#577639'; b.fillRect(i * 10, 0, 10.100, 60); }
+    b.strokeStyle = 'rgba(240,226,190,.75)'; b.lineWidth = .4; b.strokeRect(0, 0, 100, 60); b.beginPath(); b.moveTo(50, 0); b.lineTo(50, 60); b.stroke(); b.beginPath(); b.arc(50, 30, 9, 0, 7); b.stroke(); b.lineWidth = .3; [0, 100].forEach(function (x) { b.beginPath(); b.arc(x, 30, 15, 0, 7); b.save(); b.beginPath(); b.rect(0, 0, 100, 60); b.clip(); b.beginPath(); b.arc(x, 30, 15, 0, 7); b.stroke(); b.restore(); });
+    [[-3, robe], [100, '#e8dcc0']].forEach(function (z) { b.fillStyle = z[1]; b.fillRect(z[0], 30 - C.goal / 2, 3, C.goal); b.strokeStyle = 'rgba(20,10,10,.45)'; b.lineWidth = .18; for (i = 0; i <= C.goal; i += 1.500) { b.beginPath(); b.moveTo(z[0], 30 - C.goal / 2 + i); b.lineTo(z[0] + 3, 30 - C.goal / 2 + i); b.stroke(); } for (x = -1; x < 2; x += 2) shape(b, '#f0d78c', '#4a2614', .3, function (b) { b.arc(z[0] > 0 ? 100 : 0, 30 + x * C.goal / 2, 1.200, 0, 7); }); });
+  }
+  function hud() {
+    q('[data-po="score"]').textContent = st.me + ' : ' + st.foe; var t = Math.max(0, Math.ceil(C.time - st.time)); q('[data-po="time"]').textContent = Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2);
+    q('.dbar i').style.width = st.r[0].str + '%'; q('.dbar').parentNode.classList.toggle('bad', st.r[0].str < C.dashCost);
+    var own = st.ball.own, pb = q('[data-act="pass"]'), ask = own > 0 && own < 3, lab = ask ? tx('Проси пас','Call') : tx('Пас','Pass'); if (pb.textContent !== lab) pb.textContent = lab;
+    pb.classList.toggle('off', !(ask || own === 0)); q('[data-act="shoot"]').classList.toggle('off', own !== 0); q('[data-act="dash"]').classList.toggle('off', st.r[0].str < C.dashCost);
+  }
+  function draw() {
+    if (!bg) resize(); if (!bg) return; var k = scale * dpr, b = st.ball, me = st.r[0];
+    g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(bg, 0, 0); view(g, k);
+    bits.forEach(function (z) { g.globalAlpha = z.l * .5; g.fillStyle = '#d8c49a'; g.beginPath(); g.arc(z.x, z.y, z.r, 0, 7); g.fill(); }); g.globalAlpha = 1;
+    g.strokeStyle = '#ffe28a'; g.lineWidth = .45; g.beginPath(); g.arc(me.x, me.y, 5.200, 0, 7); g.stroke(); if (st.aim) { g.save(); g.translate(me.x, me.y); g.rotate(st.aim.a); shape(g, '#ffe28a', null, 0, function (g) { g.moveTo(8.200, 0); g.lineTo(6.200, -1.200); g.lineTo(6.200, 1.200); }); g.restore(); }
+    st.r.forEach(function (r, i) {
+      if (b.own === i && i) { g.strokeStyle = i < 3 ? '#fff2c0' : '#ff8a70'; g.lineWidth = .35; g.setLineDash([1.200, .9]); g.beginPath(); g.arc(r.x, r.y, 5, 0, 7); g.stroke(); g.setLineDash([]); }
+      g.save(); g.translate(r.x, r.y); g.rotate(r.a); g.scale(1.080, 1.080); poloHorse(g, i < 3 ? { p: gait[i], robe: robe, coat: ['#f0e4cc', '#8b6a4e', '#9a7450'][i], mane: i ? '#2a1810' : '#a89878', trim: '#f0d78c', hat: '#d8b8e8', me: !i } : { p: gait[i], robe: '#ece2cc', coat: ['#3a2820', '#4a3026', '#2e2424'][i - 3], mane: '#120a08', trim: '#b03a30', hat: '#b03a30' }); g.restore();
+      if (r.slow > 0) { g.fillStyle = '#ffe28a'; for (var s = 0; s < 3; s++) { g.beginPath(); g.arc(r.x + Math.cos(tickN * .15 + s * 2.100) * 3, r.y + Math.sin(tickN * .15 + s * 2.100) * 3, .45, 0, 7); g.fill(); } }
+    });
+    if (b.own < 0 && b.vx * b.vx + b.vy * b.vy > 60) { g.strokeStyle = 'rgba(255,240,200,.5)'; g.lineWidth = 1; g.beginPath(); g.moveTo(b.x, b.y); g.lineTo(b.x - b.vx * .09, b.y - b.vy * .09); g.stroke(); }
+    shape(g, '#d8763a', '#fff2d8', .35, function (g) { g.arc(b.x, b.y, 1.250, 0, 7); }); g.strokeStyle = '#5a2410'; g.lineWidth = .2; g.beginPath(); g.moveTo(b.x - .8, b.y - .5); g.lineTo(b.x + .8, b.y + .5); g.stroke();
+  }
+  function say(t, bad, keep) { big.textContent = t; big.className = 'hcount on' + (bad ? ' bad' : '') + (/^\d$/.test(t) ? ' num' : ''); if (sayT) { clearTimeout(sayT); miniTimers.splice(miniTimers.indexOf(sayT) >>> 0, 1); sayT = 0; } if (!keep) sayT = miniLater(function () { sayT = 0; big.className = 'hcount'; }, 1000); }
+  // Клавиши и палец задают направление на экране; поворот поля учитывается здесь
+  function steerKeys() { var x = (keys.ArrowRight || keys.KeyD ? 1 : 0) - (keys.ArrowLeft || keys.KeyA ? 1 : 0), y = (keys.ArrowDown || keys.KeyS ? 1 : 0) - (keys.ArrowUp || keys.KeyW ? 1 : 0); if (x || y) { grip = null; P.steer(st, Math.atan2(y, x) + (rot ? Math.PI / 2 : 0), 1); } }
+  function steerTo() {
+    if (!grip) return; var r = cv.getBoundingClientRect(), x = (grip.x - r.left) / scale - M, y = (grip.y - r.top) / scale - M, lx = rot ? 100 - y : x, ly = rot ? x : y, dx = lx - st.r[0].x, dy = ly - st.r[0].y, d = Math.hypot(dx, dy);
+    if (d > 2.500) P.steer(st, Math.atan2(dy, dx), Math.min(1, .35 + d / 12)); else if (st.aim) st.aim.pace = .3;
+  }
+  function frame(now) {
+    if (!live) return; raf = requestAnimationFrame(frame); var dt = Math.min(.25, (now - last) / 1000 || 0), n = 0, sp = calmOn() ? C.calm : 1; last = now; acc += dt; if (fps.length < 9000) fps.push(dt);
+    while (acc >= 1 / 60 && n++ < 5) {
+      acc -= 1 / 60; steerKeys(); steerTo(); var was = st.ball.own;
+      P.step(st, sp / 60).forEach(function (e) {
+        if (e === 'go') Sound.horn(); else if (e === 'take') { Sound.piece(); if (st.ball.own === 0) say(tx('Мяч у вас!','You have the ball!')); }
+        else if (e === 'pass' || e === 'shot') Sound.leap();
+        else if (e === 'steal') { Sound.thud(); if (was === 0) say(tx('Мяч выбит!','You lost the ball!'), true); }
+        else if (e === 'clash') Sound.thud();
+        else if (e === 'goal') { Sound.clap(); say(tx('Гол! ','Goal! ') + st.me + ' : ' + st.foe); grip = grip && grip.type === 'mouse' ? grip : null; }
+        else if (e === 'against') { Sound.unselect(); say(tx('Вам забили. ','They scored. ') + st.me + ' : ' + st.foe, true); grip = grip && grip.type === 'mouse' ? grip : null; }
+        else if (e === 'end') { stop(); ctx.save(); say(ENDS(), st.over === 'lose', true); miniLater(ctx.onEnd, SETTINGS.anim ? 1600 : 800); }
+      });
+      st.r.forEach(function (r, i) { gait[i] += r.v * .022 * sp; if (SETTINGS.anim && r.v > 9 && Math.random() < (r.dash > 0 ? .4 : .07)) bits.push({ x: r.x - Math.cos(r.a) * 4, y: r.y - Math.sin(r.a) * 4, r: .5 + Math.random() * .7, l: 1 }); });
+      bits = bits.filter(function (z) { z.l -= .035; z.r += .02; return z.l > 0; });
+      if (st.wait <= 0 && gait[0] - hoof > 6.280) { hoof = gait[0]; Sound.hoof(); }
+      if (!live) break;
+    }
+    if (n >= 5) acc = 0; draw(); if (++tickN % 5 === 0 || !live) hud();
+  }
+  function ENDS() { return st.end === 'goals' ? st.over === 'win' ? tx('Три мяча в воротах: победа!','Three goals: victory!') : tx('Соперник забил третий мяч.','Your opponents scored their third goal.') : st.over === 'win' ? tx('Время вышло, и вы впереди!','Time is up, and you are ahead!') : st.over === 'lose' ? tx('Время вышло, соперник впереди.','Time is up, and your opponents are ahead.') : tx('Время вышло, счёт равный.','Time is up, and the score is level.'); }
+  function stop() { live = false; cancelAnimationFrame(raf); }
+  function act(a) {
+    if (!live) return; var own = st.ball.own;
+    if (a === 'shoot') { if (P.shoot(st)) Sound.leap(); else if (st.wait <= 0) say(tx('Мяч не у вас','You do not have the ball')); }
+    else if (a === 'dash') { if (P.dash(st)) Sound.hoof(); else if (st.r[0].str < C.dashCost) say(tx('Коню нужно отдышаться','The horse needs a breather')); }
+    else if (own === 0) { if (P.pass(st)) Sound.leap(); else say(tx('Впереди никого из своих','No teammate ahead')); }
+    else if (P.ask(st)) say(tx('Пас сюда!','Pass it here!'));
+    else if (st.wait <= 0) say(tx('Мяч не у ваших','Your side does not have the ball'));
+    hud();
+  }
+  function down(e) {
+    var b = e.target.closest('[data-act]'); if (!b && !e.target.closest('.hfield')) return; e.preventDefault(); Music.gesture();
+    if (b) { act(b.getAttribute('data-act')); return; }
+    if (e.pointerType === 'mouse') { grip = { x: e.clientX, y: e.clientY, type: 'mouse' }; act(e.button === 2 ? 'pass' : 'shoot'); }
+    else { grip = { x: e.clientX, y: e.clientY, id: e.pointerId, type: 'touch' }; }
+  }
+  function moved(e) { if (e.pointerType === 'mouse') { if (e.target.closest && e.target.closest('.hfield')) grip = { x: e.clientX, y: e.clientY, type: 'mouse' }; } else if (grip && grip.id === e.pointerId) { grip.x = e.clientX; grip.y = e.clientY; } }
+  function up(e) { if (grip && grip.type === 'touch' && grip.id === e.pointerId) { grip = null; if (st.aim) st.aim.pace = 1; } }   // отпустил — конь держит направление
+  function keyup(e) { delete keys[e.code]; }
+  function menu(e) { if (e.target.closest('.hfield')) e.preventDefault(); }
+  function onsize() { bg = null; draw(); }
+  f.addEventListener('pointerdown', down); f.addEventListener('contextmenu', menu); window.addEventListener('pointermove', moved); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up); document.addEventListener('keyup', keyup); window.addEventListener('resize', onsize);
+  return {
+    timed: true, calmNote: tx('Спокойный темп замедляет игру почти на треть.','The relaxed pace slows the game by almost a third.'),
+    fps: function () { return fps; },
+    rules: function () { return [
+      tx('Две команды по три всадника. Вы — Константин в золотом круге, напарники скачут сами. Побеждает тот, кто забил три мяча или больше за две минуты.','Two teams of three riders. You are Constantine in the golden ring, and your teammates ride by themselves. Three goals win, or the most goals in two minutes.'),
+      tx('Ведите пальцем или мышью туда, куда скакать. Отпустите — конь держит направление. Чем он быстрее, тем шире поворот.','Point with your finger or mouse where to ride. Let go, and the horse holds its course. The faster it goes, the wider it turns.'),
+      tx('Мяч подхватывается сам, когда вы рядом. Бросок летит к воротам: вблизи и прямо он точнее. Пас идёт ближайшему своему впереди. Если мяч у напарника, той же кнопкой просят пас.','The ball is picked up when you ride close. A shot flies at the goal and is truer from near and straight on. A pass goes to the nearest teammate ahead. When a teammate has the ball, the same button calls for it.'),
+      tx('Чтобы выбить мяч, налетайте сбоку. Лоб в лоб оба только замедлятся. Рывок ускоряет коня, но тратит силы.','To knock the ball loose, ride in from the side. Head-on, both horses only slow down. A dash speeds up the horse but costs strength.')]; },
+    start: function () {
+      if (live || count || st.over) return; if (!bg) resize(); keys = {}; draw(); hud(); count = 3;
+      (function go() { if (!count) return; say(String(count), false, true); Sound.tick(); miniLater(function () { if (--count > 0) { go(); return; } count = 0; big.className = 'hcount'; live = true; last = performance.now(); acc = 0; if (!st.time) Sound.horn(); raf = requestAnimationFrame(frame); }, 600); })();
+    },
+    pause: function () { stop(); count = 0; keys = {}; grip = null; miniClearTimers(); sayT = 0; big.className = 'hcount'; if (st.over) miniLater(ctx.onEnd, 0); },
+    destroy: function () { stop(); count = 0; window.removeEventListener('pointermove', moved); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); document.removeEventListener('keyup', keyup); window.removeEventListener('resize', onsize); bg = null; },
+    tap: function () {},
+    key: function (e) {
+      if (/^(Arrow(Up|Down|Left|Right)|Key[WASD])$/.test(e.code)) { e.preventDefault(); keys[e.code] = 1; return; }
+      var a = { Space: 'shoot', KeyX: 'pass', ShiftLeft: 'dash', ShiftRight: 'dash' }[e.code]; if (a) { e.preventDefault(); if (!e.repeat) act(a); }
+    },
+    summary: function () { return st.over && st.end ? ENDS() + ' ' + tx('Счёт: ','Score: ') + st.me + ' : ' + st.foe + '.' : tx('Матч прерван. Счёт: ','The match was called off. Score: ') + st.me + ' : ' + st.foe + '.'; }
+  };
 };
 
 // ---------- Обработка нажатий ----------

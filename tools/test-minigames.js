@@ -78,19 +78,49 @@ for (const opp in M.CFG.dice.foes) {
   for (const b in C.beasts) console.log('  ', b, 'трофей: вблизи метко / средне / без упреждения; издалека так же:', [false, true].map(far => [[1, 12], [1, 30], [0, 12]].map(([l, e]) => { let w = 0; for (let i = 0; i < 600; i++) w += shot(i, b, far, l, e); return (w / 6).toFixed(0) + '%'; }).join(' ')).join(' | '));
 }
 
+// Затрикион
+{
+  const Z = M.Zat, C = M.CFG.zatrikion, at = o => { const b = Array(64).fill(0); for (const k in o) b[k] = o[k]; return b; }, cell = (r, c) => r * 16 + (c & 15);
+  assert.deepStrictEqual([1, 2, 3].map(d => Z.perft(Z.setup(), 1, d)), [14, 196, 2912]); assert.strictEqual(Z.perft(Z.setup(), -1, 3), 2912); ok('затрикион: 14 / 196 / 2912 позиций');
+  const from = (b, i) => Z.pseudo(b, 1).filter(m => m[0] === i).map(m => m[1]);
+  let l = from(at({ [cell(3, 4)]: 5 }), cell(3, 4)); assert(l.length === 18 && new Set(l).size === 18 && !l.includes(cell(3, 4)), 'ладья на пустом кольце');
+  l = from(at({ [cell(3, 4)]: 5, [cell(3, 9)]: -1 }), cell(3, 4)); assert(l.length === 18 && new Set(l).size === 18, 'одна фигура на кольце бьётся один раз');
+  const set = (b, o) => { const s = Z.start(1, 'page'); s.b = b; s.turn = 'me'; s.seen = {}; return Object.assign(s, o); }, K = { [cell(0, 0)]: 6, [cell(0, 8)]: -6, [cell(1, 0)]: 4, [cell(1, 9)]: -4 };
+  [[7, 1, 8], [10, -1, 9]].forEach(([c, d, t]) => { const s = set(at({ ...K, [cell(3, c)]: 1 })); assert(Z.move(s, cell(3, c), cell(3, c + d)).promo && s.b[cell(3, t)] === 3); }); [[2, 1], [15, 0]].forEach(([c, t]) => { const s = set(at({ ...K, [cell(3, c)]: -1 }), { turn: 'foe' }); assert(Z.move(s, cell(3, c), cell(3, t)).promo && s.b[cell(3, t)] === -3); }); ok('превращение пешек с обеих сторон');
+  // Концовки
+  let s = set(at({ [cell(0, 0)]: 6, [cell(1, 2)]: 5, [cell(3, 1)]: 5, [cell(3, 8)]: -6, [cell(0, 12)]: -1 })), mate = 0; for (const m of Z.legal(s)) { const x = JSON.parse(JSON.stringify(s)); Z.move(x, m[0], m[1]); if (x.end === 'mate') { mate++; assert(x.over === 'win' && Z.check(x.b, -1) && !Z.moves(x.b, -1).length); } }
+  s = set(at({ [cell(0, 0)]: 6, [cell(1, 0)]: 4, [cell(0, 8)]: -6, [cell(3, 0)]: -1, [cell(3, 3)]: 5 })); Z.move(s, cell(3, 3), cell(3, 0)); assert(s.end === 'bare' && s.over === 'win');
+  s = set(at({ ...K, [cell(3, 3)]: 5, [cell(3, 12)]: -5 })); for (let i = 0; i < 12 && !s.over; i++) { const w = s.turn === 'me', a = w ? cell(3, 3) : cell(3, 12), b = w ? cell(2, 3) : cell(2, 12), [f, t] = s.b[a] ? [a, b] : [b, a]; assert(Z.move(s, f, t)); } assert(s.end === 'repeat' && s.over === 'draw');
+  for (const [extra, over] of [[1, 'win'], [0, 'draw'], [-1, 'lose']]) { s = set(at({ ...K, ...(extra ? { [cell(3, 5)]: 5 * extra } : {}) }), { ply: C.rounds * 2 - 1 }); Z.move(s, cell(0, 0), cell(0, 1)); assert(s.end === 'count' && s.over === over); }
+  const ends = {}, names = Object.keys(C.foes), res = {}; let big = 0;
+  for (let i = 0; i < 90; i++) { const o = names[i % 3], s = Z.start(i * 7919 + 1, o), me = i % 2 ? C.foes.envoy : C.foes.page; while (!s.over) { const n = s.b.filter(x => x).length, m = s.turn === 'me' ? Z.plan(s, me) : Z.foePlan(s); big = Math.max(big, Z.nodes); assert(Z.move(s, m[0], m[1]), 'недопустимый ход'); assert(s.b.includes(6) && s.b.includes(-6) && s.b.filter(x => x).length >= n - 1); if (!s.over) assert(!Z.check(s.b, s.turn === 'me' ? -1 : 1)); } ends[s.end] = (ends[s.end] || 0) + 1; res[o] = (res[o] || 0) + (s.over === 'lose'); }
+  assert(res.page < res.envoy && res.envoy <= res.astrologer); assert(mate + (ends.mate || 0) > 0); s = null;
+  { let k = 0; for (let i = 0; i < 4000 && !k; i++) { const b = at({ [cell(0, 0)]: 6, [cell(3, 8)]: -6 }); for (const p of [5, 5, 4, 3]) b[Math.floor(Math.random() * 64)] ||= p; b[cell(0, 0)] = 6; b[cell(3, 8)] = -6; b[cell(0, 8)] ||= -2; if (Z.check(b, -1)) continue; const x = set(b.slice()); for (const m of Z.legal(x)) { const y = JSON.parse(JSON.stringify(x)); Z.move(y, m[0], m[1]); if (y.end === 'stuck') { k++; assert(y.over === 'win' && !Z.check(y.b, -1)); break; } } } console.log('   пат найден:', k > 0); }
+  console.log('   90 партий, концовки', JSON.stringify(ends), 'победы соперников из 30', JSON.stringify(res), 'позиций на ход до', big); ok('затрикион: пять концовок, соперники разной силы ходят по правилам');
+}
+
+// Цыканион
+{
+  const P = M.Polo, C = M.CFG.polo; let long = 0, goals = 0;
+  for (const o in C.foes) for (let i = 0; i < 100; i++) { const s = P.start(i * 7919 + 1, o); let n = 0; while (!s.over && n++ < 20000) { P.step(s, 1 / 60, true); long = Math.max(long, s.wait ? 0 : s.ball.own < 0 ? s.ball.loose : 0); for (const r of s.r) assert(r.x >= 0 && r.x <= 100 && r.y >= 0 && r.y <= 60 && r.str >= 0); } assert(s.over && s.time <= C.time + 1); assert(s.over === (s.me > s.foe ? 'win' : s.me < s.foe ? 'lose' : 'draw')); goals += s.me + s.foe; }
+  assert(long < 8, 'мяч застрял'); console.log('   300 матчей, мячей в среднем', (goals / 300).toFixed(1), 'мяч без хозяина не дольше', long.toFixed(1), 'с');
+  const duel = a => { const s = P.start(1, 'guards'); s.r.forEach((r, i) => { r.x = 10 + i * 5; r.y = 5; r.role = 'open'; r.think = 9; r.tx = r.x; r.ty = r.y; }); s.r[3].x = 50; s.r[3].y = 30; s.r[3].a = 0; s.r[3].v = 5; s.ball.own = 3; const r = s.r[0]; r.a = a; r.v = 15; r.x = 50 - Math.cos(a) * 3.1; r.y = 30 - Math.sin(a) * 3.1; P.steer(s, a, 1); return P.step(s, 1 / 60); };
+  assert(duel(Math.PI / 2).includes('steal') && duel(-Math.PI / 2).includes('steal')); assert(duel(Math.PI).includes('clash')); assert(!duel(0).some(e => e === 'steal' || e === 'clash')); ok('цыканион: сбоку мяч выбит, в лоб оба замедлились, сзади ничего');
+}
+
 // Лимиты и награды
 const quiet = (sp, seed) => { const s = G.newGame(seed || 1, 'reality', false, sp || 'half'); s.queue = []; s.phase = 'actions'; return s; };
 {
-  const g2 = M.gameById('zatrikion'); g2.ready = true; M.ENGINES.zatrikion = D; 
+  
   const s = quiet(), g0 = s.gold, u0 = s.unity; assert.strictEqual(L.why(s, 'dice', G), null); assert.strictEqual(L.why(s, 'morra', G), 'none', 'морра только для Константина');
   assert(L.start(s, 'dice', 'merchant', G)); assert.strictEqual(s.gold, g0 - 4); assert.strictEqual(L.why(s, 'zatrikion', G), 'busy');
   const t = s.t; G.endTurn(s); assert.strictEqual(s.t, t, 'ход нельзя закончить во время партии');
   assert.strictEqual(L.finish(s, 'gold', G), null); s.mini.state.over = 'win'; L.finish(s, 'gold', G); assert(s.gold === g0 + 4 && s.unity === u0 && s.mini === null);
-  assert.strictEqual(L.why(s, 'dice', G), 'same'); assert(L.start(s, 'zatrikion', 'merchant', G)); s.mini.state.over = 'win'; L.finish(s, 'unity', G); assert(s.gold === g0 + 4 && s.unity === u0 + 2);
+  assert.strictEqual(L.why(s, 'dice', G), 'same'); assert(L.start(s, 'zatrikion', 'page', G)); s.mini.state.over = 'win'; L.finish(s, 'unity', G); assert(s.gold === g0 + 4 && s.unity === u0 + 2);
   assert.strictEqual(L.why(s, 'hunt', G), 'turn');
   s.t = 1; assert(L.start(s, 'dice', 'monk', G)); L.giveUp(s); L.finish(s, 'lost', G); assert.strictEqual(s.gold, g0); s.t = 2; assert.strictEqual(L.why(s, 'dice', G), 'spent');
-  s.gold = 3; assert.strictEqual(L.why(s, 'zatrikion', G), 'gold'); assert(L.start(s, 'hunt', 'deer', G)); assert(s.gold === 3 && s.mini.stake === 0); s.mini.state.over = 'win'; const u1 = s.unity; L.finish(s, 'gold', G); assert(s.gold === 7 && s.unity === u1); s.t = 3; s.phase = 'events'; assert.strictEqual(L.why(s, 'hunt', G), 'event');
-  g2.ready = false; delete M.ENGINES.zatrikion; ok('2 партии на игру, 2 за ход и в разные игры, ставка 4, награда +4 или +2');
+  s.gold = 3; assert.strictEqual(L.why(s, 'zatrikion', G), 'gold'); assert(L.start(s, 'hunt', 'deer', G)); assert(s.gold === 3 && s.mini.stake === 0); s.mini.state.over = 'win'; const u1 = s.unity; L.finish(s, 'gold', G); assert(s.gold === 7 && s.unity === u1); { const z = quiet(9), a = z.gold; L.start(z, 'zatrikion', 'envoy', G); assert.strictEqual(z.gold, a - 4); z.mini.state.over = 'draw'; const x = L.finish(z, 'lost', G); assert(x.draw && z.gold === a && !z.mini); } s.t = 3; s.phase = 'events'; assert.strictEqual(L.why(s, 'hunt', G), 'event');
+  ok('2 партии на игру, 2 за ход и в разные игры, ставка 4, награда +4 или +2');
 }
 { const s = quiet(); s.t = 0; const h0 = s.history.length; L.start(s, 'dice', 'noble', G); s.mini.state.over = 'win'; L.finish(s, 'gold', G); G.endTurn(s); assert(s.history.length > h0); s.history.forEach(x => assert(!JSON.parse(x).mini)); const b = G.rewind(s, 0); assert(!b.leisure); ok('возврат в прошлое отменяет партию, незаконченная партия в снимок не попадает'); }
 
