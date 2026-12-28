@@ -41,6 +41,24 @@ for (const opp in M.CFG.dice.foes) {
   for (const opp in guess) { const a = rate(opp), b = rate(opp, true), c = rate(opp, false, 3); console.log('  ', opp, 'наугад', (a * 100).toFixed(0) + '%, поняв привычку', (b * 100).toFixed(0) + '%, всегда показывая 3:', (c * 100).toFixed(0) + '%'); assert(a > 0.46 && a < 0.54 && b > 0.6 && b < 0.75 && c < 0.45); }
 }
 
+// Тавла
+{
+  const T = M.Tavli, set = (o) => Object.assign(T.start(1, 'captain'), { turn: 'me', roll: [1], left: [1] }, o), b = (o) => { const p = Array(25).fill(0); for (const k in o) p[k] = o[k]; return p; };
+  const go = st => T.moves(st).map(m => m.from + '-' + m.to).sort().join(' ');
+  let s = set({ left: [2, 5], pts: b({ 2: -2, 5: -1, 9: 1 }), hand: { me: 4, foe: 2 } }); assert.strictEqual(go(s), '0-5', 'вход: закрытый пункт и чужая одиночка');
+  const m = T.move(s, 0, 5); assert(m.hit && s.hand.foe === 3 && s.pts[5] === 1); assert(T.back(s) && s.pts[5] === -1 && s.hand.foe === 2 && s.left.length === 2);
+  s = set({ left: [3], pts: b({ 18: 1, 23: 4 }), hand: { me: 0, foe: 5 } }); assert.strictEqual(go(s), '18-21', 'снимать рано');
+  s = set({ left: [2, 6], pts: b({ 19: 1, 23: 4 }), hand: { me: 0, foe: 5 } }); assert.strictEqual(go(s), '19-21 19-25 23-25'); T.move(s, 23, 25); assert.deepStrictEqual(s.left, [6], 'снимает меньшая кость'); assert(!T.done(s), 'кость нельзя пропустить');
+  s = set({ left: [1], pts: b({ 24: 1 }), hand: { me: 0, foe: 5 }, off: { me: 4, foe: 0 } }); T.move(s, 24, 25); assert.strictEqual(s.over, 'win');
+  s = set({ left: [1, 1], roll: [1, 1], pts: b({ 1: -2 }), hand: { me: 5, foe: 3 } }); assert(!T.moves(s).length && T.done(s) && s.turn === 'foe'); ok('тавла: вход, сбитие, закрытый пункт, снятие, обязательный ход, отмена');
+  const men = (s, k) => s.hand[k] + s.off[k] + s.pts.reduce((a, x) => a + Math.max(0, x * T.sign(k)), 0);
+  let turns = 0; const names = Object.keys(M.CFG.tavli.foes);
+  const duel = (i, opp, noise, check) => { const st = T.start(i * 7919 + 1, opp); while (!st.over) { assert(st.turns < 500); T.roll(st); const plan = st.turn === 'me' ? T.plan(st, noise) : T.foePlan(st); for (const x of plan) { assert(T.move(st, x[0], x[1]), 'недопустимый ход'); if (check) assert(men(st, 'me') === 5 && men(st, 'foe') === 5); } if (!st.over) assert(T.done(st), 'остались ходы'); } turns += st.turns; return st.over === 'win'; };
+  for (let i = 0; i < 1000; i++) duel(i, names[i % 3], 6, true); console.log('   1000 партий соперников, ходов в среднем', (turns / 1000).toFixed(0));
+  const res = names.map(o => [0, 14].map(n => { let w = 0; for (let i = 0; i < 400; i++) w += duel(i + 5000, o, n); return w / 400; })); names.forEach((o, i) => console.log('  ', o, 'сильный игрок', (res[i][0] * 100).toFixed(0) + '%, новичок', (res[i][1] * 100).toFixed(0) + '%'));
+  assert(res[0][0] > res[1][0] && res[1][0] > res[2][0]); ok('тавла: соперники разной силы ходят по правилам');
+}
+
 // Лимиты и награды
 const quiet = (sp, seed) => { const s = G.newGame(seed || 1, 'reality', false, sp || 'half'); s.queue = []; s.phase = 'actions'; return s; };
 {
@@ -74,5 +92,7 @@ for (const sp of ['half', 'season', 'chronicle']) {
 }
 { const s = quiet(); s.t = 2; const g = s.gold; G.startQuest(s, 'plethon'); G.leaveQuest(s); assert(s.phase === 'actions' && G.questState(s, 'plethon') === 'open'); G.startQuest(s, 'plethon'); G.resolveEvent(s, 2); assert.strictEqual(G.questState(s, 'plethon'), 'refused'); assert.strictEqual(G.questState(s, 'plethon2'), 'late');
   const z = quiet(); z.t = 10; z.used = { plethon: true, plethon2: true }; z.flags.pl1 = z.flags.pl2 = true; G.startQuest(z, 'plethon3'); G.resolveEvent(z, 1); assert.strictEqual(G.questState(z, 'plethon3'), 'wait'); z.t = 11; assert.strictEqual(G.questState(z, 'plethon3'), 'open'); z.t = 17; assert.strictEqual(G.questState(z, 'plethon3'), 'late'); ok('можно отложить, отказаться и опоздать'); }
-{ const s = quiet(); s.flags.constantine = true; assert.strictEqual(L.why(s, 'dice', G), 'none'); assert(L.start(s, 'morra', 'sailor', G)); assert(s.mini.state.log); L.giveUp(s); L.finish(s, 'lost', G); assert.strictEqual(L.why(s, 'morra', G), 'same'); ok('Константину доступна морра, кости закрыты'); }
+{ const s = quiet(); s.flags.constantine = true; assert.strictEqual(L.why(s, 'dice', G), 'none'); assert(L.start(s, 'morra', 'sailor', G)); assert(s.mini.state.log); L.giveUp(s); L.finish(s, 'lost', G); assert.strictEqual(L.why(s, 'morra', G), 'same'); ok('Константину доступна морра, кости закрыты');
+  const g0 = s.gold, u0 = s.unity; assert(L.start(s, 'tavli', 'captain', G)); assert(L.raise(s, G) && s.mini.stake === 8 && s.gold === g0 - 8); s.mini.state.over = 'win'; L.finish(s, 'unity', G); assert(s.gold === g0 && s.unity === u0 + 4);
+  s.t++; s.gold = 6; L.start(s, 'tavli', 'captain', G); assert(!L.raise(s, G) && s.gold === 2 && s.mini.stake === 4); L.giveUp(s); L.finish(s, 'lost', G); assert.strictEqual(s.gold, 2); ok('удвоение: доплата сразу, награда вдвое больше, без золота недоступно'); }
 console.log('Все проверки пройдены');

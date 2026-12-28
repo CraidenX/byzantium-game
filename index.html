@@ -662,6 +662,14 @@ body[data-ws="full"] .wrap.out{max-width:none}
 .tl{font-size:calc(13px*var(--fs));color:var(--muted);max-width:7.5em;line-height:1.1}.tc{height:calc(27px*var(--fs));border:1px solid var(--line);border-radius:6px;text-align:center;white-space:nowrap;overflow:hidden;line-height:calc(25px*var(--fs));background:rgba(10,5,14,.35)}
 .tc b{font-weight:normal;color:var(--gold2);font-size:calc(17px*var(--fs));margin-right:5px}.tc i{font-style:normal;color:var(--good);font-size:calc(12px*var(--fs));margin-left:2px}.tc small{color:var(--muted);font-size:calc(12px*var(--fs))}.tc.w{border-color:var(--good);background:rgba(80,160,90,.2)}.tc.l{border-width:2px}
 @media (max-width:600px){.mpick{grid-template-columns:1fr;gap:4px}.mpick>div{gap:5px}.tc b{margin-right:2px}.tl{max-width:5em}.mtape{gap:3px}.mtop{grid-template-columns:minmax(0,1fr);gap:7px}.mhands svg{height:min(112px,13vh)}.tc small,.tt span{display:none}.mfield .mtime{margin-top:4px}.mtop~.dsay{display:none}.mtop~.dmsg{margin-top:4px}.mpick>span{line-height:1.1}}
+.tvgrid{display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,2.3fr);gap:8px 16px;align-items:center}
+.tvside .dps{grid-template-columns:1fr}.tvboard{grid-column:2;grid-row:1/3;justify-self:center;width:100%;max-width:calc(56vh*1.43);cursor:pointer;touch-action:manipulation}.tvboard svg{display:block;width:100%;height:auto;user-select:none}
+.tvgrid .dn small{display:block}.tvn{font-size:10px;text-anchor:middle;fill:#f0d78c;opacity:.75}.tvc{font-size:12px;text-anchor:middle;fill:#fff6dc}
+.tvbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-self:start}.tvbtns .btn{padding:6px 8px}.tvbtns [data-tv=roll],.tvbtns [data-tv=double],.tvbtns [data-tv=yes],.tvbtns [data-tv=no]{grid-column:1/-1}.tvgrid .dkeys{grid-column:1/-1;margin:0}
+.tvside .dmsg{min-height:3em;display:flex;align-items:center;justify-content:center}
+.tvm{animation:tvm .38s ease-out}@keyframes tvm{from{transform:translate(var(--dx),var(--dy))}}
+.tvroll{animation:tvroll .4s ease-out}@keyframes tvroll{from{transform:translateY(-30px);opacity:0}}
+@media (max-width:600px){.tvgrid{grid-template-columns:minmax(0,1fr);gap:7px}.tvside .dps{grid-template-columns:1fr 1fr}.tvboard{grid-column:1;grid-row:auto;max-width:none}.tvside .dsay{display:none}.tvside .dmsg{min-height:2.7em}.tvgrid .dn b{font-size:calc(15px*var(--fs))}}
 @media (pointer:coarse){.dkeys{display:none}}
 @media (max-width:600px){.foes{grid-template-columns:1fr}.dbtns{grid-template-columns:repeat(3,1fr);gap:7px}.dbtns .dtake{grid-column:1/-1;order:-1;min-height:48px}.dp{gap:7px;padding:6px}.dp svg{width:40px;height:auto}.dn b{font-size:calc(16px*var(--fs))}.gh{flex-wrap:wrap}.gh>div{flex:1 0 calc(100% - 60px)}.gl{margin-left:56px}.dtable{max-width:none}.qline li{flex-wrap:wrap}.qline li .btn{margin-left:48px}.qhead{align-items:flex-start}}
 </style>
@@ -698,6 +706,10 @@ var MINI_CFG = {
     soldier:   { read: 0.10, angry: 0.6 },      // потеряв очко, чаще показывает 5
     mercenary: { read: 0.25, noRepeat: true },  // не повторяет прошлое число
     sailor:    { read: 0.45, climb: 0.12 }      // иногда прошлое число + 1
+  } },
+  // offerLead и acceptLag — доли оставшегося пути: при каком отрыве соперник удваивает и при каком отставании ещё соглашается
+  tavli: { men: 5, offerLead: 0.2, acceptLag: 0.4, weights: { hit: 6, point: 4, blot: 6, off: 3 }, foes: {
+    innkeeper: { noise: 14 }, courtier: { noise: 6 }, captain: { noise: 0 }
   } }
 };
 var GAMES = [
@@ -705,7 +717,7 @@ var GAMES = [
   { id: 'zatrikion', who: 'john',        icon: '♞', name: tx('Затрикион','Zatrikion'), desc: tx('Шахматы на круглой доске.','Chess on a round board.') },
   { id: 'hunt',      who: 'john',        icon: '🏹', name: tx('Охота','The Hunt'), desc: tx('Найти след, догнать зверя и не промахнуться.','Find the trail, run down the quarry and do not miss.') },
   { id: 'morra',     who: 'constantine', icon: '✋', ready: true, name: tx('Морра','Morra'), desc: tx('Угадать сумму пальцев и разгадать соперника.','Guess the sum of fingers and read your opponent.') },
-  { id: 'tavli',     who: 'constantine', icon: '⚪', name: tx('Тавла','Tavli'), desc: tx('Провести свои шашки через всю доску первым.','Be first to bring your pieces across the board.') },
+  { id: 'tavli',     who: 'constantine', icon: '⚪', ready: true, name: tx('Тавла','Tavli'), desc: tx('Провести свои шашки через всю доску первым.','Be first to bring your pieces across the board.') },
   { id: 'polo',      who: 'constantine', icon: '🐎', name: tx('Цыканион','Tzykanion'), desc: tx('Придворная конная игра с мячом.','The court ball game on horseback.') }
 ];
 function gameById(id) { return GAMES.filter(function (g) { return g.id === id; })[0]; }
@@ -772,6 +784,7 @@ var Morra = {
   // fingers и sum игрока; null — не успел
   play: function (st, fingers, sum) {
     if (st.over) return null;
+    st.open = 0;
     var foe = Morra.foePick(st), a = fingers >= 1 && fingers <= 5 ? fingers : 1 + Math.floor(rnd(st) * 5), late = !(sum >= a + 1 && sum <= a + 5);
     var total = a + foe.fingers, mine = !late && sum === total, his = foe.sum === total;
     var r = { a: a, b: foe.fingers, sa: late ? 0 : sum, sb: foe.sum, w: mine === his ? '' : mine ? 'me' : 'foe', both: mine && his, late: late };
@@ -780,6 +793,91 @@ var Morra = {
     if (st.me >= MINI_CFG.morra.target) st.over = 'win'; else if (st.foe >= MINI_CFG.morra.target) st.over = 'lose';
     return r;
   }
+};
+
+// ---- Тавла: у каждого 5 шашек, обе стороны идут от 1-го пункта к 24-му ----
+// pts[p] (p = 1…24): больше нуля — шашки императора, меньше — соперника; hand — за доской, off — сняты
+var Tavli = {
+  start: function (seed, opp) {
+    var n = MINI_CFG.tavli.men, st = { seed: seed >>> 0, opp: opp, pts: [], hand: { me: n, foe: n }, off: { me: 0, foe: 0 }, turn: 'me', turns: 0, roll: null, left: [], undo: [], plan: null, cube: 0, offer: null, last: null, over: null };
+    for (var i = 0; i < 25; i++) st.pts.push(0);
+    st.turn = st.first = rnd(st) < 0.5 ? 'me' : 'foe';
+    return st;
+  },
+  sign: function (side) { return side === 'me' ? 1 : -1; },
+  // Сколько пунктов осталось пройти всем шашкам стороны
+  path: function (st, side) { var k = Tavli.sign(side), sum = st.hand[side] * 25; for (var p = 1; p < 25; p++) if (st.pts[p] * k > 0) sum += (25 - p) * st.pts[p] * k; return sum; },
+  // Допустимые ходы оставшимися костями: from 0 — из-за доски, to 25 — снять (меньшей из подходящих костей)
+  moves: function (st) {
+    var side = st.turn, k = Tavli.sign(side), out = [], seen = {}, home = !st.hand[side], p;
+    if (st.over || st.offer || !st.roll) return out;
+    for (p = 1; p < 19 && home; p++) if (st.pts[p] * k > 0) home = false;
+    st.left.slice().sort().forEach(function (d) {
+      if (seen[d]) return; seen[d] = 1;
+      for (var f = 0; f < 25; f++) {
+        if (f === 0 ? !st.hand[side] : st.hand[side] || !(st.pts[f] * k > 0)) continue;
+        var to = Math.min(25, f + d);
+        if (to === 25 ? home && !out.some(function (x) { return x.from === f && x.to === 25; }) : st.pts[to] * k > -2) out.push({ from: f, to: to, die: d });
+      }
+    });
+    return out;
+  },
+  roll: function (st) {
+    if (st.over || st.offer || st.roll) return null;
+    st.roll = []; for (var i = 0; i < 3; i++) st.roll.push(1 + Math.floor(rnd(st) * 6));
+    st.left = st.roll.slice(); st.undo = []; st.last = null; return st.roll;
+  },
+  put: function (st, m) {   // сам ход, без проверок и отмены
+    var side = st.turn, k = Tavli.sign(side), other = side === 'me' ? 'foe' : 'me', hit = false;
+    if (m.from) st.pts[m.from] -= k; else st.hand[side]--;
+    if (m.to === 25) st.off[side]++;
+    else { if (st.pts[m.to] === -k) { st.pts[m.to] = 0; st.hand[other]++; hit = true; } st.pts[m.to] += k; }
+    st.left.splice(st.left.indexOf(m.die), 1);
+    if (st.off[side] === MINI_CFG.tavli.men) st.over = side === 'me' ? 'win' : 'lose';
+    return hit;
+  },
+  copy: function (st) { return { turn: st.turn, roll: st.roll, pts: st.pts.slice(), hand: { me: st.hand.me, foe: st.hand.foe }, off: { me: st.off.me, foe: st.off.foe }, left: st.left.slice() }; },
+  move: function (st, from, to) {
+    var m = Tavli.moves(st).filter(function (x) { return x.from === from && x.to === to; })[0];
+    if (!m) return null;
+    var c = Tavli.copy(st); st.undo.push({ pts: c.pts, hand: c.hand, off: c.off, left: c.left });
+    m.who = st.turn; m.hit = Tavli.put(st, m); st.last = { from: m.from, to: m.to, who: m.who, hit: m.hit }; return m;
+  },
+  back: function (st) {
+    var u = !st.over && st.turn === 'me' && st.undo.pop(); if (!u) return false;
+    st.pts = u.pts; st.hand = u.hand; st.off = u.off; st.left = u.left; st.last = null; return true;
+  },
+  // Завершить ход можно, только когда допустимых ходов не осталось
+  done: function (st) {
+    if (st.over || st.offer || !st.roll || Tavli.moves(st).length) return false;
+    st.turn = st.turn === 'me' ? 'foe' : 'me'; st.turns++; st.roll = null; st.left = []; st.undo = []; st.plan = null; return true;
+  },
+  // Оценка позиции для стороны side
+  score: function (st, side) {
+    var W = MINI_CFG.tavli.weights, other = side === 'me' ? 'foe' : 'me', k = Tavli.sign(side), v = Tavli.path(st, other) - Tavli.path(st, side) + W.off * st.off[side] + W.hit * st.hand[other], p, q;
+    for (p = 1; p < 25; p++) {
+      var n = st.pts[p] * k;
+      if (n >= 2) v += W.point;
+      if (n === 1) { var near = p <= 6 && st.hand[other]; for (q = Math.max(1, p - 6); q < p && !near; q++) near = st.pts[q] * k < 0; if (near) v -= W.blot * p / 12; }
+    }
+    return v;
+  },
+  // Лучшая цепочка ходов: перебор всех порядков костей
+  plan: function (st, noise) {
+    var side = st.turn, best = null, top = -1e9, seen = {};
+    (function walk(s, path) {
+      var list = Tavli.moves(s), key = s.pts.join() + '|' + s.hand.me + s.hand.foe + s.off[side] + '|' + s.left.slice().sort().join('');
+      if (seen[key]) return; seen[key] = 1;
+      if (!list.length) { var v = (s.over ? 1000 : Tavli.score(s, side)) + (noise ? (rnd(st) - 0.5) * 2 * noise : 0); if (v > top) { top = v; best = path; } return; }
+      list.forEach(function (m) { var c = Tavli.copy(s); Tavli.put(c, m); walk(c, path.concat([[m.from, m.to]])); });
+    })(Tavli.copy(st), []);
+    return best || [];
+  },
+  foePlan: function (st) { return Tavli.plan(st, MINI_CFG.tavli.foes[st.opp].noise); },
+  // Удвоение: одно на партию, перед своим броском
+  canDouble: function (st) { return !st.over && !st.cube && !st.offer && !st.roll; },
+  foeOffers: function (st) { return st.turn === 'foe' && Tavli.canDouble(st) && Tavli.path(st, 'foe') <= Tavli.path(st, 'me') * (1 - MINI_CFG.tavli.offerLead); },
+  foeAccepts: function (st) { return Tavli.path(st, 'foe') <= Tavli.path(st, 'me') * (1 + MINI_CFG.tavli.acceptLag); }
 };
 
 // ---- Партии на деньги: лимиты, ставка и награда. G — логика игры ----
@@ -812,18 +910,22 @@ var Leisure = {
     s.mini = { id: id, opp: opp, stake: MINI_CFG.stake, state: ENGINES[id].start(seed, opp) };
     return s.mini;
   },
+  // Удвоение ставки посреди партии: доплата списывается сразу, награда растёт вместе со ставкой
+  canRaise: function (s, G) { return !!s.mini && s.gold - G.chosenCost(s) >= MINI_CFG.stake; },
+  raise: function (s, G) { if (!Leisure.canRaise(s, G)) return false; G.applyEff(s, { gold: -MINI_CFG.stake }); s.mini.stake += MINI_CFG.stake; return true; },
+  times: function (m) { return Math.max(1, m.stake / MINI_CFG.stake); },
   // how: 'gold' или 'unity' после победы; после поражения не важно
   finish: function (s, how, G) {
     var m = s.mini; if (!m || !m.state.over) return null;
-    var win = m.state.over === 'win', eff = {};
-    if (win) { eff.gold = m.stake + (how === 'unity' ? 0 : MINI_CFG.winGold); if (how === 'unity') eff.unity = MINI_CFG.winUnity; s.leisure.won[m.id] = (s.leisure.won[m.id] || 0) + 1; }
+    var win = m.state.over === 'win', eff = {}, k = Leisure.times(m);
+    if (win) { eff.gold = m.stake + (how === 'unity' ? 0 : MINI_CFG.winGold * k); if (how === 'unity') eff.unity = MINI_CFG.winUnity * k; s.leisure.won[m.id] = (s.leisure.won[m.id] || 0) + 1; }
     G.applyEff(s, eff); s.mini = null;
-    return { win: win, how: how, eff: eff, stake: m.stake };
+    return { win: win, how: how, eff: eff, stake: m.stake, times: k };
   },
   giveUp: function (s) { if (s.mini && !s.mini.state.over) s.mini.state.over = 'lose'; }
 };
-var ENGINES = { dice: Dice, morra: Morra };
-root.MiniLogic = { CFG: MINI_CFG, GAMES: GAMES, gameById: gameById, ENGINES: ENGINES, Dice: Dice, Morra: Morra, Leisure: Leisure, rnd: rnd };
+var ENGINES = { dice: Dice, morra: Morra, tavli: Tavli };
+root.MiniLogic = { CFG: MINI_CFG, GAMES: GAMES, gameById: gameById, ENGINES: ENGINES, Dice: Dice, Morra: Morra, Tavli: Tavli, Leisure: Leisure, rnd: rnd };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script id="game-logic">
@@ -2466,7 +2568,7 @@ var ENDINGS = {
 };
 
 root.Game = {
-  armySize: armySize, minorOutcomes: minorOutcomes, EPILOGUES: EPILOGUES, VERSION: '1.12.0', LAST_TURN: LAST_TURN, STATS: STATS, ACTIONS: ACTIONS, HIST: HIST, RANDOM: RANDOM, ENDINGS: ENDINGS,
+  armySize: armySize, minorOutcomes: minorOutcomes, EPILOGUES: EPILOGUES, VERSION: '1.13.0', LAST_TURN: LAST_TURN, STATS: STATS, ACTIONS: ACTIONS, HIST: HIST, RANDOM: RANDOM, ENDINGS: ENDINGS,
   DIFFS: DIFFS, RULERS: RULERS, forecast: forecast, untilSiege: untilSiege,
   rewind: rewind, rewindsLeft: rewindsLeft, canRewind: canRewind, omen: omen, councilOpen: councilOpen,
   SPEEDS: SPEEDS, lastTurn: lastTurn, H: H, P: P, urbanChance: urbanChance, dateOf: function (s) { return dateLabel(s.t, s.speed); },
@@ -2892,6 +2994,7 @@ var Sound = (function () {
     crackle: function () { if (!live()) return; noise(0, 0.02 + Math.random() * 0.03, 0.03 + Math.random() * 0.03, 2500 + Math.random() * 2500); },
     distantDrum: function (v) { if (!live()) return; var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(90, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.35); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45); o.connect(g); g.connect(bus(c)); o.start(t); o.stop(t + 0.5); },
     dice:   function (k) { for (var i = 0; i < k * 2 + 1; i++) noise(0.08 + i * 0.09 + Math.random() * 0.05, 0.035, 0.14, 1500 + Math.random() * 1700); noise(0.7, 0.05, 0.12, 1100); },
+    piece:  function () { noise(0, 0.03, 0.14, 1100); tone(190, 0, 0.07, 'triangle', 0.06); },
     tick:   function () { tone(740, 0, 0.06, 'triangle', 0.05); },
     clap:   function () { noise(0, 0.05, 0.16, 1300); noise(0.02, 0.07, 0.08, 700); },
     coin:   function () { tone(1760, 0, 0.12, 'triangle', 0.05); tone(2349, 0.06, 0.18, 'triangle', 0.04); tone(2093, 0.13, 0.25, 'sine', 0.03); },
@@ -4754,6 +4857,7 @@ function renderPopup() {
       tx('<p><b style="color:var(--gold2);font-weight:normal">«Последние годы Константинополя»</b> — пошаговая историческая стратегия.</p>','<p><b style="color:var(--gold2);font-weight:normal">The Last Years of Constantinople</b> is a turn-based historical strategy game.</p>') +
       tx('<p>© 2026 Craiden_x. Все права защищены.<br>Идея, геймдизайн и историческая редактура — Craiden_x.<br>Код, тексты и иллюстрации созданы с помощью ИИ.</p>','<p>© 2026 Craiden_x. All rights reserved.<br>Concept, game design and historical editing – Craiden_x.<br>Code, text and illustrations created with the assistance of AI.</p>') +
       tx('<div class="lh" style="margin-top:12px"><span>ЧТО НОВОГО</span></div><ul>','<div class="lh" style="margin-top:12px"><span>WHAT\'S NEW</span></div><ul>') +
+      tx('<li><b>1.13.0</b> — вторая игра Константина: тавла, византийские нарды. Три соперника разной силы и удвоение ставки.</li>','<li><b>1.13.0</b> – Constantine\'s second game: tavli, Byzantine backgammon. Three opponents of different strength and a doubled stake.</li>') +
       tx('<li><b>1.12.0</b> — на досуге Константин играет в морру: три соперника, и у каждого своя привычка. В настройках появился спокойный темп.</li>','<li><b>1.12.0</b> – at leisure Constantine plays morra: three opponents, each with a habit of their own. A relaxed pace has been added to the settings.</li>') +
       tx('<li><b>1.11.0</b> — новый раздел «Активности»: дело Плифона теперь идёт по датам и не зависит от случая; на досуге можно сыграть в кости.</li>','<li><b>1.11.0</b> – new "Activities" section: Plethon\'s cause now follows set dates and no longer depends on chance; at leisure you can play dice.</li>') +
       tx('<li><b>1.10.0</b> — музыка на телефонах больше не хрипит и не пропадает; темы сменяют друг друга, в плеере есть кнопка «Следующая»; шкала громкости с шагом 10%; выбор размера текста на старте.</li>','<li><b>1.10.0</b> – music on phones no longer crackles or cuts out; themes now change by themselves, with a "Next" button in the player; volume scale in 10% steps; text size selection at the start.</li>') +
@@ -4861,7 +4965,16 @@ PORTRAITS.foe_monk = { mood: 'calm', hat: 'hood', beard: 'long', grey: true, rob
 PORTRAITS.foe_soldier = { mood: 'fierce', hat: 'cap', beard: 'mustache', robe: '#6a2a2a', capColor: '#4a4a52', bg: 'camp', dress: 'mail', scar: true, skin: '#c08a62', hair: '#3a2418', acc: 'sword' };
 PORTRAITS.foe_mercenary = { mood: 'proud', hat: 'sallet', beard: 'short', robe: '#2a4a6a', bg: 'lagoon', dress: 'plate', hair: '#7a4a28', fw: .96 };
 PORTRAITS.foe_sailor = { mood: 'kind', hat: 'cap', beard: 'long', grey: true, robe: '#2a4a5a', capColor: '#2a5a6a', bg: 'lagoon', skin: '#b07a54', fw: 1.05 };
+PORTRAITS.foe_innkeeper = { mood: 'kind', hat: 'none', beard: 'mustache', robe: '#7a5a34', bg: 'silk', hair: '#4a2a18', fw: 1.1, skin: '#d2a078' };
+PORTRAITS.foe_courtier = { mood: 'calm', hat: 'circlet', beard: 'pointed', robe: '#3a4a7a', bg: 'window', dress: 'silk', hair: '#3a2418', acc: 'scroll' };
+PORTRAITS.foe_captain = { mood: 'stern', hat: 'cap', beard: 'short', robe: '#8a2a2a', capColor: '#2a3a5a', bg: 'lagoon', dress: 'plate', hair: '#8a5a30', scar: true };
 var FOES = {
+  innkeeper: { pic: 'foe_innkeeper', name: tx('Трактирщик','Innkeeper'), about: tx('Слабый: играет ради беседы.','Weak: plays for the conversation.'),
+    say: [tx('За моим столом и купцы, и стражники равны.','At my table merchants and guards are equals.'), tx('Ох, не туда пошёл. Ну да ладно!','Oh, wrong move. Well, never mind!'), tx('Вина, государь? Под игру хорошо идёт.','Wine, Sire? It goes well with the game.')] },
+  courtier: { pic: 'foe_courtier', name: tx('Придворный','Courtier'), about: tx('Средний: играет ровно, но ошибается.','Average: steady, but makes mistakes.'),
+    say: [tx('Во дворце тоже ходят только вперёд.','In the palace, too, one only moves forward.'), tx('Одинокая фигура всегда в опасности.','A lone piece is always in danger.'), tx('Позвольте мне подумать, государь.','Allow me to think, Sire.')] },
+  captain: { pic: 'foe_captain', name: tx('Венецианский капитан','Venetian Captain'), about: tx('Сильный: ошибок не прощает.','Strong: forgives no mistakes.'),
+    say: [tx('В море главное — не оставлять корабль одного.','At sea, the main thing is never to leave a ship alone.'), tx('Ветер переменчив, расчёт — нет.','The wind changes, reckoning does not.'), tx('Венеция всегда считает ходы.','Venice always counts her moves.')] },
   soldier: { pic: 'foe_soldier', name: tx('Солдат','Soldier'), about: tx('Горяч: терпеть не может проигрывать.','Hot-headed: cannot stand losing.'),
     say: [tx('На стенах от скуки только морра и спасает.','On the walls, only morra saves us from boredom.'), tx('Ещё раз! Я почти угадал!','Again! I almost had it!'), tx('В карауле я обыграл всю башню.','On watch I beat the whole tower.')] },
   mercenary: { pic: 'foe_mercenary', name: tx('Генуэзский наёмник','Genoese Mercenary'), about: tx('Изворотлив: уверен, что его не угадать.','Slippery: sure that no one can guess him.'),
@@ -4875,7 +4988,7 @@ var FOES = {
   monk: { pic: 'foe_monk', name: tx('Учёный монах','Learned Monk'), about: tx('Расчётлив: меняет игру, когда вы близки к победе.','Calculating: changes his play when you are close to winning.'),
     say: [tx('Числа не лгут, государь. Лгут надежды.','Numbers do not lie, Sire. Hopes do.'), tx('Грех невелик, если играть без жадности.','It is a small sin, if one plays without greed.'), tx('Всё сущее есть число, учили древние.','All things are number, the ancients taught.')] }
 };
-var GAME_FOES = { dice: ['merchant', 'noble', 'monk'], morra: ['soldier', 'mercenary', 'sailor'] };
+var GAME_FOES = { dice: ['merchant', 'noble', 'monk'], morra: ['soldier', 'mercenary', 'sailor'], tavli: ['innkeeper', 'courtier', 'captain'] };
 // Спокойный темп: пока игрок не выбрал сам, берётся из настроек системы
 function calmOn() { return SETTINGS.calm === undefined ? !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) : SETTINGS.calm; }
 function calmLabel() { return calmOn() ? tx('🐢 Спокойный темп: вкл','🐢 Relaxed pace: on') : tx('🐢 Спокойный темп: выкл','🐢 Relaxed pace: off'); }
@@ -4938,10 +5051,11 @@ function miniClearTimers() { miniTimers.forEach(clearTimeout); miniTimers = []; 
 function openMini(m, fun) {
   if (miniEl) return;
   miniEl = document.createElement('div'); miniEl.id = 'mini';
-  miniEl.innerHTML = kiot('<div class="overlay"><div class="modal minig"><div class="mbar"><button class="icon-btn" data-m="help" aria-label="' + tx('Правила','Rules') + '">?</button><div class="mt"><h2>' + ML.gameById(m.id).name + '</h2><small>' + (fun ? tx('В удовольствие','For pleasure') : tx('Ставка: ','Stake: ') + m.stake + ' 💰') + '</small></div><button class="icon-btn" data-m="exit" aria-label="' + tx('Выйти','Leave') + '">✕</button></div><div class="mfield"></div><div class="mcover" hidden></div></div></div>');
+  miniEl.innerHTML = kiot('<div class="overlay"><div class="modal minig"><div class="mbar"><button class="icon-btn" data-m="help" aria-label="' + tx('Правила','Rules') + '">?</button><div class="mt"><h2>' + ML.gameById(m.id).name + '</h2><small>' + (fun ? tx('В удовольствие','For pleasure') : tx('Ставка: ','Stake: ') + '<span id="mstake">' + m.stake + '</span> 💰') + '</small></div><button class="icon-btn" data-m="exit" aria-label="' + tx('Выйти','Leave') + '">✕</button></div><div class="mfield"></div><div class="mcover" hidden></div></div></div>');
   document.body.appendChild(miniEl); app.inert = true; document.body.classList.add('mini-on');
   miniEl.addEventListener('click', miniClick); document.addEventListener('keydown', miniKey); document.addEventListener('visibilitychange', miniHide);
-  miniGame = MINI_UI[m.id]({ m: m, fun: fun, field: miniEl.querySelector('.mfield'), save: function () { if (!fun) save(); }, onEnd: function () { miniResult(); } });
+  miniGame = MINI_UI[m.id]({ m: m, fun: fun, field: miniEl.querySelector('.mfield'), save: function () { if (!fun) save(); }, onEnd: function () { miniResult(); },
+    canRaise: function () { return !fun && ML.Leisure.canRaise(S, G); }, raise: function () { var ok = ML.Leisure.raise(S, G); if (ok) miniEl.querySelector('#mstake').textContent = S.mini.stake; return ok; } });
   miniGame.fun = fun; miniGame.m = m;
   if (m.state.over) miniResult();
   else { SETTINGS.miniSeen = SETTINGS.miniSeen || {}; if (!SETTINGS.miniSeen[m.id]) { SETTINGS.miniSeen[m.id] = 1; saveSettings(); miniRules(); } else miniGame.start(); }
@@ -4973,15 +5087,15 @@ function miniResult() {
   win ? Sound.win() : Sound.fail();
   var h = '<div class="center mres"><div class="mico">' + (win ? '🏆' : '🎲') + '</div><h3>' + (win ? tx('Победа!','Victory!') : tx('Поражение','Defeat')) + '</h3><p>' + miniGame.summary() + '</p>';
   if (miniGame.fun) h += '<div class="row"><button class="btn" data-m="again">' + tx('Ещё раз','Play again') + '</button><button class="btn ghost" data-m="close">' + tx('Закрыть','Close') + '</button></div>';
-  else if (win) h += '<p>' + tx('Ставка возвращается. Как поступить с выигрышем?','Your stake is returned. What will you do with the winnings?') + '</p><div class="mprize"><button class="btn" data-m="gold">' + tx('Забрать себе','Keep it') + '<small>💰 +' + C.winGold + '</small></button><button class="btn" data-m="unity">' + tx('Раздать горожанам','Give it to the citizens') + '<small>🤝 +' + C.winUnity + '</small></button></div>';
+  else if (win) h += '<p>' + tx('Ставка возвращается. Как поступить с выигрышем?','Your stake is returned. What will you do with the winnings?') + '</p><div class="mprize"><button class="btn" data-m="gold">' + tx('Забрать себе','Keep it') + '<small>💰 +' + C.winGold * ML.Leisure.times(m) + '</small></button><button class="btn" data-m="unity">' + tx('Раздать горожанам','Give it to the citizens') + '<small>🤝 +' + C.winUnity * ML.Leisure.times(m) + '</small></button></div>';
   else h += '<p>' + tx('Ставка досталась сопернику.','Your opponent takes the stake.') + '</p><div class="row"><button class="btn" data-m="lost">' + tx('Закрыть','Close') + '</button></div>';
   miniCover(h + '</div>');
 }
 function miniSettle(how) {
   var id = S.mini.id, r = ML.Leisure.finish(S, how, G); if (!r) return;
   var g = ML.gameById(id).name;
-  if (r.win && how === 'unity') G.log(S, tx('<b>Досуг.</b> Император выиграл и раздал выигрыш горожанам. Игра: ','<b>Leisure.</b> The Emperor won and gave the winnings to the citizens. Game: ') + g + '. 🤝 +' + ML.CFG.winUnity);
-  else if (r.win) G.log(S, tx('<b>Досуг.</b> Император выиграл партию. Игра: ','<b>Leisure.</b> The Emperor won a game. Game: ') + g + '. 💰 +' + ML.CFG.winGold);
+  if (r.win && how === 'unity') G.log(S, tx('<b>Досуг.</b> Император выиграл и раздал выигрыш горожанам. Игра: ','<b>Leisure.</b> The Emperor won and gave the winnings to the citizens. Game: ') + g + '. 🤝 +' + ML.CFG.winUnity * r.times);
+  else if (r.win) G.log(S, tx('<b>Досуг.</b> Император выиграл партию. Игра: ','<b>Leisure.</b> The Emperor won a game. Game: ') + g + '. 💰 +' + ML.CFG.winGold * r.times);
   else G.log(S, tx('<b>Досуг.</b> Император проиграл ставку. Игра: ','<b>Leisure.</b> The Emperor lost his stake. Game: ') + g + '. 💰 −' + r.stake);
   save(); r.win && how !== 'unity' ? Sound.coin() : Sound.confirm(); closeMini();
 }
@@ -4989,7 +5103,7 @@ function miniClick(e) {
   Music.gesture();
   var b = e.target.closest('button'), a = b && b.getAttribute('data-m');
   if (b && b.getAttribute('aria-disabled') === 'true') return;
-  if (!a) { if (!e.target.closest('.mcover')) miniGame.tap(b); return; }
+  if (!a) { if (!e.target.closest('.mcover')) miniGame.tap(b, e); return; }
   if (a === 'help') { Sound.page(); miniRules(); }
   else if (a === 'calm') { SETTINGS.calm = !calmOn(); saveSettings(); Sound.click(); b.textContent = calmLabel(); }
   else if (a === 'exit') miniExit();
@@ -5017,8 +5131,8 @@ function playFun(id, opp) { openMini({ id: id, opp: opp, stake: 0, state: ML.ENG
 
 // ---- Кости ----
 var PIPS = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] };
-function dieFace(n) {
-  var bad = n === 1;
+function dieFace(n, plain) {
+  var bad = n === 1 && !plain;
   return '<rect x="-24" y="-22" width="48" height="48" rx="9" fill="#1a0c10" opacity=".45"/><rect x="-24" y="-24" width="48" height="48" rx="9" fill="' + (bad ? '#f0c0a8' : '#efe2c2') + '" stroke="' + (bad ? '#a02424' : '#8a6c3a') + '" stroke-width="' + (bad ? 3 : 1.6) + '"/><rect x="-20" y="-20" width="40" height="40" rx="7" fill="none" stroke="#fff8e4" stroke-width="1.2" opacity=".7"/>' +
     PIPS[n].map(function (p) { return '<circle cx="' + p[0] * 12 + '" cy="' + p[1] * 12 + '" r="' + (bad ? 7 : 4.6) + '" fill="' + (bad ? '#a02424' : '#2a1420') + '"/>'; }).join('');
 }
@@ -5156,7 +5270,7 @@ MINI_UI.morra = function (ctx) {
     miniLater(function () { n > 1 ? count(n - 1) : round(); }, 600);
   }
   function round() {
-    mode = 'pick'; pick = null; skip = null; hands(0, 0); buttons(); q('.msum b').textContent = '?'; text(tx('Покажите пальцы и назовите сумму!','Show your fingers and call the sum!'));
+    mode = 'pick'; pick = null; skip = null; st.open = 1; ctx.save(); hands(0, 0); buttons(); q('.msum b').textContent = '?'; text(tx('Покажите пальцы и назовите сумму!','Show your fingers and call the sum!'));
     span = calmOn() ? C.secondsCalm : C.seconds; until = performance.now() + span * 1000; clock();
   }
   function clock() {
@@ -5180,6 +5294,7 @@ MINI_UI.morra = function (ctx) {
     if (st.rounds - sayAt >= 3 && !st.over) { sayAt = st.rounds; say.textContent = tx('«','"') + foe.say[Math.floor(st.rounds / 3) % foe.say.length] + tx('»','"'); }
     skip = st.over ? ctx.onEnd : round; miniLater(skip, 1500);
   }
+  if (st.open) { M.play(st, null, null); ctx.save(); say.textContent = tx('Прерванный раунд засчитан как пропущенный.','The interrupted round counts as missed.'); }   // перезагрузка не даёт передумать
   hands(0, 0); score(); buttons();
   return {
     timed: true,
@@ -5202,6 +5317,163 @@ MINI_UI.morra = function (ctx) {
       else if (e.key === 'Backspace') { e.preventDefault(); pick = null; buttons(); }
     },
     summary: function () { return tx('Счёт: ','Score: ') + st.me + ' : ' + st.foe + '.'; }
+  };
+};
+
+// ---- Тавла ----
+MINI_UI.tavli = function (ctx) {
+  var st = ctx.m.state, T = ML.Tavli, N = ML.CFG.tavli.men, foe = FOES[ctx.m.opp], f = ctx.field, live = false, busy = false, sel = null, cur = -1, wait = null, sayAt = -4, shown = null;
+  var con = !S || S.flags.constantine, meP = con ? 'const11' : 'john8', meN = con ? tx('Константин XI','Constantine XI') : tx('Иоанн VIII','John VIII');
+  var side = function (k, pic, name) { return '<div class="dp" data-side="' + k + '">' + portrait(PORTRAITS[pic], 54) + '<div class="dn"><span>' + name + '</span><b></b><small></small></div></div>'; };
+  // Доска: нижний ряд слева направо 1–12, верхний справа налево 13–24; слева вход (внизу) и выход (вверху)
+  var X = function (p) { return p < 13 ? 58 + (p - 0.5) * 30 : 58 + (24.5 - p) * 30; }, W = 430, HH = 300;
+  function spot(p, i, k) {   // место i-й шашки; 0 — за доской, 25 — сняты
+    if (p === 0) return [k === 'me' ? 17 : 40, 276 - i * 19];
+    if (p === 25) return [k === 'me' ? 17 : 40, 24 + i * 19];
+    return [X(p), p < 13 ? 272 - i * 25 : 28 + i * 25];
+  }
+  function man(k, x, y, cls, d) {
+    return '<g class="' + (cls || '') + '" ' + (d ? 'style="--dx:' + d[0] + 'px;--dy:' + d[1] + 'px"' : '') + '><g transform="translate(' + x + ' ' + y + ')">' + (k === 'me' ?
+      '<circle r="12" cy="1.500" fill="#1a0c08" opacity=".5"/><circle r="12" fill="#f1e4c4" stroke="#9a7430" stroke-width="1.800"/><path d="M0 -7 V7 M-7 0 H7" stroke="#8a3aa0" stroke-width="3" stroke-linecap="round"/>' :
+      '<path d="M-5 -10.500 H5 L12 -4 V6 L5 13 H-5 L-12 6 V-4Z" fill="#1a0c08" opacity=".5"/><path d="M-5 -12 H5 L12 -5 V5 L5 12 H-5 L-12 5 V-5Z" fill="#4a1420" stroke="#e0a858" stroke-width="1.800"/><rect x="-4" y="-4" width="8" height="8" transform="rotate(45)" fill="none" stroke="#e0a858" stroke-width="2"/>') + '</g></g>';
+  }
+  f.innerHTML = '<div class="tvgrid"><div class="tvside"><div class="dps">' + side('me', meP, meN) + side('foe', foe.pic, foe.name) + '</div><p class="dmsg" aria-live="polite"></p><p class="dsay"></p></div><div class="tvboard"></div>' +
+    '<div class="tvbtns"><button class="btn" data-tv="roll">' + tx('Бросить кости','Roll the dice') + '</button><button class="btn" data-tv="done">' + tx('Готово','Done') + '</button><button class="btn ghost" data-tv="undo">' + tx('Отменить','Undo') + '</button><button class="btn ghost" data-tv="double"></button><button class="btn" data-tv="yes"></button><button class="btn ghost" data-tv="no">' + tx('Сдаться','Give up') + '</button></div>' +
+    '<p class="hint center dkeys">' + tx('Клавиши: стрелки и Enter — выбрать, Backspace — отменить, пробел — бросок или готово','Keys: arrows and Enter – choose, Backspace – undo, Space – roll or done') + '</p></div>';
+  var q = function (s) { return f.querySelector(s); }, msg = q('.dmsg'), say = q('.dsay'), board = q('.tvboard');
+  function text(t, cls) { msg.textContent = t; msg.className = 'dmsg' + (cls ? ' ' + cls : ''); }
+  function mine() { return live && !busy && st.turn === 'me' && !st.over && !st.offer; }
+  function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+  function froms() { return mine() ? uniq(T.moves(st).map(function (m) { return m.from; })) : []; }
+  function tos() { return mine() && sel !== null ? uniq(T.moves(st).filter(function (m) { return m.from === sel; }).map(function (m) { return m.to; })) : []; }
+  function top(p, k) { var n = p === 0 ? st.hand[k] : p === 25 ? st.off[k] : Math.max(0, st.pts[p] * T.sign(k)); return Math.max(0, p > 0 && p < 25 ? Math.min(n, 3) - 1 : n - 1); }
+  function draw(anim) {
+    var src = froms(); if (sel === null && src.length === 1) sel = src[0]; if (src.indexOf(sel) < 0) sel = src.length === 1 ? src[0] : null;
+    var dst = tos(), opts = sel === null ? src : dst, L = anim, h = '<svg viewBox="0 0 ' + W + ' ' + HH + '" role="img" aria-label="' + tx('Доска для тавлы','Tavli board') + '"><rect x="1.500" y="1.500" width="427" height="297" rx="12" fill="#5a3218" stroke="#d8b45a" stroke-width="2"/><rect x="58" y="10" width="360" height="280" rx="4" fill="#2c160d"/><rect x="5" y="10" width="47" height="132" rx="5" fill="#2c160d"/><rect x="5" y="158" width="47" height="132" rx="5" fill="#2c160d"/>', p, i, k;
+    for (p = 1; p < 25; p++) {
+      var x = X(p), low = p < 13;
+      h += '<path d="M' + (x - 14) + ' ' + (low ? 290 : 10) + ' h28 L' + x + ' ' + (low ? 178 : 122) + 'Z" fill="' + (p > 18 ? (p % 2 ? '#a8772a' : '#c99a44') : p % 2 ? '#8a5a30' : '#6a2a4a') + '" opacity=".85"/>' + '<text x="' + x + '" y="' + (low ? 188 : 118) + '" class="tvn">' + p + '</text>';
+    }
+    h += '<path d="M70 150 H398 q10 0 10 -8" fill="none" stroke="#d8b45a" stroke-width="2" stroke-dasharray="6 5" opacity=".55"/><path d="M403 145 l5 -9 l5 9Z" fill="#d8b45a" opacity=".7"/>';
+    h += '<text x="28" y="153" class="tvn">' + (st.hand.me || st.hand.foe ? tx('вход ↓','entry ↓') : tx('выход ↑','exit ↑')) + '</text>';
+    for (p = 0; p < 26; p++) ['me', 'foe'].forEach(function (k) {
+      var n = p === 0 ? st.hand[k] : p === 25 ? st.off[k] : Math.max(0, st.pts[p] * T.sign(k)), cap = p > 0 && p < 25 ? Math.min(n, 3) : n;
+      for (i = 0; i < cap; i++) {
+        var a = spot(p, i, k), d = null;
+        if (L && L.to === p && L.who === k && i === cap - 1) { var o = spot(L.from, L.from === 0 ? st.hand[k] : L.from > 0 && L.from < 25 ? Math.min(2, Math.max(0, st.pts[L.from] * T.sign(k))) : 0, k); d = [o[0] - a[0], o[1] - a[1]]; }
+        h += man(k, a[0], a[1], d ? 'tvm' : '', d);
+      }
+      if (p > 0 && p < 25 && n >= 3) { var c = spot(p, 2, k); h += '<circle cx="' + (c[0] + 9) + '" cy="' + (c[1] - 8) + '" r="8" fill="#120a18" stroke="#f0d78c"/><text x="' + (c[0] + 9) + '" y="' + (c[1] - 4) + '" class="tvc">' + n + '</text>'; }
+    });
+    // последний ход соперника — чтобы было видно, что изменилось
+    if (st.last && st.last.who === 'foe' && st.last.to < 25) { var z = spot(st.last.to, top(st.last.to, 'foe'), 'foe'); h += '<circle cx="' + z[0] + '" cy="' + z[1] + '" r="15.500" fill="none" stroke="#e0a858" stroke-width="1.500" stroke-dasharray="3 3"/>'; }
+    src.forEach(function (p) { var a = spot(p, top(p, 'me'), 'me'); h += '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="15" fill="none" stroke="' + (p === sel ? '#fff6dc' : '#7fd08a') + '" stroke-width="' + (p === sel ? 3.5 : 2) + '"/>'; });
+    dst.forEach(function (p) {
+      if (p === 25) h += '<rect x="7" y="12" width="43" height="128" rx="5" fill="#7fd08a" fill-opacity=".22" stroke="#7fd08a" stroke-width="2.500" stroke-dasharray="6 4"/>';
+      else { var low = p < 13; h += '<rect x="' + (X(p) - 14) + '" y="' + (low ? 176 : 11) + '" width="28" height="113" rx="5" fill="#7fd08a" fill-opacity=".2" stroke="#7fd08a" stroke-width="2.500" stroke-dasharray="6 4"/><path d="M' + (X(p) - 6) + ' ' + (low ? 164 : 128) + 'h12 l-6 ' + (low ? 8 : -8) + 'Z" fill="#7fd08a"/>'; }
+    });
+    if (cur >= 0 && opts.length) { var c = opts[cur % opts.length], a = spot(c, 0, 'me'); h += '<rect x="' + (a[0] - 15) + '" y="' + (c === 25 || c > 12 ? 9 : 175) + '" width="30" height="116" rx="6" fill="none" stroke="#fff" stroke-width="3"/>'; }
+    if (st.roll) {
+      var rest = st.left.slice();
+      h += '<g class="' + (L === 'roll' ? 'tvroll' : '') + '">' + st.roll.map(function (n, i) { var j = rest.indexOf(n), on = j >= 0; if (on) rest.splice(j, 1); return '<g transform="translate(' + (196 + i * 42) + ' 150) scale(.7)" opacity="' + (on ? 1 : .32) + '">' + dieFace(n, true) + '</g>'; }).join('') + '</g>';
+    }
+    board.innerHTML = h + '</svg>'; seats(); buttons();
+  }
+  function seats() {
+    ['me', 'foe'].forEach(function (k) { var el = q('[data-side="' + k + '"]'); el.classList.toggle('on', st.turn === k && !st.over); el.querySelector('b').textContent = tx('Снято ','Off ') + st.off[k] + ' / ' + N; el.querySelector('small').textContent = tx('путь: ','to go: ') + T.path(st, k); });
+  }
+  function buttons() {
+    var m = mine(), any = m && T.moves(st).length, off = st.offer === 'foe' && !st.over, set = function (k, vis, on, label) { var b = q('[data-tv="' + k + '"]'); b.hidden = !vis; b.setAttribute('aria-disabled', on ? 'false' : 'true'); if (label) b.textContent = label; };
+    set('roll', !off && !(st.turn === 'me' && st.roll), m && !st.roll); set('done', !off && st.turn === 'me' && !!st.roll, m && !any);
+    set('undo', !off && st.turn === 'me' && !!st.roll, m && st.undo.length > 0); set('double', !off && !ctx.fun && !st.cube && st.turn === 'me' && !st.roll, m && T.canDouble(st) && ctx.canRaise(), tx('Удвоить ставку','Double the stake'));
+    set('yes', off, live && !busy, tx('Принять: ещё ','Accept: add ') + ML.CFG.stake + ' 💰'); set('no', off, live && !busy);
+  }
+  function later(fn, ms) { wait = function () { wait = null; fn(); }; var id = miniLater(function () { if (wait) wait(); }, SETTINGS.anim ? ms : Math.min(ms, 350)); wait.id = id; }
+  function hurry() { if (!wait) return; var w = wait; clearTimeout(w.id); miniTimers.splice(miniTimers.indexOf(w.id), 1); w(); }
+  function finish() { busy = true; draw(); later(ctx.onEnd, 900); }
+  function step(m) { cur = -1; sel = null; draw(SETTINGS.anim ? m : null); Sound.piece(); if (m.hit) { miniLater(m.who === 'me' ? Sound.select : Sound.unselect, 120); } }
+  function next() {
+    if (!live) return;
+    if (st.over) { finish(); return; }
+    if (st.turn === 'me') {
+      busy = false;
+      if (st.offer === 'foe') text(foe.name + tx(' предлагает удвоить ставку. Отказ — поражение.',' offers to double the stake. Refusing means defeat.'));
+      else if (!st.roll) text(tx('Ваш ход: бросайте кости.','Your turn: roll the dice.'));
+      else if (!T.moves(st).length) {
+        if (!st.undo.length) { busy = true; text(tx('Ходов нет: кости сгорают.','No legal moves: the dice are lost.'), 'bad'); draw(); later(function () { T.done(st); ctx.save(); next(); }, 1300); return; }
+        text(tx('Ход сделан. Нажмите «Готово» или отмените.','Move complete. Press Done or undo.'));
+      } else text(st.hand.me ? tx('Введите шашку: выберите пункт.','Enter a piece: choose a point.') : sel === null ? tx('Выберите шашку, затем пункт.','Choose a piece, then a point.') : tx('Выберите подсвеченный пункт.','Choose a highlighted point.'));
+      draw(); return;
+    }
+    busy = true;
+    if (st.offer === 'foe') { busy = false; next.offer(); return; }
+    if (!st.roll) {
+      if (!ctx.fun && ctx.canRaise() && T.foeOffers(st)) { st.offer = 'foe'; ctx.save(); busy = false; next.offer(); return; }
+      if (st.turns - sayAt >= 6) { sayAt = st.turns; say.textContent = tx('«','"') + foe.say[Math.floor(st.turns / 6) % foe.say.length] + tx('»','"'); }
+      text(tx('Ходит соперник: ','Opponent\'s turn: ') + foe.name + '.'); draw();
+      later(function () { T.roll(st); st.plan = T.foePlan(st); ctx.save(); Sound.dice(2); draw(SETTINGS.anim ? 'roll' : null); later(next, 900); }, 600); return;
+    }
+    var left = T.moves(st);
+    if (!left.length) { if (!st.last) text(tx('У соперника нет ходов.','Your opponent has no legal moves.')); draw(); later(function () { T.done(st); ctx.save(); next(); }, st.last ? 500 : 1100); return; }
+    var pm = (st.plan && st.plan.shift()) || [left[0].from, left[0].to], m = T.move(st, pm[0], pm[1]) || T.move(st, left[0].from, left[0].to);
+    ctx.save(); step(m); if (m.hit) text(tx('Соперник сбил вашу шашку!','Your opponent hit your piece!'), 'bad'); later(next, 750);
+  }
+  next.offer = function () { text(foe.name + tx(' предлагает удвоить ставку. Отказ — поражение.',' offers to double the stake. Refusing means defeat.')); draw(); };
+  function go(from, to) { var m = mine() && T.move(st, from, to); if (!m) return; ctx.save(); step(m); if (st.over) { finish(); return; } next2(m); }
+  function next2(m) { if (!T.moves(st).length) text(tx('Ход сделан. Нажмите «Готово» или отмените.','Move complete. Press Done or undo.')); else text(m.hit ? tx('Шашка соперника сбита!','Your opponent\'s piece is hit!') : tx('Остались кости: продолжайте.','Dice remain: carry on.'), m.hit ? 'good' : ''); }
+  function press(k) {
+    if (k === 'yes' || k === 'no') {
+      if (st.offer !== 'foe' || !live) return;
+      st.offer = null;
+      if (k === 'yes') { if (!ctx.raise()) { st.offer = 'foe'; return; } st.cube = 1; ctx.save(); Sound.coin(); text(tx('Ставка удвоена.','The stake is doubled.')); busy = true; draw(); later(next, 800); }
+      else { st.over = 'lose'; ctx.save(); finish(); }
+      return;
+    }
+    if (!mine()) return;
+    if (k === 'roll' && !st.roll) { T.roll(st); ctx.save(); Sound.dice(2); sel = null; cur = -1; next(); if (SETTINGS.anim) draw('roll'); }
+    else if (k === 'done') { if (T.done(st)) { ctx.save(); Sound.click(); next(); } }
+    else if (k === 'undo') { if (T.back(st)) { ctx.save(); sel = null; cur = -1; Sound.unselect(); next(); } }
+    else if (k === 'double' && T.canDouble(st) && ctx.canRaise()) {
+      if (T.foeAccepts(st)) { if (!ctx.raise()) return; st.cube = 1; ctx.save(); Sound.coin(); next(); text(foe.name + tx(' согласен: ставка удвоена. Бросайте кости.',' agrees: the stake is doubled. Roll the dice.')); }
+      else { st.over = 'win'; st.fold = 1; ctx.save(); text(foe.name + tx(' отказывается и сдаётся!',' refuses and gives up!'), 'good'); finish(); }
+    }
+  }
+  function choose(p) {
+    if (tos().indexOf(p) >= 0) { go(sel, p); return; }
+    if (froms().indexOf(p) >= 0) { sel = sel === p ? null : p; cur = -1; Sound.click(); next(); }
+  }
+  draw(); if (st.offer === 'foe') buttons();
+  return {
+    rules: function () { return [
+      tx('У каждого 5 шашек за доской. Обе стороны идут одним путём, от пункта 1 к пункту 24, и снимают шашки. Кто первым снял все пять, тот победил.','Each side has 5 pieces off the board. Both travel the same way, from point 1 to point 24, and then bear off. First to bear off all five wins.'),
+      tx('За ход бросают три кости, каждая даёт один ход на своё число. Пока есть своя шашка за доской, сначала вводят её.','Three dice are rolled each turn, and each gives one move of its number. While you have a piece off the board, you must enter it first.'),
+      tx('Две чужие шашки закрывают пункт. Одинокую шашку можно сбить: она начнёт путь заново.','Two enemy pieces block a point. A lone piece can be hit and must start its journey again.'),
+      tx('Снимать можно, когда все шашки дошли до золотых пунктов 19–24. Если ход возможен, пропустить кость нельзя.','You may bear off once all your pieces have reached the golden points 19–24. If a move is possible, the die cannot be skipped.')].concat(ctx.fun ? [] : [
+      tx('Один раз за партию перед броском можно удвоить ставку. Соперник соглашается или сдаётся. Он тоже может предложить удвоение.','Once per game, before a roll, the stake can be doubled. The opponent agrees or gives up. They may offer it to you as well.')]); },
+    start: function () { live = true; if (!st.turns && !st.roll) say.textContent = st.turn === 'me' ? tx('Жребий ваш: вы ходите первым.','You won the draw: you go first.') : tx('Жребий решил: первым ходит соперник.','The draw is cast: your opponent goes first.'); next(); },
+    pause: function () { live = false; busy = false; wait = null; miniClearTimers(); if (st.over) miniLater(ctx.onEnd, 0); },
+    destroy: function () { live = false; wait = null; },
+    tap: function (b, e) {
+      if (b && b.hasAttribute('data-tv')) { press(b.getAttribute('data-tv')); return; }
+      if (busy) { hurry(); return; }                                                    // нажатие по столу ускоряет ход соперника
+      var svg = e && e.target.closest('.tvboard') && board.querySelector('svg'); if (!svg || !mine()) return;
+      // Пункты узкие, поэтому берём ближайший из доступных: промахнуться пальцем трудно
+      var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * HH, best = null, d0 = 1e9;
+      tos().concat(froms()).forEach(function (p, i, all) {
+        if (all.indexOf(p) !== i && tos().indexOf(p) < 0) return;
+        var px = p === 0 || p === 25 ? 28 : X(p), low = p < 13, d = Math.abs(px - x) + ((y > HH / 2) === low ? 0 : 200); if (d < d0) { d0 = d; best = p; }
+      });
+      if (best !== null && d0 < Math.max(26, 24 * W / r.width)) choose(best); else if (sel !== null) { sel = null; next(); }
+    },
+    key: function (e) {
+      var act = document.activeElement, onBtn = act && act.closest && act.closest('#mini button:not([aria-disabled="true"])'), src = sel === null ? froms() : tos();
+      if (/^Arrow/.test(e.key)) { if (!src.length) return; e.preventDefault(); if (onBtn) act.blur(); src = src.length; cur = cur < 0 ? (/Right|Up/.test(e.key) ? 0 : src - 1) : (cur + (/Right|Up/.test(e.key) ? 1 : src - 1)) % src; draw(); }
+      else if (e.key === 'Backspace') { e.preventDefault(); if (sel !== null && froms().length > 1) { sel = null; cur = -1; next(); } else press('undo'); }
+      else if (e.repeat || onBtn) return;
+      else if (e.key === 'Enter' && cur >= 0 && src.length) { e.preventDefault(); choose(src[cur % src.length]); }
+      else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (busy) hurry(); else press(st.roll ? 'done' : 'roll'); }
+    },
+    summary: function () { return st.fold ? tx('Соперник отказался от удвоения и сдался.','Your opponent refused the double and gave up.') : tx('Снято шашек: ','Pieces borne off: ') + st.off.me + ' : ' + st.off.foe + '.'; }
   };
 };
 
