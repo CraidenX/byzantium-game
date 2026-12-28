@@ -599,6 +599,56 @@ body[data-ws="full"] .wrap.out{max-width:none}
 .gate p.sample{font-size:calc(16px*var(--fs));min-height:4.5em;margin:12px 0}
 .gate p.sizenote{font-size:calc(13px*var(--fs));color:var(--muted);margin:10px 0 0}
 @media (max-width:600px){.sizes{grid-template-columns:1fr 1fr}.np{align-items:flex-start;flex-direction:column;gap:6px}.vol{gap:8px;flex-wrap:wrap}.vbs{flex:1 0 100%;max-width:none;order:-1}.vol b{flex:1;text-align:center;order:1}.vol .btn:last-of-type{order:2}}
+/* ---- 1.11: активности и мини-игры ---- */
+.hint{font-size:calc(14px*var(--fs));color:var(--muted);margin:8px 0}
+.qhead{display:flex;gap:14px;align-items:center;margin:12px 0}.qhead p{margin:0;flex:1}.qhead svg{flex:none}
+.qline{list-style:none;margin:14px 0;padding:0}
+.qline li{position:relative;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 0;margin-left:4px}
+.qline li:not(:last-child)::before{content:'';position:absolute;left:17px;top:50%;height:100%;width:2px;background:rgba(216,180,90,.35)}
+.qline i{position:relative;flex:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;border:1px solid var(--line);background:var(--bg);color:var(--muted)}
+.qline div{flex:1;min-width:0}.qline b{display:block;font-weight:normal;color:var(--text);font-size:calc(17px*var(--fs))}
+.qline small{color:var(--muted);font-size:calc(13px*var(--fs))}
+.q-done i{color:var(--good);border-color:var(--good)}.q-open i{color:var(--gold2);border-color:var(--gold);background:var(--purple)}.q-open b{color:var(--gold2)}
+.gcard{border:1px solid rgba(216,180,90,.4);border-radius:10px;background:linear-gradient(170deg,var(--panel2),var(--panel));padding:12px 14px;margin:10px 0}
+.gcard.soon{opacity:.6;border-style:dashed}
+.gh{display:flex;gap:12px;align-items:center}.gh>div{flex:1;min-width:0}
+.gh b{display:block;font-weight:normal;color:var(--gold2);font-size:calc(18px*var(--fs))}.gh small{color:var(--muted);font-size:calc(13.5px*var(--fs))}
+.gi{flex:none;font-size:26px;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;background:var(--bg)}
+.gl{flex:none;font-size:calc(13px*var(--fs));color:var(--gold)}
+.foes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.foe{display:flex;gap:9px;align-items:center;text-align:left;padding:8px;border:1px solid var(--line);border-radius:8px;background:rgba(10,5,14,.35);color:var(--text)}
+.foe svg{flex:none}.foe b{display:block;font-weight:normal;color:var(--gold2);font-size:calc(15px*var(--fs))}.foe small{color:var(--muted);font-size:calc(12.5px*var(--fs));line-height:1.25;display:block}
+.foe.on{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold) inset}.foe:hover{border-color:var(--gold)}
+#mini{position:fixed;inset:0;z-index:45}
+.mini-on{overflow:hidden}
+#mini [hidden]{display:none!important}
+#mini button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.mbar{display:flex;align-items:center;justify-content:space-between;gap:10px}.mt{flex:1;text-align:center}.mt small{color:var(--gold);font-size:calc(14px*var(--fs))}.mbar .icon-btn{width:44px;height:44px;flex:none}
+#mini .minig h2{margin:0;font-size:calc(24px*var(--fs))}#mini .minig h2::after{display:none}.mfield,.mcover{margin-top:10px}
+.dps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dp{display:flex;gap:10px;align-items:center;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:rgba(10,5,14,.35);opacity:.75}
+.dp.on{opacity:1;border-color:var(--gold2);box-shadow:0 0 0 1px var(--gold) inset}
+.dp svg{flex:none}.dn{flex:1;min-width:0;font-size:calc(14px*var(--fs));color:var(--muted)}.dn b{display:block;font-weight:normal;color:var(--gold2);font-size:calc(19px*var(--fs));white-space:nowrap}
+.dbar{position:relative;height:7px;border-radius:4px;background:#120a18;overflow:hidden;margin-top:3px}
+.dbar i,.dbar em{position:absolute;top:0;bottom:0;left:0;transition:width .35s,left .35s}.dbar i{background:linear-gradient(90deg,var(--purple2),var(--gold))}
+.dbar em{background:repeating-linear-gradient(45deg,var(--gold2) 0 4px,transparent 4px 7px)}
+.dtable{position:relative;margin:10px auto 4px;max-width:min(560px,58vh)}.dtable svg{display:block;width:100%;height:auto}
+.dcup{transition:transform .3s}
+.dbank{position:absolute;left:50%;top:7%;transform:translateX(-50%);text-align:center;line-height:1;pointer-events:none;background:rgba(18,10,24,.72);border-radius:8px;padding:4px 14px}
+.dbank small{font-size:calc(12px*var(--fs));color:var(--muted);margin-right:7px}.dbank b{font-weight:normal;color:var(--gold2);font-size:calc(24px*var(--fs));vertical-align:-2px}
+.dspin{animation:dspin .72s cubic-bezier(.2,.7,.3,1) backwards}
+@keyframes dspin{0%{transform:translate(var(--sx),10px) rotate(-540deg) scale(.7)}55%{transform:translate(0,-26px) rotate(-120deg) scale(1.12)}78%{transform:translate(0,5px) rotate(-20deg)}90%{transform:translate(0,-5px) rotate(4deg)}100%{transform:none}}
+.dmsg{text-align:center;margin:6px 0 0;min-height:1.5em;color:var(--text)}.dmsg.bad{color:var(--bad)}
+.dsay{text-align:center;margin:0 0 8px;min-height:1.4em;font-style:italic;color:var(--muted);font-size:calc(14px*var(--fs))}
+.dbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.dbtns .btn{min-height:56px;padding:7px 4px;line-height:1.2}.dbtns span,.dbtns small{display:block}.dbtns small{font-size:calc(12.5px*var(--fs));opacity:.85}
+.dbtns .dtake{background:linear-gradient(180deg,#b58a34,#7a5618)!important;color:#fff6dc}
+.btn[aria-disabled="true"]{opacity:.42;cursor:not-allowed}
+.mrules li{margin-bottom:9px}
+.mres h3{font-weight:normal;color:var(--gold2);font-size:calc(26px*var(--fs));margin:4px 0}.mico{font-size:54px;line-height:1.1}
+.mprize{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.mprize .btn{min-width:190px}.mprize small{display:block;font-size:calc(16px*var(--fs));margin-top:3px}
+@media (pointer:coarse){.dkeys{display:none}}
+@media (max-width:600px){.foes{grid-template-columns:1fr}.dbtns{grid-template-columns:repeat(3,1fr);gap:7px}.dbtns .dtake{grid-column:1/-1;order:-1;min-height:48px}.dp{gap:7px;padding:6px}.dp svg{width:40px;height:auto}.dn b{font-size:calc(16px*var(--fs))}.gh{flex-wrap:wrap}.gh>div{flex:1 0 calc(100% - 60px)}.gl{margin-left:56px}.dtable{max-width:none}.qline li{flex-wrap:wrap}.qline li .btn{margin-left:48px}.qhead{align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -611,6 +661,117 @@ body[data-ws="full"] .wrap.out{max-width:none}
 var LANG = 'ru';
 try { if ((JSON.parse(sessionStorage.getItem('constantinople-resume') || localStorage.getItem('constantinople-settings') || 'null') || {}).lang === 'en') LANG = 'en'; } catch (e) {}
 function tx(ru, en) { return LANG === 'en' ? en : ru; }
+</script>
+<script id="mini-logic">
+// ---------- Досуг: правила мини-игр. Чистая логика без интерфейса, запускается и в Node (tools/test-minigames.js) ----------
+(function (root) {
+'use strict';
+// Все числа мини-игр — здесь
+var MINI_CFG = {
+  stake: 4,          // ставка в партии на деньги; при победе возвращается
+  winGold: 4,        // выигрыш сверх ставки...
+  winUnity: 2,       // ...или единство, если раздать выигрыш горожанам
+  perGame: 2,        // партий на деньги в каждую игру за всё правление (6 игр × 2 = 12)
+  perTurn: 2,        // партий на деньги за ход, и обязательно в разные игры
+  dice: { target: 60, minTake: 1, foes: {
+    merchant: { dice: 2, stop: 10 },
+    noble:    { dice: 3, stop: 28 },
+    monk:     { dice: 3, stop: 18, careful: 14, alarm: 48, alarmStop: 24 }
+  } }
+};
+var GAMES = [
+  { id: 'dice',      who: 'john',        icon: '🎲', ready: true, name: tx('Кости','Dice'), desc: tx('Бросайте, копите очки и вовремя остановитесь: единица сжигает всё, что набрано за ход.','Roll, build up points and stop in time: a one burns everything gathered this turn.') },
+  { id: 'zatrikion', who: 'john',        icon: '♞', name: tx('Затрикион','Zatrikion'), desc: tx('Шахматы на круглой доске.','Chess on a round board.') },
+  { id: 'hunt',      who: 'john',        icon: '🏹', name: tx('Охота','The Hunt'), desc: tx('Найти след, догнать зверя и не промахнуться.','Find the trail, run down the quarry and do not miss.') },
+  { id: 'morra',     who: 'constantine', icon: '✋', name: tx('Морра','Morra'), desc: tx('Угадать сумму пальцев и разгадать соперника.','Guess the sum of fingers and read your opponent.') },
+  { id: 'tavli',     who: 'constantine', icon: '⚪', name: tx('Тавла','Tavli'), desc: tx('Провести свои шашки через всю доску первым.','Be first to bring your pieces across the board.') },
+  { id: 'polo',      who: 'constantine', icon: '🐎', name: tx('Цыканион','Tzykanion'), desc: tx('Придворная конная игра с мячом.','The court ball game on horseback.') }
+];
+function gameById(id) { return GAMES.filter(function (g) { return g.id === id; })[0]; }
+
+// Генератор с состоянием внутри партии: перезагрузка страницы не меняет следующий бросок
+function rnd(st) {
+  var t = st.seed = (st.seed + 0x6D2B79F5) >>> 0;
+  t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+
+// ---- Кости. Стороны: me — император, foe — соперник ----
+var Dice = {
+  start: function (seed, opp) {
+    var st = { seed: seed >>> 0, opp: opp, me: 0, foe: 0, bank: 0, last: null, turn: 'me', turns: 0, over: null };
+    st.turn = st.first = rnd(st) < 0.5 ? 'me' : 'foe';
+    return st;
+  },
+  burnChance: function (k) { return 1 - Math.pow(5 / 6, k); },
+  canTake: function (st) { return !st.over && st.bank >= MINI_CFG.dice.minTake; },
+  roll: function (st, k) {
+    if (st.over || !(k >= 1 && k <= 3)) return null;
+    var d = [], sum = 0, burn = false, i;
+    for (i = 0; i < k; i++) { d.push(1 + Math.floor(rnd(st) * 6)); sum += d[i]; if (d[i] === 1) burn = true; }
+    var r = { who: st.turn, dice: d, sum: sum, burn: burn, lost: burn ? st.bank : 0, win: false };
+    st.last = r;
+    if (burn) { st.bank = 0; Dice.pass(st); }
+    else { st.bank += sum; if (st[st.turn] + st.bank >= MINI_CFG.dice.target) { st[st.turn] += st.bank; st.bank = 0; st.over = st.turn === 'me' ? 'win' : 'lose'; r.win = true; } }
+    return r;
+  },
+  take: function (st) {
+    if (!Dice.canTake(st)) return null;
+    var r = { who: st.turn, take: st.bank }; st[st.turn] += st.bank; st.bank = 0; Dice.pass(st); return r;
+  },
+  pass: function (st) { st.turn = st.turn === 'me' ? 'foe' : 'me'; st.turns++; },
+  // Решение соперника: число костей или 0 — забрать
+  foePlan: function (st) {
+    var f = MINI_CFG.dice.foes[st.opp], b = st.bank;
+    if (f.alarm && st.me >= f.alarm) return b >= f.alarmStop ? 0 : f.dice;
+    if (b >= f.stop) return 0;
+    return f.careful && b >= f.careful ? 2 : f.dice;
+  }
+};
+
+// ---- Партии на деньги: лимиты, ставка и награда. G — логика игры ----
+var Leisure = {
+  data: function (s) { return s.leisure || { played: {}, won: {}, t: -1, now: [] }; },
+  left: function (s, id) { return MINI_CFG.perGame - (Leisure.data(s).played[id] || 0); },
+  today: function (s) { var d = Leisure.data(s); return d.t === s.t ? d.now : []; },
+  games: function (s) { var who = s.flags.constantine ? 'constantine' : 'john'; return GAMES.filter(function (g) { return g.who === who; }); },
+  // Почему нельзя сыграть на деньги: null — можно
+  why: function (s, id, G) {
+    var g = gameById(id), today = Leisure.today(s);
+    if (!g || !g.ready || Leisure.games(s).indexOf(g) < 0) return 'none';
+    if (s.mini) return 'busy';
+    if (s.phase !== 'actions') return 'event';
+    if (Leisure.left(s, id) <= 0) return 'spent';
+    if (today.indexOf(id) >= 0) return 'same';
+    if (today.length >= MINI_CFG.perTurn) return 'turn';
+    if (s.gold - G.chosenCost(s) < MINI_CFG.stake) return 'gold';
+    return null;
+  },
+  // Ставка и попытка списываются сразу: перезагрузка ничего не отменяет
+  start: function (s, id, opp, G) {
+    if (Leisure.why(s, id, G)) return null;
+    var d = s.leisure = s.leisure || { played: {}, won: {}, t: -1, now: [] };
+    if (d.t !== s.t) { d.t = s.t; d.now = []; }
+    d.now.push(id); d.played[id] = (d.played[id] || 0) + 1;
+    G.applyEff(s, { gold: -MINI_CFG.stake });
+    var no = 0; GAMES.forEach(function (g, i) { if (g.id === id) no = i; });
+    var seed = Math.floor(G.rngFor(s, 5000000 + s.t * 10 + no)() * 4294967296);
+    s.mini = { id: id, opp: opp, stake: MINI_CFG.stake, state: ENGINES[id].start(seed, opp) };
+    return s.mini;
+  },
+  // how: 'gold' или 'unity' после победы; после поражения не важно
+  finish: function (s, how, G) {
+    var m = s.mini; if (!m || !m.state.over) return null;
+    var win = m.state.over === 'win', eff = {};
+    if (win) { eff.gold = m.stake + (how === 'unity' ? 0 : MINI_CFG.winGold); if (how === 'unity') eff.unity = MINI_CFG.winUnity; s.leisure.won[m.id] = (s.leisure.won[m.id] || 0) + 1; }
+    G.applyEff(s, eff); s.mini = null;
+    return { win: win, how: how, eff: eff, stake: m.stake };
+  },
+  giveUp: function (s) { if (s.mini && !s.mini.state.over) s.mini.state.over = 'lose'; }
+};
+var ENGINES = { dice: Dice };
+root.MiniLogic = { CFG: MINI_CFG, GAMES: GAMES, gameById: gameById, ENGINES: ENGINES, Dice: Dice, Leisure: Leisure, rnd: rnd };
+})(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script id="game-logic">
 (function (root) {
@@ -1088,7 +1249,7 @@ var RANDOM = [
       opt(tx('Запретить Геннадию публично выступать против унии.','Forbid Gennadios from speaking publicly against the Union.'), { unity: -6, west: 3 }),
       opt(tx('Не препятствовать проповедям Геннадия.','Allow Gennadios to continue preaching.'), { unity: 2, west: -2 })
     ]; } },
-  { id: 'plethon', w: 2, cond: function (s) { return H(s) <= 14; }, title: tx('Философ из Мистры','The Philosopher of Mystras'),
+  { id: 'plethon', w: 2, quest: true, title: tx('Философ из Мистры','The Philosopher of Mystras'),
     text: tx('Из Мистры поступило послание престарелого философа Георгия Гемиста Плифона, одного из наиболее прославленных ученых мужей империи. На протяжении многих лет мыслитель рассуждает о причинах упадка ромейской державы и путях ее возрождения.<br><br>Плифон предлагает провести в Морее обширные преобразования, пересмотреть существующий порядок землевладения и создать многочисленное сословие воинов-земледельцев, способных обеспечивать себя собственным трудом и защищать родную землю с оружием в руках. Несмотря на необычность своих идей, философ убежден, что именно Морея может стать колыбелью возрожденного ромейского государства.','A letter has arrived from Mystras, written by the aged philosopher George Gemistos Plethon, one of the Empire\'s most renowned scholars. For many years, the thinker has pondered the causes of the decline of the Roman state and the paths to its revival.<br><br>Plethon advocates sweeping reforms in the Morea, a reorganisation of land ownership and the creation of a numerous class of farmer-soldiers capable of sustaining themselves through their own labour and defending their native land by force of arms. Unusual as his ideas may seem, the philosopher is convinced that the Morea could become the cradle of a reborn Roman state.'),
     note: tx('Георгий Гемист Плифон был одним из наиболее самобытных мыслителей поздней Римской империи. Во время пребывания в Италии в связи с Ферраро-Флорентийским собором его рассуждения о философии Платона произвели глубокое впечатление на итальянских гуманистов.<br><br>С деятельностью Плифона традиционно связывают возрождение интереса к платонизму в Италии и возникновение философского кружка во Флоренции под покровительством Козимо Медичи, известного как Платоновская академия. Идеи ромейского философа пережили гибель его родной державы, став частью интеллектуального наследия эпохи Возрождения.','George Gemistos Plethon was one of the most original thinkers of the late Roman Empire. During his stay in Italy in connection with the Council of Ferrara-Florence, his discourses on Plato\'s philosophy deeply impressed the Italian humanists.<br><br>Plethon\'s work is traditionally associated with the revival of interest in Platonism in Italy and the emergence of a philosophical circle in Florence under the patronage of Cosimo de\' Medici, known as the Platonic Academy. The Roman philosopher\'s ideas outlived his native Empire, becoming part of the intellectual heritage of the Renaissance.'),
     options: function () { return [
@@ -1414,7 +1575,7 @@ var MONEY_EVENTS = [
       opt(tx('Использовать также материалы заброшенных храмов.','Make use of materials from the abandoned churches as well.'), { walls: 11, unity: -5 }),
       opt(tx('Сохранить памятники прошлого.','Preserve the monuments of the past.'), {})
     ]; } },
-  { id: 'argyropoulos', w: 4, cond: function (s) { return s.flags.pl1 && H(s) >= 10 && H(s) <= 16; }, title: tx('Иоанн Аргиропул','John Argyropoulos'),
+  { id: 'argyropoulos', w: 4, quest: true, title: tx('Иоанн Аргиропул','John Argyropoulos'),
     text: tx('При монастыре Продрома преподает ученый Иоанн Аргиропул. Его увлеченные рассуждения о Платоне и Аристотеле привлекают не только учеников, но и представителей столичной знати. Некоторые книжники уже видят в нем достойного продолжателя дела Плифона и надеются, что император окажет молодому философу покровительство.','The scholar John Argyropoulos teaches at the Monastery of the Prodromos. His spirited lectures on Plato and Aristotle draw not only students but members of the capital\'s nobility. Some learned men already see in him a worthy successor to Plethon and hope the Emperor will extend his patronage to the young philosopher.'),
     note: tx('Иоанн Аргиропул принадлежал к числу выдающихся греческих ученых XV века. После падения Константинополя он продолжил преподавательскую деятельность в Италии, где знакомил гуманистов с греческим языком и философией античных мыслителей.','John Argyropoulos was among the outstanding Greek scholars of the fifteenth century. After the fall of Constantinople, he continued teaching in Italy, where he introduced the humanists to the Greek language and the philosophy of ancient thinkers.'),
     options: function () { return [
@@ -1613,19 +1774,19 @@ var MONEY_EVENTS = [
       opt(tx('Предоставить убежище беженцам из Эпира.','Grant refuge to refugees from Epirus.'), { garrison: 200, gold: -4 }, { req: function (s) { return s.gold >= 4; }, reqText: tx('Не хватает золота','Not enough gold') }),
       opt(tx('Воздержаться от вмешательства.','Refrain from intervening.'), {})
     ]; } },
-  { id: 'plethon2', w: 4, cond: function (s) { return s.flags.pl1 && H(s) >= 6 && H(s) <= 13; }, title: tx('«Законы» Плифона','Plethon\'s Laws'),
+  { id: 'plethon2', w: 4, quest: true, title: tx('«Законы» Плифона','Plethon\'s Laws'),
     text: tx('В Мистре распространяется рукопись нового труда Георгия Гемиста Плифона, озаглавленного «Законы». В нем престарелый философ предлагает ромеям обратиться к наследию древних эллинов и перестроить общество в соответствии с идеями Платона. Рассуждения Плифона о вере и государстве вызывают оживленный интерес среди учеников, но повергают в негодование местное духовенство.','A manuscript of George Gemistos Plethon\'s new work, entitled Laws, is circulating in Mystras. In it, the elderly philosopher proposes that the Romans return to the legacy of the ancient Hellenes and reform society in accordance with Plato\'s ideas. Plethon\'s reflections on religion and government excite keen interest among his pupils, but fill the local clergy with indignation.'),
     note: tx('В своем трактате «Законы» Плифон изложил необычную религиозно-философскую систему, во многом опиравшуюся на античную традицию. После его смерти Геннадий Схоларий распорядился уничтожить рукопись, и до наших дней дошли лишь отдельные ее фрагменты.','In his treatise Laws, Plethon expounded an unusual religious and philosophical system grounded largely in ancient traditions. Following his death, Gennadios Scholarios ordered the manuscript destroyed, and only fragments have survived to the present day.'),
     options: function () { return [
       opt(tx('Распорядиться о сохранении и переписывании рукописи.','Order the manuscript preserved and copied.'), { unity: -4, morea: 3 }, { fn: function (s) { s.flags.pl2 = true; } }),
       opt(tx('Не привлекать внимания к спорному сочинению.','Do not draw attention to the controversial work.'), {})
     ]; } },
-  { id: 'plethon3', w: 5, cond: function (s) { return s.flags.pl2 && H(s) >= 10 && H(s) <= 16; }, title: tx('Наследие Плифона','Plethon\'s Legacy'),
+  { id: 'plethon3', w: 5, quest: true, title: tx('Наследие Плифона','Plethon\'s Legacy'),
     text: tx('Георгий Гемист Плифон уже весьма преклонных лет, и его ученики опасаются, что после смерти наставника его дело будет предано забвению. Они предлагают основать в Мистре постоянную школу, где труды древних философов могли бы изучаться наряду с сочинениями отцов церкви, сохраняя для потомков бесценное наследие эллинской мысли.','George Gemistos Plethon is already of advanced age, and his pupils fear that his work will be forgotten after their teacher\'s death. They propose establishing a permanent school in Mystras, where the works of ancient philosophers might be studied alongside the writings of the Church Fathers, preserving the priceless heritage of Hellenic thought for future generations.'),
     note: tx('Плифон умер в начале 1450-х годов. В 1466 году итальянский кондотьер Сиджизмондо Малатеста перенес останки философа в Римини, где они были захоронены в его храме. Даже за пределами ромейских земель память о мыслителе продолжала жить.','Plethon died in the early 1450s. In 1466, the Italian condottiere Sigismondo Malatesta transferred the philosopher\'s remains to Rimini, where they were interred in his temple. The thinker\'s memory lived on even beyond the borders of the Roman lands.'),
     options: function () { return [
       opt(tx('Основать в Мистре философскую академию.','Establish an academy of philosophy in Mystras.'), { gold: -12, morea: 5, unity: -3, west: 3 }, { req: function (s) { return s.gold >= 12; }, reqText: tx('Не хватает золота','Not enough gold'), fn: function (s) { s.flags.pl3 = true; } }),
-      opt(tx('Отложить создание школы.','Postpone the establishment of the school.'), {})
+      opt(tx('Отложить создание школы.','Postpone the establishment of the school.'), {}, { later: true })
     ]; } },
   { id: 'census', w: 3, cond: function (s) { return H(s) >= 16; }, title: tx('Перепись Сфрандзи','Sphrantzes\'s Census'),
     text: tx('По вашему поручению Георгий Сфрандзи провел тайную перепись всех жителей столицы, способных носить оружие. Он учел не только профессиональных воинов, но и ремесленников, торговцев и духовных лиц. Принесенные им списки вызывают тревогу: для защиты столь протяженных укреплений людей пугающе мало.','At your command, George Sphrantzes has conducted a secret census of all inhabitants of the capital capable of bearing arms. He counted not merely professional soldiers, but also artisans, merchants and clergymen. The lists he brings are cause for alarm: there are frighteningly few men to defend such extensive fortifications.'),
@@ -1777,7 +1938,7 @@ var WHEN = {
   envoy: tx('в любое время','any time'), pope: tx('с января 1447 (полугодие ≥ 6)','from January 1447 (half-year ≥ 6)'), bride: tx('после воцарения Константина, до декабря 1451 (полугодие ≤ 15)','after Constantine\'s accession, until December 1451 (half-year ≤ 15)'),
   catalans: tx('в любое время','any time'), church_silver: tx('с января 1450 (полугодие ≥ 12)','from January 1450 (half-year ≥ 12)'), notaras: tx('в любое время','any time'),
   hunyadi: tx('с января 1446 по июнь 1448 (полугодие 4–8)','January 1446 to June 1448 (half-years 4–8)'), bessarion: tx('в любое время','any time'), famine: tx('в любое время','any time'), pirates: tx('в любое время','any time'),
-  scholarius: tx('с января 1449 (полугодие ≥ 10)','from January 1449 (half-year ≥ 10)'), plethon: tx('до июня 1451 (полугодие ≤ 14)','until June 1451 (half-year ≤ 14)'),
+  scholarius: tx('с января 1449 (полугодие ≥ 10)','from January 1449 (half-year ≥ 10)'), plethon: tx('активность: 1445 — июнь 1452 (полугодие 2–16)','activity: 1445 – June 1452 (half-years 2–16)'),
   thoisy: tx('до декабря 1445 (полугодие ≤ 3)','until December 1445 (half-year ≤ 3)'), thoisy2: tx('если в «Бургундских галерах» дали пристанище; до декабря 1446 (полугодие ≤ 5)','if shelter was granted in "Burgundian Galleys"; until December 1446 (half-year ≤ 5)'),
   theophilos: tx('с января 1450 (полугодие ≥ 12)','from January 1450 (half-year ≥ 12)'), kantakouzenos: tx('с января 1450 (полугодие ≥ 12)','from January 1450 (half-year ≥ 12)'),
   tithe: tx('с января 1447 (полугодие ≥ 6)','from January 1447 (half-year ≥ 6)'), magnates: tx('с января 1446 (полугодие ≥ 4)','from January 1446 (half-year ≥ 4)'),
@@ -1798,13 +1959,13 @@ var WHEN = {
   mark: tx('до декабря 1444 (полугодие ≤ 1)','until December 1444 (half-year ≤ 1)'), gennadios_debate: tx('с января 1450 (полугодие ≥ 12)','from January 1450 (half-year ≥ 12)'), patriarch: tx('1450–1451 (полугодие 12–15)','1450–1451 (half-years 12–15)'),
   helena: tx('после «Ссоры деспотов», до июня 1450 (полугодие ≤ 12)','after "Quarrel of the Despots", until June 1450 (half-year ≤ 12)'), mara: tx('при Константине, если он не женился; 1451 — середина 1452 (полугодие 14–16)','under Constantine, if unmarried; 1451 – mid-1452 (half-years 14–16)'),
   black_sea: tx('с июля 1450 по декабрь 1452 (полугодие 13–17)','July 1450 to December 1452 (half-years 13–17)'), athens: tx('1445–1447 (полугодие 2–6)','1445–1447 (half-years 2–6)'), epirus: tx('1448–1449 (полугодие 8–11)','1448–1449 (half-years 8–11)'),
-  plethon2: tx('если поддержали реформы Плифона; 1447–1450 (полугодие 6–13)','if Plethon\'s reforms were supported; 1447–1450 (half-years 6–13)'), plethon3: tx('если сохранили «Законы»; 1449–1452 (полугодие 10–16)','if the "Laws" were preserved; 1449–1452 (half-years 10–16)'),
+  plethon2: tx('активность: если поддержали реформы Плифона; 1447 — июнь 1452 (полугодие 6–16)','activity: if Plethon\'s reforms were supported; 1447 – June 1452 (half-years 6–16)'), plethon3: tx('активность: если сохранили «Законы»; 1449 — июнь 1452 (полугодие 10–16)','activity: if the "Laws" were preserved; 1449 – June 1452 (half-years 10–16)'),
   citizens_walls: tx('единство ≥ 60, с января 1446 (полугодие ≥ 4)','Unity ≥ 60, from January 1446 (half-year ≥ 4)'), volunteers: tx('единство ≥ 55, с января 1447 (полугодие ≥ 6)','Unity ≥ 55, from January 1447 (half-year ≥ 6)'), donations: tx('единство ≥ 65, в любое время','Unity ≥ 65, any time'),
   hosp_pirates: tx('с января 1446 (полугодие ≥ 4)','from January 1446 (half-year ≥ 4)'), theodore: tx('середина 1447 — середина 1448 (полугодие 7–8)','mid-1447 – mid-1448 (half-years 7–8)'),
   selymbria: tx('после «Смерти деспота Феодора»; 1448–1450 (полугодие 9–12)','after "Death of Despot Theodore"; 1448–1450 (half-years 9–12)'), pantokrator: tx('с января 1447 (полугодие ≥ 6)','from January 1447 (half-year ≥ 6)'),
   palaces: tx('в любое время','any time'), aqueduct: tx('в любое время','any time'), thieves: tx('с января 1445 (полугодие ≥ 2)','from January 1445 (half-year ≥ 2)'), pastures: tx('в любое время','any time'),
   empty_quarters: tx('с января 1446 (полугодие ≥ 4)','from January 1446 (half-year ≥ 4)'), spolia: tx('с января 1448 (полугодие ≥ 8)','from January 1448 (half-year ≥ 8)'),
-  argyropoulos: tx('если поддержали реформы Плифона; 1449–1452 (полугодие 10–16)','if Plethon\'s reforms were supported; 1449–1452 (half-years 10–16)'), hesychasm: tx('в любое время','any time'),
+  argyropoulos: tx('активность: если поддержали реформы Плифона; 1450 — июнь 1452 (полугодие 12–16)','activity: if Plethon\'s reforms were supported; 1450 – June 1452 (half-years 12–16)'), hesychasm: tx('в любое время','any time'),
   heir: tx('при Константине, с января 1451 (полугодие ≥ 14)','under Constantine, from January 1451 (half-year ≥ 14)'), feud: tx('единство < 40, с января 1446 (полугодие ≥ 4)','Unity < 40, from January 1446 (half-year ≥ 4)'),
   fleet: tx('с января 1447 (полугодие ≥ 6)','from January 1447 (half-year ≥ 6)'), fruzhin: tx('до декабря 1445 (полугодие ≤ 2)','until December 1445 (half-year ≤ 2)'), albanians1: tx('с июля 1445 по июнь 1449 (полугодие 3–10)','July 1445 to June 1449 (half-years 3–10)'),
   albanians2: tx('если албанцам дали землю; 1448–1452 (полугодие 9–16)','if the Albanians were given land; 1448–1452 (half-years 9–16)'), albanians3: tx('если отказали стратиотам; с июля 1449 (полугодие ≥ 11)','if the stratiots were refused; from July 1449 (half-year ≥ 11)'),
@@ -1887,7 +2048,7 @@ function log(s, text) { s.log.unshift({ t: s.t, d: dateLabel(s.t, s.speed), text
 var MAX_EVENTS = 2; // больше двух событий за ход — только если сюжетное событие не может ждать
 
 function pickRandomEvent(s, r) {
-  var pool = RANDOM.filter(function (e) { return !s.used[e.id] && (!e.cond || e.cond(s)); });
+  var pool = RANDOM.filter(function (e) { return !e.quest && !s.used[e.id] && (!e.cond || e.cond(s)); });
   if (!pool.length) return null;
   var total = 0; pool.forEach(function (e) { total += e.w; });
   var x = r() * total;
@@ -1934,7 +2095,7 @@ function startTurn(s) {
   if (s.t > 0 && s.queue.length < MAX_EVENTS && (s.queue.length === 0 || P(s) === 1 || r() < 1 / P(s))) {
     var ev = pickRandomEvent(s, r);
     if (!ev) {                                    // все события уже были — повторяем одно из прошлых, но не вчерашнее
-      var again = RANDOM.filter(function (e) { return e.id !== s.lastRandom && (!e.cond || e.cond(s)); });
+      var again = RANDOM.filter(function (e) { return !e.quest && e.id !== s.lastRandom && (!e.cond || e.cond(s)); });
       if (again.length) ev = again[Math.floor(r() * again.length)];
     }
     if (ev) { s.queue.push(ev.id); s.used[ev.id] = true; s.lastRandom = ev.id; }
@@ -1947,6 +2108,28 @@ function startTurn(s) {
 function currentEvent(s) { return s.queue.length ? eventById(s.queue[0]) : null; }
 
 function optionAvailable(s, o) { return !o.req || o.req(s); }
+
+// ---------- Дело Плифона: шаги открываются по датам и ждут игрока в «Активностях» ----------
+// from — полугодие, с которого шаг доступен; need — какое решение должно быть принято раньше; ok — флаг согласия
+var QUEST = [
+  { id: 'plethon', from: 2, ok: 'pl1' }, { id: 'plethon2', from: 6, need: 'pl1', ok: 'pl2' },
+  { id: 'plethon3', from: 10, need: 'pl2', ok: 'pl3' }, { id: 'argyropoulos', from: 12, need: 'pl1', ok: 'argyro' }
+];
+var QUEST_END = 16; // январь — июнь 1452
+function questState(s, id) {
+  var q = QUEST.filter(function (x) { return x.id === id; })[0], prev = QUEST.filter(function (x) { return x.ok === q.need; })[0];
+  if (s.flags[q.ok]) return 'done';
+  if (s.used[id]) return 'refused';
+  if (H(s) > QUEST_END || (prev && s.used[prev.id] && !s.flags[q.need])) return 'late';
+  if (H(s) < q.from) return 'date';
+  if (q.need && !s.flags[q.need]) return 'need';
+  return s.questT === s.t ? 'wait' : 'open';
+}
+function startQuest(s, id) {
+  if (s.phase !== 'actions' || s.mini || questState(s, id) !== 'open') return false;
+  s.quest = id; s.queue.unshift(id); s.hideEvent = false; s.phase = 'events'; return true;
+}
+function leaveQuest(s) { if (!s.quest) return; s.queue.shift(); s.quest = null; s.phase = s.queue.length ? 'events' : 'actions'; }
 
 function resolveEvent(s, idx) {
   var ev = currentEvent(s);
@@ -1966,6 +2149,7 @@ function resolveEvent(s, idx) {
   s.lastResult = { title: ev.title, choice: o.text, text: msg, eff: o.eff, delta: delta };
   log(s, '<b>' + ev.title + '.</b> ' + o.text + (msg ? ' — ' + msg : ''));
   s.queue.shift();
+  if (ev.quest) { s.quest = null; s.questT = s.t; if (!o.later) s.used[ev.id] = true; }
   s.hideEvent = false;
   while (s.chosen.length && chosenCost(s) > Math.max(0, s.gold)) s.chosen.pop(); // событие могло опустошить казну
   if (!s.queue.length) s.phase = 'actions';
@@ -1988,7 +2172,7 @@ function toggleAction(s, id) {
 }
 
 function endTurn(s) {
-  if (s.queue.length || s.chosen.length > 2 || (s.phase !== 'actions' && s.phase !== 'events')) return;
+  if (s.mini || s.queue.length || s.chosen.length > 2 || (s.phase !== 'actions' && s.phase !== 'events')) return;
   s.prev = snapshot(s);
   var names = [];
   s.counts = s.counts || {};
@@ -2229,7 +2413,7 @@ var ENDINGS = {
 };
 
 root.Game = {
-  armySize: armySize, minorOutcomes: minorOutcomes, EPILOGUES: EPILOGUES, VERSION: '1.10.0', LAST_TURN: LAST_TURN, STATS: STATS, ACTIONS: ACTIONS, HIST: HIST, RANDOM: RANDOM, ENDINGS: ENDINGS,
+  armySize: armySize, minorOutcomes: minorOutcomes, EPILOGUES: EPILOGUES, VERSION: '1.11.0', LAST_TURN: LAST_TURN, STATS: STATS, ACTIONS: ACTIONS, HIST: HIST, RANDOM: RANDOM, ENDINGS: ENDINGS,
   DIFFS: DIFFS, RULERS: RULERS, forecast: forecast, untilSiege: untilSiege,
   rewind: rewind, rewindsLeft: rewindsLeft, canRewind: canRewind, omen: omen, councilOpen: councilOpen,
   SPEEDS: SPEEDS, lastTurn: lastTurn, H: H, P: P, urbanChance: urbanChance, dateOf: function (s) { return dateLabel(s.t, s.speed); },
@@ -2237,7 +2421,8 @@ root.Game = {
   newGame: newGame, dateLabel: dateLabel, yearOf: yearOf, income: income, upkeep: upkeep, threatGrowth: threatGrowth,
   describeEff: describeEff, applyEff: applyEff, currentEvent: currentEvent, evText: evText, optionAvailable: optionAvailable,
   resolveEvent: resolveEvent, toggleAction: toggleAction, canChoose: canChoose, chosenCost: chosenCost,
-  actionById: actionById, endTurn: endTurn, siegeScore: siegeScore, siegeDone: siegeDone, rnd: rnd
+  actionById: actionById, endTurn: endTurn, siegeScore: siegeScore, siegeDone: siegeDone, rnd: rnd,
+  QUEST: QUEST, QUEST_END: QUEST_END, questState: questState, startQuest: startQuest, leaveQuest: leaveQuest, log: log, rngFor: rngFor
 };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
@@ -2653,6 +2838,7 @@ var Sound = (function () {
         g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.015, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.07); o.connect(g); g.connect(bus(c)); o.start(t0); o.stop(t0 + 0.08); } },
     crackle: function () { if (!live()) return; noise(0, 0.02 + Math.random() * 0.03, 0.03 + Math.random() * 0.03, 2500 + Math.random() * 2500); },
     distantDrum: function (v) { if (!live()) return; var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(90, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.35); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45); o.connect(g); g.connect(bus(c)); o.start(t); o.stop(t + 0.5); },
+    dice:   function (k) { for (var i = 0; i < k * 2 + 1; i++) noise(0.08 + i * 0.09 + Math.random() * 0.05, 0.035, 0.14, 1500 + Math.random() * 1700); noise(0.7, 0.05, 0.12, 1100); },
     coin:   function () { tone(1760, 0, 0.12, 'triangle', 0.05); tone(2349, 0.06, 0.18, 'triangle', 0.04); tone(2093, 0.13, 0.25, 'sine', 0.03); },
     page:   function () { noise(0, 0.18, 0.06, 3000); noise(0.12, 0.12, 0.04, 2200); },
     toll:   function () { bell(196, 0, 0.12); bell(196, 1.4, 0.07); },
@@ -4122,6 +4308,7 @@ function renderGame() {
 
   h += '<div class="rulers">' + rulerCard(s.ruler) + rulerCard(s.sultan, true) + '</div>';
   h += tx('<div class="toolbar"><button class="btn ghost" data-a="council">🛡 Военный совет','<div class="toolbar"><button class="btn ghost" data-a="council">🛡 War Council') + (G.councilOpen(s) ? '' : ' 🔒') + '</button>' +
+    (done ? '' : '<button class="btn ghost" data-a="acts">' + actsBtnLabel() + '</button>') +
     '<button class="btn ghost" data-a="hall">' + hallBtnLabel() + '</button>' + (DEV ? tx('<button class="btn ghost" data-a="dev">⚙ Разработчик</button>','<button class="btn ghost" data-a="dev">⚙ Developer</button>') : '') + '</div>';
 
   h += '<div class="stats">' +
@@ -4204,6 +4391,7 @@ function renderGame() {
 
   h += renderOverlay() + renderPopup();
   app.innerHTML = h;
+  if (s.mini && !miniEl) openMini(s.mini, false);   // партия, прерванная перезагрузкой, продолжается
 }
 
 // Окна партии — киот: карниз с медальоном, колонны и цоколь вокруг прокручиваемого окна
@@ -4259,6 +4447,7 @@ function eventModal() {
     h += '<button class="opt" data-opt="' + i + '" ' + (ok ? '' : 'disabled') + '><span class="num" aria-hidden="true">' + 'ΑΒΓΔΕϚΖ'.charAt(i) + '</span><span class="t">' + o.text + '</span>' +
       chips(o.eff, s) + (o.hint ? '<span class="hint">' + o.hint + '</span>' : '') + (ok ? '' : '<span class="why">' + (o.reqText || tx('Недоступно','Unavailable')) + '</span>') + '</button>';
   });
+  if (s.quest === ev.id) return h + '</div><div class="row"><button class="btn ghost" data-a="leave-quest">' + tx('Не сейчас','Not now') + '</button></div></div></div>';
   return h + tx('</div><div class="row"><button class="btn ghost" data-a="defer">Отложить решение — посмотреть ресурсы</button></div></div></div>','</div><div class="row"><button class="btn ghost" data-a="defer">Postpone decision – check resources</button></div></div></div>');
 }
 
@@ -4383,6 +4572,7 @@ function renderPopup() {
       tx('<p style="color:var(--muted);font-size:calc(14px*var(--fs))">Статьи Исторического зала открываются при знакомстве с людьми и событиями в ходе игры. Однажды открытая статья остается доступной во всех последующих партиях.</p>','<p style="color:var(--muted);font-size:calc(14px*var(--fs))">History Hall articles are unlocked as you encounter people and events in the game. Once unlocked, they remain available in all subsequent playthroughs.</p>') + hh +
       tx('<div class="row"><button class="btn" data-a="close-popup">Закрыть</button></div></div></div>','<div class="row"><button class="btn" data-a="close-popup">Close</button></div></div></div>');
   }
+  if (popup === 'acts') return actsPopup();
   if (popup === 'council') {
     if (!G.councilOpen(S)) {
       return tx('<div class="overlay"><div class="modal center"><div class="kicker">🛡 Военный совет</div><h2>Совет ещё не собран</h2>','<div class="overlay"><div class="modal center"><div class="kicker">🛡 War Council</div><h2>The Council Has Not Yet Convened</h2>') +
@@ -4422,6 +4612,7 @@ function renderPopup() {
       tx('<div class="row"><button class="btn ghost" data-dev="gold">+50 золота</button><button class="btn ghost" data-dev="west">+20 Запад</button>','<div class="row"><button class="btn ghost" data-dev="gold">+50 gold</button><button class="btn ghost" data-dev="west">+20 Western Aid</button>') +
       tx('<button class="btn ghost" data-dev="unity">+20 единство</button><button class="btn ghost" data-dev="threat">−20 угроза</button>','<button class="btn ghost" data-dev="unity">+20 Unity</button><button class="btn ghost" data-dev="threat">−20 Threat</button>') +
       tx('<button class="btn ghost" data-dev="walls">+20 стены</button><button class="btn ghost" data-dev="garrison">+1000 воинов</button></div>','<button class="btn ghost" data-dev="walls">+20 Walls</button><button class="btn ghost" data-dev="garrison">+1000 soldiers</button></div>') +
+      '<div class="row"><select id="devMini" class="sel">' + Object.keys(GAME_FOES).map(function (g) { return GAME_FOES[g].map(function (k) { return '<option value="' + g + ':' + k + '">' + ML.gameById(g).name + ' · ' + FOES[k].name + '</option>'; }).join(''); }).join('') + '</select><button class="btn ghost" data-dev="mini">' + tx('Мини-игра','Mini-game') + '</button><button class="btn ghost" data-dev="minireset">' + tx('Сбросить лимит','Reset limit') + '</button></div>' +
       '<div class="row"><select id="devEv" class="sel">' + evOpts + tx('</select><button class="btn ghost" data-dev="event">Вызвать событие</button></div>','</select><button class="btn ghost" data-dev="event">Trigger event</button></div>') +
       '<div class="row"><select id="devEnd" class="sel">' + Object.keys(G.ENDINGS).map(function (k) { return '<option value="' + k + '">' + G.ENDINGS[k].title + '</option>'; }).join('') + '</select>' +
       tx('<select id="devEpi" class="sel"><option value="">— без эпилога —</option>','<select id="devEpi" class="sel"><option value="">— no epilogue —</option>') + Object.keys(G.EPILOGUES).map(function (k) { return '<option value="' + k + '">' + G.EPILOGUES[k].title + '</option>'; }).join('') + '</select>' +
@@ -4508,6 +4699,7 @@ function renderPopup() {
       tx('<p><b style="color:var(--gold2);font-weight:normal">«Последние годы Константинополя»</b> — пошаговая историческая стратегия.</p>','<p><b style="color:var(--gold2);font-weight:normal">The Last Years of Constantinople</b> is a turn-based historical strategy game.</p>') +
       tx('<p>© 2026 Craiden_x. Все права защищены.<br>Идея, геймдизайн и историческая редактура — Craiden_x.<br>Код, тексты и иллюстрации созданы с помощью ИИ.</p>','<p>© 2026 Craiden_x. All rights reserved.<br>Concept, game design and historical editing – Craiden_x.<br>Code, text and illustrations created with the assistance of AI.</p>') +
       tx('<div class="lh" style="margin-top:12px"><span>ЧТО НОВОГО</span></div><ul>','<div class="lh" style="margin-top:12px"><span>WHAT\'S NEW</span></div><ul>') +
+      tx('<li><b>1.11.0</b> — новый раздел «Активности»: дело Плифона теперь идёт по датам и не зависит от случая; на досуге можно сыграть в кости.</li>','<li><b>1.11.0</b> – new "Activities" section: Plethon\'s cause now follows set dates and no longer depends on chance; at leisure you can play dice.</li>') +
       tx('<li><b>1.10.0</b> — музыка на телефонах больше не хрипит и не пропадает; темы сменяют друг друга, в плеере есть кнопка «Следующая»; шкала громкости с шагом 10%; выбор размера текста на старте.</li>','<li><b>1.10.0</b> – music on phones no longer crackles or cuts out; themes now change by themselves, with a "Next" button in the player; volume scale in 10% steps; text size selection at the start.</li>') +
       tx('<li><b>1.9.0</b> — текст и игровое окно стали крупнее; в настройках можно выбрать размер текста и окна.</li>','<li><b>1.9.0</b> – larger text and game window; text and window size can be chosen in the settings.</li>') +
       tx('<li><b>1.8.0</b> — новое главное меню: врата с мозаикой, колоннами и лампадами; новая тема «Варяжская стража»; переписан раздел «Как играть»; новый вид событий и указов, игра работает заметно быстрее.</li>','<li><b>1.8.0</b> – new main menu: a gate with mosaics, columns and oil lamps; new theme "The Varangian Guard"; rewritten "How to Play" section; redesigned events and decrees, much smoother performance.</li>') +
@@ -4562,6 +4754,8 @@ function devAction(k) {
   var s = S;
   var add = { gold: ['gold', 50], west: ['west', 20], unity: ['unity', 20], threat: ['threat', -20], walls: ['walls', 20], garrison: ['garrison', 1000] }[k];
   if (add) { var e = {}; e[add[0]] = add[1]; G.applyEff(s, e); return; }
+  if (k === 'mini') { popup = null; var mv = document.getElementById('devMini').value.split(':'); playFun(mv[0], mv[1]); return; }
+  if (k === 'minireset') { s.leisure = null; return; }
   if (k === 'event') { var id = document.getElementById('devEv').value; s.queue.unshift(id); s.phase = 'events'; s.hideEvent = false; popup = null; return; }
   if (k === 't17') { s.t = 16 * G.P(s); s.flags.constantine = true; s.ruler = 'Константин XI'; s.flags.mehmed = true; s.sultan = 'Мехмед II'; G.startTurn(s); popup = null; return; }
   if (k === 'ending') {
@@ -4603,6 +4797,247 @@ function afterChange(before) {
   if (s.phase === 'events' && !s.hideEvent && !s.lastResult) Sound.event();
 }
 
+// ---------- Активности: дело Плифона и досуг ----------
+var ML = MiniLogic, actTab = null;
+PORTRAITS.foe_merchant = { mood: 'kind', hat: 'cap', beard: 'short', robe: '#7a4a24', capColor: '#8a2a2a', bg: 'lagoon', dress: 'fur', hair: '#5a3420', fw: 1.08, acc: 'chain' };
+PORTRAITS.foe_noble = { mood: 'proud', hat: 'tall', beard: 'pointed', robe: '#2e5a5a', capColor: '#7a2a4a', bg: 'silk', dress: 'pomegr', hair: '#2a1c18', nose: 'hook', fw: .95 };
+PORTRAITS.foe_monk = { mood: 'calm', hat: 'hood', beard: 'long', grey: true, robe: '#2a2430', bg: 'books', dress: 'monk', acc: 'book', fw: .94 };
+var FOES = {
+  merchant: { pic: 'foe_merchant', name: tx('Купец','Merchant'), about: tx('Осторожен: берёт своё понемногу.','Cautious: takes his gains little by little.'),
+    say: [tx('Малая прибыль — тоже прибыль, василевс.','A small profit is still a profit, my Emperor.'), tx('В порту и не такие ставки видали.','They have seen bolder wagers down at the harbour.'), tx('Считать я умею лучше, чем рисковать.','I am better at counting than at taking risks.')] },
+  noble: { pic: 'foe_noble', name: tx('Вельможа','Nobleman'), about: tx('Азартен: бросает до последнего.','Reckless: keeps rolling to the last.'),
+    say: [tx('Кто не рискует, тот не сидит во дворце!','Those who take no risks do not dwell in palaces!'), tx('Ещё бросок. Удача любит смелых.','One more roll. Fortune favours the bold.'), tx('Мой дед проиграл так целое поместье.','My grandfather lost an entire estate this way.')] },
+  monk: { pic: 'foe_monk', name: tx('Учёный монах','Learned Monk'), about: tx('Расчётлив: меняет игру, когда вы близки к победе.','Calculating: changes his play when you are close to winning.'),
+    say: [tx('Числа не лгут, государь. Лгут надежды.','Numbers do not lie, Sire. Hopes do.'), tx('Грех невелик, если играть без жадности.','It is a small sin, if one plays without greed.'), tx('Всё сущее есть число, учили древние.','All things are number, the ancients taught.')] }
+};
+var GAME_FOES = { dice: ['merchant', 'noble', 'monk'] };
+var foePick = {};
+function questReady() { return S && G.QUEST.some(function (q) { return G.questState(S, q.id) === 'open'; }); }
+function actsBtnLabel() { return tx('🎭 Активности','🎭 Activities') + (questReady() ? ' <span class="star">★</span>' : ''); }
+function actsPopup() {
+  var tab = actTab || (questReady() ? 'plethon' : 'leisure');
+  var h = '<div class="overlay"><div class="modal acts"><div class="kicker">' + G.dateOf(S) + '</div><h2>' + tx('Активности','Activities') + '</h2><div class="tabs">' +
+    [['leisure', tx('🎲 Досуг','🎲 Leisure')], ['plethon', tx('📜 Дело Плифона','📜 Plethon\'s Cause') + (questReady() ? ' ★' : '')]].map(function (x) { return '<button class="tab ' + (tab === x[0] ? 'on' : '') + '" data-acttab="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
+  if (S.phase !== 'actions') h += '<div class="note">' + tx('Сначала ответьте на событие этого хода.','Resolve this turn\'s event first.') + '</div>';
+  h += tab === 'leisure' ? leisureTab() : plethonTab();
+  return h + '<div class="row"><button class="btn" data-a="close-popup">' + tx('Закрыть','Close') + '</button></div></div></div>';
+}
+function plethonTab() {
+  var open = false, ended = G.H(S) > G.QUEST_END, f = S.flags;
+  var h = '<div class="qhead">' + portrait(PORTRAITS.plethon, 84) + '<p>' + tx('Философ из Мистры мечтает возродить державу на Пелопоннесе. Дело идёт по шагам, не больше одного за ход, и ждёт вас до июня 1452 года.','The philosopher of Mystras dreams of reviving the state in the Peloponnese. The affair advances step by step, no more than one per turn, and will wait for you until June 1452.') + '</p></div><ol class="qline">';
+  G.QUEST.forEach(function (q) {
+    var ev = G.eventById(q.id), st = G.questState(S, q.id), note = '';
+    if (st === 'open') { open = true; }
+    if (st === 'done') note = tx('Сделано: дело поддержано','Done: the cause was supported');
+    if (st === 'refused') note = tx('Вы решили иначе','You decided otherwise');
+    if (st === 'date') note = tx('Откроется: ','Opens: ') + G.dateLabel(q.from, 'half');
+    if (st === 'need') note = q.need === 'pl1' ? tx('Нужно поддержать преобразования в Морее','Requires supporting the reforms in the Morea') : tx('Нужно сохранить «Законы»','Requires preserving the Laws');
+    if (st === 'wait') note = tx('Продолжение — на следующем ходу','To be continued next turn');
+    if (st === 'late') note = tx('Время упущено','The moment has passed');
+    h += '<li class="q-' + st + '"><i>' + ({ done: '✓', refused: '✕', late: '✕', open: '★' }[st] || '🔒') + '</i><div><b>' + ev.title + '</b><small>' + note + '</small></div>' +
+      (st === 'open' ? '<button class="btn" data-quest="' + q.id + '"' + (S.phase === 'actions' ? '' : ' disabled') + '>' + tx('Принять','Attend') + '</button>' : '') + '</li>';
+  });
+  h += '</ol>';
+  if (f.pl3 || f.argyro) h += '<div class="result">' + tx('Наследие Плифона спасено. Для эпилога «Эллинское возрождение» победите в осаде и сохраните Морею не ниже 60. Сейчас Морея: ','Plethon\'s legacy is safe. For the "Hellenic Revival" epilogue, win the siege and keep the Morea at 60 or above. The Morea now: ') + S.morea + '.</div>';
+  else if (!ended && !(S.used.plethon && !f.pl1)) h += '<p class="hint">' + tx('Академия в Мистре или школа Аргиропула открывают путь к эпилогу «Эллинское возрождение».','An academy in Mystras or the school of Argyropoulos opens the way to the "Hellenic Revival" epilogue.') + '</p>';
+  return h;
+}
+function whyText(w) {
+  return { event: tx('Сначала ответьте на событие.','Resolve the event first.'), spent: tx('Партии на деньги в эту игру закончились.','No wagered games of this kind remain.'), same: tx('В эту игру в этом ходу уже играли на деньги.','You have already wagered on this game this turn.'),
+    turn: tx('В этом ходу партий на деньги больше нет.','No more wagered games this turn.'), gold: tx('Не хватает золота на ставку.','Not enough gold for the stake.') }[w] || '';
+}
+function leisureTab() {
+  var C = ML.CFG, L = ML.Leisure, con = !!S.flags.constantine;
+  var h = '<div class="qhead">' + portrait(PORTRAITS[con ? 'const11' : 'john8'], 84) + '<p>' + (con ? tx('Константин ищет в игре живого соперника: ему интересно читать людей.','Constantine seeks a living opponent in a game: he enjoys reading people.') : tx('Иоанн видит в игре задачу: ему интересно взвешивать шансы.','John sees a game as a problem: he enjoys weighing the odds.')) + '</p></div>' +
+    '<p class="hint">' + tx('Ставка на деньги — ','A wager costs ') + C.stake + tx(' золотых. Победитель возвращает ставку и решает: взять ещё ',' gold. The winner recovers the stake and chooses: take another ') + C.winGold + tx(' золотых или раздать выигрыш горожанам (+',' gold or give the winnings to the citizens (+') + C.winUnity + tx(' к единству). В удовольствие можно играть сколько угодно, но без наград.',' Unity). You may play for pleasure as often as you like, but without rewards.') + '</p>' +
+    '<p class="hint">' + tx('Партий на деньги в этом ходу: ','Wagered games this turn: ') + L.today(S).length + tx(' из ',' of ') + C.perTurn + '</p>';
+  L.games(S).forEach(function (g) {
+    var foes = GAME_FOES[g.id], pick = foePick[g.id] || (foes && foes[0]), w = L.why(S, g.id, G);
+    h += '<div class="gcard' + (g.ready ? '' : ' soon') + '"><div class="gh"><span class="gi">' + g.icon + '</span><div><b>' + g.name + '</b><small>' + g.desc + '</small></div><span class="gl">' + (g.ready ? tx('осталось ','left: ') + L.left(S, g.id) + tx(' из ',' of ') + C.perGame : tx('скоро','coming soon')) + '</span></div>';
+    if (g.ready) {
+      h += '<div class="foes">' + foes.map(function (k) { return '<button class="foe' + (k === pick ? ' on' : '') + '" data-foe="' + g.id + ':' + k + '" aria-pressed="' + (k === pick) + '">' + portrait(PORTRAITS[FOES[k].pic], 46) + '<span><b>' + FOES[k].name + '</b><small>' + FOES[k].about + '</small></span></button>'; }).join('') + '</div>' +
+        '<div class="row"><button class="btn" data-play="' + g.id + '"' + (w ? ' disabled' : '') + '>' + tx('На деньги: ','For money: ') + '💰 ' + C.stake + '</button><button class="btn ghost" data-fun="' + g.id + '">' + tx('В удовольствие','For pleasure') + '</button></div>' + (w ? '<p class="hint center">' + whyText(w) + '</p>' : '');
+    }
+    h += '</div>';
+  });
+  return h;
+}
+
+// ---- Оболочка мини-игры: отдельный слой поверх партии, render() его не трогает ----
+var miniEl = null, miniGame = null, miniTimers = [], miniBack = null;
+function miniLater(f, ms) { var id = setTimeout(function () { miniTimers.splice(miniTimers.indexOf(id), 1); f(); }, ms); miniTimers.push(id); return id; }
+function miniClearTimers() { miniTimers.forEach(clearTimeout); miniTimers = []; }
+function openMini(m, fun) {
+  if (miniEl) return;
+  miniEl = document.createElement('div'); miniEl.id = 'mini';
+  miniEl.innerHTML = kiot('<div class="overlay"><div class="modal minig"><div class="mbar"><button class="icon-btn" data-m="help" aria-label="' + tx('Правила','Rules') + '">?</button><div class="mt"><h2>' + ML.gameById(m.id).name + '</h2><small>' + (fun ? tx('В удовольствие','For pleasure') : tx('Ставка: ','Stake: ') + m.stake + ' 💰') + '</small></div><button class="icon-btn" data-m="exit" aria-label="' + tx('Выйти','Leave') + '">✕</button></div><div class="mfield"></div><div class="mcover" hidden></div></div></div>');
+  document.body.appendChild(miniEl); app.inert = true; document.body.classList.add('mini-on');
+  miniEl.addEventListener('click', miniClick); document.addEventListener('keydown', miniKey);
+  miniGame = MINI_UI[m.id]({ m: m, fun: fun, field: miniEl.querySelector('.mfield'), save: function () { if (!fun) save(); }, onEnd: function () { miniResult(); } });
+  miniGame.fun = fun; miniGame.m = m;
+  if (m.state.over) miniResult();
+  else { SETTINGS.miniSeen = SETTINGS.miniSeen || {}; if (!SETTINGS.miniSeen[m.id]) { SETTINGS.miniSeen[m.id] = 1; saveSettings(); miniRules(); } else miniGame.start(); }
+}
+function closeMini() {
+  if (!miniEl) return;
+  miniClearTimers(); if (miniGame) miniGame.destroy();
+  document.removeEventListener('keydown', miniKey); miniEl.parentNode.removeChild(miniEl);
+  miniEl = miniGame = miniBack = null; app.inert = false; document.body.classList.remove('mini-on');
+  render(); checkAchievements();
+}
+function miniCover(html) {
+  var c = miniEl.querySelector('.mcover'), fl = miniEl.querySelector('.mfield');
+  c.hidden = !html; c.innerHTML = html || ''; fl.hidden = !!html; miniEl.querySelector('.modal').scrollTop = 0;
+  var b = c.querySelector('.btn'); if (b) b.focus({ preventScroll: true });
+}
+function miniRules() {
+  miniGame.pause(); miniBack = 'play';
+  miniCover('<ol class="mrules">' + miniGame.rules().map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ol><div class="row"><button class="btn" data-m="play">' + tx('К игре','To the game') + '</button></div>');
+}
+function miniExit() {
+  if (miniGame.m.state.over) return;
+  if (miniGame.fun) { Sound.click(); closeMini(); return; }
+  miniGame.pause(); miniBack = 'play';
+  miniCover('<div class="center"><p>' + tx('Сдаться? Ставка останется у соперника, а партия будет засчитана.','Give up? Your opponent will keep the stake and the game will count.') + '</p><div class="row"><button class="btn" data-m="play">' + tx('Продолжить игру','Keep playing') + '</button><button class="btn ghost" data-m="giveup">' + tx('Сдаться','Give up') + '</button></div></div>');
+}
+function miniResult() {
+  var m = miniGame.m, win = m.state.over === 'win', C = ML.CFG; miniBack = null;
+  win ? Sound.win() : Sound.fail();
+  var h = '<div class="center mres"><div class="mico">' + (win ? '🏆' : '🎲') + '</div><h3>' + (win ? tx('Победа!','Victory!') : tx('Поражение','Defeat')) + '</h3><p>' + miniGame.summary() + '</p>';
+  if (miniGame.fun) h += '<div class="row"><button class="btn" data-m="again">' + tx('Ещё раз','Play again') + '</button><button class="btn ghost" data-m="close">' + tx('Закрыть','Close') + '</button></div>';
+  else if (win) h += '<p>' + tx('Ставка возвращается. Как поступить с выигрышем?','Your stake is returned. What will you do with the winnings?') + '</p><div class="mprize"><button class="btn" data-m="gold">' + tx('Забрать себе','Keep it') + '<small>💰 +' + C.winGold + '</small></button><button class="btn" data-m="unity">' + tx('Раздать горожанам','Give it to the citizens') + '<small>🤝 +' + C.winUnity + '</small></button></div>';
+  else h += '<p>' + tx('Ставка досталась сопернику.','Your opponent takes the stake.') + '</p><div class="row"><button class="btn" data-m="lost">' + tx('Закрыть','Close') + '</button></div>';
+  miniCover(h + '</div>');
+}
+function miniSettle(how) {
+  var id = S.mini.id, r = ML.Leisure.finish(S, how, G); if (!r) return;
+  var g = ML.gameById(id).name;
+  if (r.win && how === 'unity') G.log(S, tx('<b>Досуг.</b> Император выиграл и раздал выигрыш горожанам. Игра: ','<b>Leisure.</b> The Emperor won and gave the winnings to the citizens. Game: ') + g + '. 🤝 +' + ML.CFG.winUnity);
+  else if (r.win) G.log(S, tx('<b>Досуг.</b> Император выиграл партию. Игра: ','<b>Leisure.</b> The Emperor won a game. Game: ') + g + '. 💰 +' + ML.CFG.winGold);
+  else G.log(S, tx('<b>Досуг.</b> Император проиграл ставку. Игра: ','<b>Leisure.</b> The Emperor lost his stake. Game: ') + g + '. 💰 −' + r.stake);
+  save(); r.win && how !== 'unity' ? Sound.coin() : Sound.confirm(); closeMini();
+}
+function miniClick(e) {
+  Music.gesture();
+  var b = e.target.closest('button'), a = b && b.getAttribute('data-m');
+  if (b && b.getAttribute('aria-disabled') === 'true') return;
+  if (!a) { if (!e.target.closest('.mcover')) miniGame.tap(b); return; }
+  if (a === 'help') { Sound.page(); miniRules(); }
+  else if (a === 'exit') miniExit();
+  else if (a === 'play') { Sound.click(); miniBack = null; miniCover(''); miniGame.start(); }
+  else if (a === 'giveup') { ML.Leisure.giveUp(S); miniSettle('lost'); }
+  else if (a === 'again') { var m = miniGame.m; closeMini(); playFun(m.id, m.opp); }
+  else if (a === 'close') { Sound.click(); closeMini(); }
+  else miniSettle(a);
+}
+function miniKey(e) {
+  if (e.key === 'Escape') { e.preventDefault(); if (miniBack === 'play') { miniBack = null; miniCover(''); miniGame.start(); } else miniExit(); return; }
+  if (e.key === 'Tab') {   // фокус не уходит под окно
+    var f = [].filter.call(miniEl.querySelectorAll('button'), function (x) { return x.offsetParent; }), i = f.indexOf(document.activeElement);
+    if (f.length && (i < 0 || (e.shiftKey ? i === 0 : i === f.length - 1))) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+    return;
+  }
+  if (!miniEl.querySelector('.mfield').hidden && miniGame.key && !e.ctrlKey && !e.metaKey && !e.altKey) miniGame.key(e);
+}
+function playFun(id, opp) { openMini({ id: id, opp: opp, stake: 0, state: ML.ENGINES[id].start(Math.floor(Math.random() * 4294967296), opp) }, true); }
+
+// ---- Кости ----
+var PIPS = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] };
+function dieFace(n) {
+  var bad = n === 1;
+  return '<rect x="-24" y="-22" width="48" height="48" rx="9" fill="#1a0c10" opacity=".45"/><rect x="-24" y="-24" width="48" height="48" rx="9" fill="' + (bad ? '#f0c0a8' : '#efe2c2') + '" stroke="' + (bad ? '#a02424' : '#8a6c3a') + '" stroke-width="' + (bad ? 3 : 1.6) + '"/><rect x="-20" y="-20" width="40" height="40" rx="7" fill="none" stroke="#fff8e4" stroke-width="1.2" opacity=".7"/>' +
+    PIPS[n].map(function (p) { return '<circle cx="' + p[0] * 12 + '" cy="' + p[1] * 12 + '" r="' + (bad ? 7 : 4.6) + '" fill="' + (bad ? '#a02424' : '#2a1420') + '"/>'; }).join('');
+}
+var MINI_UI = {
+  dice: function (ctx) {
+    var st = ctx.m.state, D = ML.Dice, T = ML.CFG.dice.target, foe = FOES[ctx.m.opp], f = ctx.field, busy = false, live = false, fast = null, sayAt = -3, tumble = null, from = 'me';
+    var meP = S && S.flags.constantine ? 'const11' : 'john8', meN = meP === 'john8' ? tx('Иоанн VIII','John VIII') : tx('Константин XI','Constantine XI');
+    var side = function (k, pic, name) { return '<div class="dp" data-side="' + k + '">' + portrait(PORTRAITS[pic], 54) + '<div class="dn"><span>' + name + '</span><b>0</b><div class="dbar"><i></i><em></em></div></div></div>'; };
+    f.innerHTML = '<div class="dps">' + side('me', meP, meN) + side('foe', foe.pic, foe.name) + '</div>' +
+      '<div class="dtable"><svg viewBox="0 0 400 190" aria-hidden="true"><defs><radialGradient id="dtb" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#7a4a26"/><stop offset="1" stop-color="#3a1f12"/></radialGradient></defs>' +
+      '<rect x="3" y="3" width="394" height="184" rx="22" fill="url(#dtb)" stroke="#d8b45a" stroke-width="2"/><g stroke="#2a140a" stroke-width="1" opacity=".5" fill="none"><path d="M10 50 Q120 42 200 52 T390 46 M10 98 Q150 108 250 96 T390 102 M10 146 Q100 138 220 148 T390 142"/></g>' +
+      '<rect x="16" y="16" width="368" height="158" rx="13" fill="var(--purple)" opacity=".5"/><rect x="16" y="16" width="368" height="158" rx="13" fill="none" stroke="#f0d78c" stroke-dasharray="3 5" opacity=".6"/>' +
+      '<g class="dcup"><path d="M-26 -30 L-20 30 Q0 40 20 30 L26 -30 Z" fill="#8a4a22" stroke="#2a140a" stroke-width="2"/><ellipse cy="-30" rx="26" ry="9" fill="#1c0d08" stroke="#d8b45a" stroke-width="2"/><path d="M-24 -10 Q0 0 24 -10 M-22 14 Q0 24 22 14" fill="none" stroke="#d8b45a" stroke-width="2.500"/></g><g class="ddice"></g></svg>' +
+      '<div class="dbank"><small>' + tx('Банк хода','Turn bank') + '</small><b>0</b></div></div><p class="dmsg" aria-live="polite"></p><p class="dsay"></p>' +
+      '<div class="dbtns">' + [1, 2, 3].map(function (k) { return '<button class="btn" data-roll="' + k + '"><span>' + [tx('1 кость','1 die'), tx('2 кости','2 dice'), tx('3 кости','3 dice')][k - 1] + '</span><small>' + tx('сгореть: ','burn: ') + Math.round(D.burnChance(k) * 100) + '%</small></button>'; }).join('') +
+      '<button class="btn dtake" data-roll="0"><span></span></button></div><p class="hint center dkeys">' + tx('Клавиши: 1, 2, 3 — бросок, 0 — забрать, Esc — выход','Keys: 1, 2, 3 – roll, 0 – take, Esc – leave') + '</p>';
+    var q = function (s) { return f.querySelector(s); }, dice = q('.ddice'), cup = q('.dcup'), msg = q('.dmsg'), say = q('.dsay');
+    var spots = { 1: [[225, 95]], 2: [[185, 100], [265, 88]], 3: [[165, 90], [232, 118], [292, 78]] };
+    // Счёт на экране может отставать от st: сначала падают кости, потом меняются числа
+    function show(v) {
+      ['me', 'foe'].forEach(function (k) {
+        var el = q('[data-side="' + k + '"]'), sc = v[k], b = v.turn === k ? v.bank : 0;
+        el.classList.toggle('on', v.turn === k && !st.over); el.querySelector('b').textContent = sc + ' / ' + T;
+        el.querySelector('i').style.width = Math.min(100, sc / T * 100) + '%'; var em = el.querySelector('em'); em.style.left = Math.min(100, sc / T * 100) + '%'; em.style.width = Math.max(0, Math.min(100 - sc / T * 100, b / T * 100)) + '%';
+      });
+      q('.dbank b').textContent = v.bank;
+      cup.setAttribute('transform', 'translate(' + (v.turn === 'me' ? 64 : 344) + ' 98) rotate(' + (v.turn === 'me' ? -8 : 8) + ')');
+      q('.dtake span').textContent = v.turn === 'me' && v.bank ? tx('Забрать ','Take ') + v.bank : tx('Забрать','Take');
+      buttons();
+    }
+    function buttons() {
+      [].forEach.call(f.querySelectorAll('[data-roll]'), function (b) { var off = busy || st.turn !== 'me' || !!st.over || (b.getAttribute('data-roll') === '0' && !D.canTake(st)); b.setAttribute('aria-disabled', off ? 'true' : 'false'); });
+    }
+    function draw(d, faces, spin) {
+      dice.innerHTML = d.map(function (n, i) { var p = spots[d.length][i], a = ((n * 37 + i * 53) % 50) - 25, sx = from === 'foe' ? 80 : -90; return '<g transform="translate(' + p[0] + ' ' + p[1] + ')"><g class="' + (spin ? 'dspin' : '') + '" style="--sx:' + sx + 'px;animation-delay:' + i * 60 + 'ms"><g transform="rotate(' + a + ')" data-die>' + dieFace(faces ? faces[i] : n) + '</g></g></g>'; }).join('');
+    }
+    function after(r) {
+      var mine = r.who === 'me';
+      if (r.take !== undefined) msg.textContent = (mine ? tx('Вы забрали очки: ','You took points: ') : foe.name + tx(' забирает очки: ',' takes points: ')) + r.take;
+      else if (r.burn) msg.textContent = (mine ? tx('Единица! ','A one! ') : foe.name + tx(' выбросил единицу! ',' rolled a one! ')) + (r.lost ? tx('Сгорело очков: ','Points burned: ') + r.lost : tx('Ход переходит.','The turn passes.'));
+      else msg.textContent = (mine ? tx('Вы выбросили: ','You rolled: ') : foe.name + tx(' выбросил: ',' rolled: ')) + r.sum;
+      msg.className = 'dmsg' + (r.burn ? ' bad' : '');
+    }
+    function settle(r) {
+      busy = false; fast = null; after(r); show(st);
+      if (r.burn) Sound.unselect(); else if (r.take !== undefined) Sound.confirm();
+      if (st.over) { busy = true; buttons(); miniLater(ctx.onEnd, SETTINGS.anim ? 900 : 0); return; }
+      next();
+    }
+    function next() {
+      if (!live || st.over || busy) return;
+      if (st.turn === 'foe') {
+        if (st.turns - sayAt >= 6 && !st.bank) { sayAt = st.turns; say.textContent = tx('«','"') + foe.say[st.turns % foe.say.length] + tx('»','"'); }
+        fast = miniLater(function () { fast = null; act(D.foePlan(st)); }, SETTINGS.anim ? 850 : 350);
+      } else { if (!st.last || !st.bank) { if (!msg.textContent) msg.textContent = tx('Ваш ход: выберите, сколько костей бросить.','Your turn: choose how many dice to roll.'); } buttons(); }
+    }
+    function act(k) {
+      if (busy || st.over) return;
+      if (k === 0) { var t = D.take(st); if (!t) return; ctx.save(); settle(t); return; }
+      var r = D.roll(st, k); if (!r) return;
+      ctx.save(); busy = true; buttons(); from = r.who; Sound.dice(k);
+      if (!SETTINGS.anim) { draw(r.dice); settle(r); return; }
+      msg.textContent = '…'; msg.className = 'dmsg'; draw(r.dice, r.dice.map(function () { return 2 + Math.floor(Math.random() * 5); }), true);
+      var n = 0, done = function () { clearInterval(tumble); tumble = null; draw(r.dice); settle(r); };
+      tumble = setInterval(function () { if (++n >= 8) { done(); return; } [].forEach.call(dice.querySelectorAll('[data-die]'), function (g, i) { g.innerHTML = dieFace(n > 6 ? r.dice[i] : 2 + Math.floor(Math.random() * 5)); }); }, 95);
+      act.done = done;
+    }
+    show(st);
+    if (st.last && st.last.dice) draw(st.last.dice);
+    return {
+      rules: function () { return [
+        tx('Цель — первым набрать 60 очков. В свой ход бросайте одну, две или три кости: их сумма идёт в банк хода.','The goal is to be first to 60 points. On your turn roll one, two or three dice: their sum goes into the turn bank.'),
+        tx('Можно бросать ещё и ещё или забрать банк в свой счёт. Забранные очки уже не сгорят.','You may keep rolling or take the bank into your score. Points you have taken can no longer burn.'),
+        tx('Выпала хотя бы одна единица — банк хода сгорает и ход переходит к сопернику.','If even one die shows a one, the turn bank burns and play passes to your opponent.'),
+        tx('Чем больше костей, тем больше очков и тем выше шанс сгореть. Он написан на кнопках.','More dice bring more points and a higher chance of burning. The chance is shown on the buttons.')]; },
+      start: function () {
+        live = true;
+        if (!st.last && !st.turns && !msg.textContent) msg.textContent = st.turn === 'me' ? tx('Жребий ваш: начинайте.','You won the draw: begin.') : tx('Жребий решил: первым ходит соперник.','The draw is cast: your opponent goes first.');
+        next();
+      },
+      pause: function () { live = false; if (tumble) act.done(); miniClearTimers(); fast = null; if (st.over) miniLater(ctx.onEnd, 0); },
+      destroy: function () { live = false; clearInterval(tumble); tumble = null; },
+      tap: function (b) {
+        if (b && b.hasAttribute('data-roll')) { act(+b.getAttribute('data-roll')); return; }
+        if (tumble && act.done) { act.done(); return; }                                   // нажатие по столу ускоряет ход
+        if (fast !== null && st.turn === 'foe') { clearTimeout(fast); miniTimers.splice(miniTimers.indexOf(fast), 1); fast = null; act(D.foePlan(st)); }
+      },
+      key: function (e) { if (/^[0-3]$/.test(e.key) && !e.repeat && st.turn === 'me') { e.preventDefault(); act(+e.key); } },
+      summary: function () { return tx('Счёт: ','Score: ') + st.me + ' : ' + st.foe + '.'; }
+    };
+  }
+};
+
 // ---------- Обработка нажатий ----------
 app.addEventListener('change', function (e) { if (e.target.id === 'shuffle') pendingShuffle = e.target.checked; });
 app.addEventListener('toggle', function (e) {
@@ -4635,6 +5070,14 @@ app.addEventListener('click', function (e) {
     var nowSel = S.chosen.indexOf(aid) >= 0; justSigned = nowSel && !wasSel ? aid : null;
     if (wasSel) Sound.unselect(); else if (nowSel) { Sound.select(); Sound.quill(); } save(); render(); justSigned = null; return; }
   if (b.hasAttribute('data-opt')) { var ce = G.currentEvent(S); if (ce) hallMark(ce.id); G.resolveEvent(S, +b.getAttribute('data-opt')); if (S.lastResult && S.lastResult.delta && S.lastResult.delta.some(function (d) { return d.k === 'gold' && d.to > d.from; })) Sound.coin(); else Sound.confirm(); save(); render(); checkAchievements(); return; }
+  if (b.hasAttribute('data-acttab')) { actTab = b.getAttribute('data-acttab'); Sound.page(); render(); return; }
+  if (b.hasAttribute('data-foe')) { var fp = b.getAttribute('data-foe').split(':'); foePick[fp[0]] = fp[1]; actTab = 'leisure'; Sound.click(); render(); return; }
+  if (b.hasAttribute('data-quest')) { if (G.startQuest(S, b.getAttribute('data-quest'))) { popup = null; save(); Sound.event(); } render(); return; }
+  if (b.hasAttribute('data-fun') || b.hasAttribute('data-play')) {
+    var gid = b.getAttribute('data-play') || b.getAttribute('data-fun'), foeId = foePick[gid] || GAME_FOES[gid][0]; actTab = 'leisure'; Sound.select();
+    if (b.hasAttribute('data-fun')) { playFun(gid, foeId); return; }
+    if (ML.Leisure.start(S, gid, foeId, G)) save(); render(); return;
+  }
   if (b.hasAttribute('data-diff')) { pendingDiff = b.getAttribute('data-diff'); Sound.click(); render(); return; }
   if (b.hasAttribute('data-speed')) { pendingSpeed = b.getAttribute('data-speed'); Sound.click(); render(); return; }
   Sound.click();
@@ -4649,6 +5092,8 @@ app.addEventListener('click', function (e) {
     case 'hall': popup = 'hall'; hallSel = null; Sound.page(); break;
     case 'hall-back': hallSel = null; break;
     case 'council': popup = 'council'; break;
+    case 'acts': popup = 'acts'; actTab = null; Sound.page(); break;
+    case 'leave-quest': G.leaveQuest(S); popup = 'acts'; actTab = 'plethon'; save(); break;
     case 'dev': popup = 'dev'; break;
     case 'devref': popup = 'devref'; break;
     case 'about': popup = 'about'; break;
