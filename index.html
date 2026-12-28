@@ -676,8 +676,14 @@ body[data-ws="full"] .wrap.out{max-width:none}
 .hbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:9px}.hbtns .btn{min-height:58px;padding:6px 4px;white-space:nowrap;font-size:calc(16px*var(--fs));touch-action:none;-webkit-user-select:none;user-select:none}
 .foe img{flex:none;border-radius:7px}
 @media (max-width:600px){.hb small{white-space:normal;line-height:1.15}}
-@media (max-height:480px){#mini .minig{padding-top:2px;padding-bottom:4px}.minig .hbtns,.minig .hbars+.hfield~.dkeys{display:none}.minig .mfield{margin-top:2px;position:relative}.minig .mfield:has(.hbars){margin-top:-6px}
-.minig .hbars{position:absolute;z-index:1;left:10px;right:10px;top:4px;margin:0;pointer-events:none;padding:2px 8px;border-radius:8px;background:rgba(18,10,24,.62)}.minig .hcount{top:24%}.minig .mt small,.minig .mico{display:none}.minig .mbar .icon-btn{height:40px}}
+@media (max-height:480px){#mini .minig{padding-top:2px;padding-bottom:4px}.minig .hplay:not(.hs) .hbtns,.minig .hbars+.hfield~.dkeys{display:none}.minig .mfield{margin-top:2px;position:relative}.minig .mfield:has(.hbars){margin-top:-6px}
+.minig .hbars{position:absolute;z-index:1;left:10px;right:10px;top:4px;margin:0;pointer-events:none;padding:2px 8px;border-radius:8px;background:rgba(18,10,24,.62)}.minig .hcount{top:24%}.minig .mt small,.minig .mico{display:none}.minig .hs{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.minig .hs .hbtns .btn{height:90px;padding:8px 14px}.minig .hs .hbars{right:168px}.minig .thead span,.minig .tsign u{display:none}.minig .tsign svg{width:32px;height:32px}.minig .tsigns{gap:1px}.minig .tpath{padding:4px 6px}.minig .tpath>b{margin-bottom:1px}.minig .mbar .icon-btn{height:40px}}
+.thead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 8px;color:var(--muted)}.thead b{font-weight:normal;color:var(--gold2)}
+.tpaths{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tpath{display:block;text-align:left;padding:10px;border:1px solid rgba(216,180,90,.45);border-radius:11px;background:linear-gradient(180deg,rgba(60,74,44,.55),rgba(60,42,26,.7));color:var(--text)}.tpath:hover{border-color:var(--gold2)}.tpath>b{display:block;font-weight:normal;color:var(--gold2);margin-bottom:7px;text-align:center}
+.tsigns{display:grid;gap:7px}.tsign{display:flex;gap:9px;align-items:center;border:1px solid transparent;border-radius:9px;padding:3px}.tsign svg{flex:none}.tsign small{font-size:calc(13.5px*var(--fs));line-height:1.2;color:var(--muted)}.tsign em{display:block;font-style:normal;color:var(--text)}.tsign u{display:block;text-decoration:none;color:var(--muted)}.tsign.fr{border-color:var(--good);background:rgba(80,160,90,.18)}.tsign.fr u{color:var(--good)}.tsign.ol{border-style:dashed;border-color:var(--line)}
+.tpath.ok{border-color:var(--good);box-shadow:0 0 0 2px var(--good) inset}.tpath.no{border-color:var(--bad);box-shadow:0 0 0 2px var(--bad) inset}.tpath.dim{opacity:.65}.htrail .row{margin-top:6px}
+.hbtns .wide{grid-column:1/-1}.mico img{border-radius:14px;border:2px solid var(--gold)}.hs canvas{cursor:none}
+@media (max-width:600px){.tpaths{grid-template-columns:1fr;gap:7px}.tpath{padding:6px 7px}.tpath>b{margin-bottom:3px}.tsigns{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.tsign{flex-direction:column;gap:3px;text-align:center;padding:2px;justify-content:flex-start}.tsign svg{width:38px;height:38px}.tsign small{font-size:calc(12px*var(--fs));line-height:1.12;overflow-wrap:anywhere}.htrail .dmsg{margin:4px 0 0;min-height:0}.tsign u{display:none}.thead{margin-bottom:5px;gap:0 10px}.thead span{font-size:calc(14px*var(--fs))}.htrail .row{margin-top:3px}.hs .hbars{grid-template-columns:auto auto auto;justify-content:space-between;gap:4px}.hs .hb small{font-size:calc(12px*var(--fs))}.hs .hb b{font-size:calc(14px*var(--fs))}.hs .hb small{white-space:nowrap}}
 @media (pointer:coarse){.dkeys{display:none}}
 @media (max-width:600px){.foes{grid-template-columns:1fr}.dbtns{grid-template-columns:repeat(3,1fr);gap:7px}.dbtns .dtake{grid-column:1/-1;order:-1;min-height:48px}.dp{gap:7px;padding:6px}.dp svg{width:40px;height:auto}.dn b{font-size:calc(16px*var(--fs))}.gh{flex-wrap:wrap}.gh>div{flex:1 0 calc(100% - 60px)}.gl{margin-left:56px}.dtable{max-width:none}.qline li{flex-wrap:wrap}.qline li .btn{margin-left:48px}.qhead{align-items:flex-start}}
 </style>
@@ -720,14 +726,17 @@ var MINI_CFG = {
     innkeeper: { noise: 14 }, courtier: { noise: 6 }, captain: { noise: 0 }
   } },
   // Погоня. close — на сколько в секунду сокращается расстояние, lag — сколько теряется, пока конь сбит с хода; время в секундах
-  hunt: { start: 80, maxDist: 120, far: 30, time: 45, speed: 270, slow: 0.6, slowFor: 1, lag: 5, calm: 0.7, air: 0.72, height: 80, duck: 0.7, body: 14, gap: [1.2, 2.2],
+  // start — расстояние до зверя по числу верно найденных троп: 0, 1, 2, 3
+  hunt: { start: [100, 80, 60, 40], forks: 3, signs: ['track', 'twig', 'dung', 'fur', 'birds'], maxDist: 120, far: 30, time: 45, speed: 270, slow: 0.6, slowFor: 1, lag: 5, calm: 0.7, air: 0.72, height: 80, duck: 0.7, body: 14, gap: [1.2, 2.2],
     width: { log: 26, stream: 66, branch: 34 }, clear: { log: 20, stream: 5 },
-    beasts: { hare: { close: 2.8, hurt: 15 }, deer: { close: 2.35, hurt: 15 }, boar: { close: 2.6, hurt: 25 } } }
+    // need — сколько нужно попаданий, run — скорость на поляне, mid/rx/ry — середина и размер цели
+    beasts: { hare: { close: 2.8, hurt: 15, need: 1, run: 95, mid: 15, rx: 21, ry: 15 }, deer: { close: 2.35, hurt: 15, need: 2, run: 100, mid: 46, rx: 31, ry: 24 }, boar: { close: 2.6, hurt: 25, need: 2, run: 88, mid: 27, rx: 33, ry: 20 } },
+    shot: { arrows: 3, w: 370, sway: 8, flyNear: 0.4, flyFar: 0.8, nearScale: 1.15, farScale: 0.85, farRun: 0.75 } }
 };
 var GAMES = [
   { id: 'dice',      who: 'john',        icon: '🎲', ready: true, name: tx('Кости','Dice'), desc: tx('Бросайте, копите очки и вовремя остановитесь: единица сжигает всё, что набрано за ход.','Roll, build up points and stop in time: a one burns everything gathered this turn.') },
   { id: 'zatrikion', who: 'john',        icon: '♞', name: tx('Затрикион','Zatrikion'), desc: tx('Шахматы на круглой доске.','Chess on a round board.') },
-  { id: 'hunt',      who: 'john',        icon: '🏹', trial: true, name: tx('Охота','The Hunt'), desc: tx('Найти след, догнать зверя и не промахнуться.','Find the trail, run down the quarry and do not miss.') },
+  { id: 'hunt',      who: 'john',        icon: '🏹', ready: true, noStake: true, name: tx('Охота','The Hunt'), desc: tx('Найти след, догнать зверя и не промахнуться.','Find the trail, run down the quarry and do not miss.') },
   { id: 'morra',     who: 'constantine', icon: '✋', ready: true, name: tx('Морра','Morra'), desc: tx('Угадать сумму пальцев и разгадать соперника.','Guess the sum of fingers and read your opponent.') },
   { id: 'tavli',     who: 'constantine', icon: '⚪', ready: true, name: tx('Тавла','Tavli'), desc: tx('Провести свои шашки через всю доску первым.','Be first to bring your pieces across the board.') },
   { id: 'polo',      who: 'constantine', icon: '🐎', name: tx('Цыканион','Tzykanion'), desc: tx('Придворная конная игра с мячом.','The court ball game on horseback.') }
@@ -892,11 +901,11 @@ var Tavli = {
   foeAccepts: function (st) { return Tavli.path(st, 'foe') <= Tavli.path(st, 'me') * (1 + MINI_CFG.tavli.acceptLag); }
 };
 
-// ---- Охота, часть «Погоня»: конь скачет сам, игрок прыгает и пригибается. Шаг логики постоянный, отрисовки здесь нет ----
+// ---- Охота: след → погоня → выстрел (stage). Шаг логики постоянный, отрисовки здесь нет ----
 var Hunt = {
   start: function (seed, opp) {
-    var C = MINI_CFG.hunt, st = { seed: seed >>> 0, opp: opp, dist: C.start, str: 100, time: 0, x: 0, air: -1, duck: 0, hold: false, want: null, wantFor: 0, slow: 0, obs: [], next: C.speed * 2.2, hits: 0, passed: 0, end: null, over: null };
-    Hunt.grow(st); return st;
+    var C = MINI_CFG.hunt, st = { seed: seed >>> 0, opp: opp, stage: 'trail', at: 0, found: 0, looked: false, dist: C.start[0], str: 100, time: 0, x: 0, air: -1, duck: 0, hold: false, want: null, wantFor: 0, slow: 0, obs: [], next: C.speed * 2.2, hits: 0, passed: 0, end: null, over: null };
+    st.forks = Hunt.makeForks(st); Hunt.grow(st); return st;
   },
   // Препятствия: бревно и ручей перепрыгивают, под веткой пригибаются
   grow: function (st) {
@@ -917,7 +926,7 @@ var Hunt = {
   release: function (st) { st.hold = false; },
   // Один шаг; возвращает список событий: jump-land, hit, pass, end
   step: function (st, dt) {
-    var C = MINI_CFG.hunt, B = C.beasts[st.opp], ev = [], slow = st.slow > 0; if (st.over) return ev;
+    var C = MINI_CFG.hunt, B = C.beasts[st.opp], ev = [], slow = st.slow > 0; if (st.over || st.stage !== 'chase') return ev;
     st.time += dt; st.x += C.speed * (slow ? C.slow : 1) * dt;
     st.dist = Math.min(C.maxDist, st.dist - (B.close - (slow ? C.lag : 0)) * dt); st.slow = Math.max(0, st.slow - dt);
     if (st.air >= 0) { st.air += dt; if (st.air >= C.air) { st.air = -1; ev.push('land'); if (st.want && st.wantFor > 0) { var w = st.want, h = st.hold; st.want = null; Hunt.press(st, w); if (w === 'duck') st.hold = h; } st.want = null; } }
@@ -933,7 +942,53 @@ var Hunt = {
     while (st.obs.length && st.obs[0].done && st.obs[0].x < st.x - 700) st.obs.shift();
     Hunt.grow(st);
     if (st.str <= 0) st.end = 'spent'; else if (st.dist <= 0) { st.dist = 0; st.end = 'near'; } else if (st.time >= C.time) st.end = st.dist <= C.far ? 'far' : 'away';
-    if (st.end) { st.over = st.end === 'near' || st.end === 'far' ? 'win' : 'lose'; ev.push('end'); }
+    if (st.end) { if (st.end === 'near' || st.end === 'far') Hunt.beginShot(st); else st.over = 'lose'; ev.push('end'); }
+    return ev;
+  },
+  // ---- След: три развилки по три тропы; верная та, где свежих примет больше всего ----
+  makeForks: function (st) {
+    var C = MINI_CFG.hunt, forks = [], i;
+    var mix = function (a) { for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(rnd(st) * (k + 1)), t = a[k]; a[k] = a[j]; a[j] = t; } return a; };
+    for (i = 0; i < C.forks; i++) {
+      var best = 2 + Math.floor(rnd(st) * 2), right = Math.floor(rnd(st) * 3), paths = [];
+      for (var p = 0; p < 3; p++) {
+        var n = p === right ? best : Math.floor(rnd(st) * best), fresh = mix([0, 1, 2].map(function (k) { return k < n; })), signs = mix(C.signs.slice()).slice(0, 3);
+        paths.push(signs.map(function (s, k) { return { s: s, fresh: fresh[k], v: rnd(st) < 0.5 ? 0 : 1 }; }));
+      }
+      forks.push({ paths: paths, right: right, pick: -1, look: false });
+    }
+    return forks;
+  },
+  fork: function (st) { return st.stage === 'trail' ? st.forks[st.at] : null; },
+  look: function (st) { var f = Hunt.fork(st); if (!f || st.looked || f.pick >= 0) return false; st.looked = true; f.look = true; return true; },
+  choose: function (st, p) { var f = Hunt.fork(st); if (!f || f.pick >= 0 || !(p >= 0 && p < 3)) return null; f.pick = p; if (p === f.right) st.found++; return p === f.right; },
+  onward: function (st) {
+    var f = Hunt.fork(st), C = MINI_CFG.hunt; if (!f || f.pick < 0) return;
+    if (++st.at >= C.forks) { st.stage = 'chase'; st.dist = C.start[st.found]; }
+  },
+  // ---- Выстрел: поле шириной 370, начало слева; зверь мечется по поляне, стрела летит с задержкой ----
+  beginShot: function (st) {
+    var A = MINI_CFG.hunt.shot; st.stage = 'shot'; st.shot = { arrows: A.arrows, need: MINI_CFG.hunt.beasts[st.opp].need, hit: 0, far: st.end === 'far', t: 0, x: A.w / 2, dir: rnd(st) < 0.5 ? -1 : 1, v: 1, turn: 1.2, ax: A.w / 2, ay: 150, fly: null, scare: 0 };
+  },
+  target: function (st) { var s = st.shot, b = MINI_CFG.hunt.beasts[st.opp], k = s.far ? MINI_CFG.hunt.shot.farScale : MINI_CFG.hunt.shot.nearScale, g = s.far ? 205 : 226; return { x: s.x, y: g - b.mid * k, rx: b.rx * k, ry: b.ry * k, ground: g, k: k }; },
+  // Прицел качается вокруг точки, куда его навёл игрок
+  aim: function (st) { var s = st.shot, a = MINI_CFG.hunt.shot.sway; return { x: s.ax + Math.sin(s.t * 1.9) * a + Math.sin(s.t * 4.3) * a * 0.3, y: s.ay + Math.sin(s.t * 2.6 + 1) * a * 0.75 }; },
+  point: function (st, x, y) { var s = st.shot; s.ax = Math.max(0, Math.min(MINI_CFG.hunt.shot.w, x)); s.ay = Math.max(90, Math.min(235, y)); },
+  shoot: function (st) {
+    var s = st.shot; if (st.stage !== 'shot' || st.over || s.fly || s.arrows < 1) return false;
+    var a = Hunt.aim(st), T = s.far ? MINI_CFG.hunt.shot.flyFar : MINI_CFG.hunt.shot.flyNear; s.arrows--; s.fly = { x: a.x, y: a.y, t: 0, T: T }; return true;
+  },
+  stepShot: function (st, dt) {
+    var s = st.shot, A = MINI_CFG.hunt.shot, ev = [], v = MINI_CFG.hunt.beasts[st.opp].run * (s.far ? A.farRun : 1); if (st.over) return ev;
+    s.t += dt; s.turn -= dt; s.scare = Math.max(0, s.scare - dt);
+    if (s.turn <= 0) { s.turn = 1.1 + rnd(st) * 1.3; s.v = 0.55 + rnd(st) * 0.45; if (rnd(st) < 0.35) s.dir = -s.dir; }
+    s.x += s.dir * s.v * v * (s.scare > 0 ? 1.3 : 1) * dt; if (s.x < 34) { s.x = 34; s.dir = 1; } if (s.x > A.w - 34) { s.x = A.w - 34; s.dir = -1; }
+    if (s.fly && (s.fly.t += dt) >= s.fly.T) {
+      var f = s.fly, g = Hunt.target(st), dx = (f.x - g.x) / g.rx, dy = (f.y - g.y) / g.ry; s.fly = null;
+      if (dx * dx + dy * dy <= 1) { s.hit++; s.scare = 1.2; ev.push('strike'); } else ev.push('miss');
+      if (s.hit >= s.need) { st.over = 'win'; st.end = 'trophy'; } else if (s.arrows < s.need - s.hit) { st.over = 'lose'; st.end = 'missed'; }
+      if (st.over) ev.push('end');
+    }
     return ev;
   }
 };
@@ -953,7 +1008,7 @@ var Leisure = {
     if (Leisure.left(s, id) <= 0) return 'spent';
     if (today.indexOf(id) >= 0) return 'same';
     if (today.length >= MINI_CFG.perTurn) return 'turn';
-    if (s.gold - G.chosenCost(s) < MINI_CFG.stake) return 'gold';
+    if (!g.noStake && s.gold - G.chosenCost(s) < MINI_CFG.stake) return 'gold';
     return null;
   },
   // Ставка и попытка списываются сразу: перезагрузка ничего не отменяет
@@ -962,10 +1017,10 @@ var Leisure = {
     var d = s.leisure = s.leisure || { played: {}, won: {}, t: -1, now: [] };
     if (d.t !== s.t) { d.t = s.t; d.now = []; }
     d.now.push(id); d.played[id] = (d.played[id] || 0) + 1;
-    G.applyEff(s, { gold: -MINI_CFG.stake });
+    var stake = gameById(id).noStake ? 0 : MINI_CFG.stake; if (stake) G.applyEff(s, { gold: -stake });
     var no = 0; GAMES.forEach(function (g, i) { if (g.id === id) no = i; });
     var seed = Math.floor(G.rngFor(s, 5000000 + s.t * 10 + no)() * 4294967296);
-    s.mini = { id: id, opp: opp, stake: MINI_CFG.stake, state: ENGINES[id].start(seed, opp) };
+    s.mini = { id: id, opp: opp, stake: stake, state: ENGINES[id].start(seed, opp) };
     return s.mini;
   },
   // Удвоение ставки посреди партии: доплата списывается сразу, награда растёт вместе со ставкой
@@ -2626,7 +2681,7 @@ var ENDINGS = {
 };
 
 root.Game = {
-  armySize: armySize, minorOutcomes: minorOutcomes, EPILOGUES: EPILOGUES, VERSION: '1.14.0', LAST_TURN: LAST_TURN, STATS: STATS, ACTIONS: ACTIONS, HIST: HIST, RANDOM: RANDOM, ENDINGS: ENDINGS,
+  armySize: armySize, minorOutcomes: minorOutcomes, EPILOGUES: EPILOGUES, VERSION: '1.15.0', LAST_TURN: LAST_TURN, STATS: STATS, ACTIONS: ACTIONS, HIST: HIST, RANDOM: RANDOM, ENDINGS: ENDINGS,
   DIFFS: DIFFS, RULERS: RULERS, forecast: forecast, untilSiege: untilSiege,
   rewind: rewind, rewindsLeft: rewindsLeft, canRewind: canRewind, omen: omen, councilOpen: councilOpen,
   SPEEDS: SPEEDS, lastTurn: lastTurn, H: H, P: P, urbanChance: urbanChance, dateOf: function (s) { return dateLabel(s.t, s.speed); },
@@ -2962,7 +3017,7 @@ var toastBusy = false;
 function showAchToast() {
   if (toastBusy || !achQueue.length) return;
   var a = achQueue.shift(); toastBusy = true;
-  toast.innerHTML = '<span class="ti">' + a.icon + tx('</span><div><small>Достижение получено</small><br><b>','</span><div><small>Achievement unlocked</small><br><b>') + a.title + '</b></div>';
+  toast.innerHTML = '<span class="ti">' + a.icon + '</span><div><small>' + (a.head || tx('Достижение получено','Achievement unlocked')) + '</small><br><b>' + a.title + '</b></div>';
   toast.classList.add('on'); Sound.achievement();
   setTimeout(function () { toast.classList.remove('on'); setTimeout(function () { toastBusy = false; showAchToast(); }, 400); }, 3200);
 }
@@ -3053,6 +3108,8 @@ var Sound = (function () {
     distantDrum: function (v) { if (!live()) return; var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(90, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.35); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45); o.connect(g); g.connect(bus(c)); o.start(t); o.stop(t + 0.5); },
     dice:   function (k) { for (var i = 0; i < k * 2 + 1; i++) noise(0.08 + i * 0.09 + Math.random() * 0.05, 0.035, 0.14, 1500 + Math.random() * 1700); noise(0.7, 0.05, 0.12, 1100); },
     piece:  function () { noise(0, 0.03, 0.14, 1100); tone(190, 0, 0.07, 'triangle', 0.06); },
+    bow:    function () { tone(180, 0, 0.12, 'triangle', 0.08); tone(360, 0, 0.05, 'square', 0.02); noise(0.02, 0.18, 0.05, 2600); },
+    strike: function () { noise(0, 0.05, 0.16, 1600); tone(520, 0.03, 0.16, 'triangle', 0.06); },
     hoof:   function () { noise(0, 0.03, 0.07, 420); noise(0.09, 0.03, 0.05, 520); noise(0.16, 0.035, 0.08, 360); },
     leap:   function () { noise(0, 0.16, 0.05, 900); },
     thud:   function () { drum(0, 0.35); noise(0, 0.08, 0.16, 500); },
@@ -4611,6 +4668,10 @@ function renderGame() {
 
   h += renderOverlay() + renderPopup();
   app.innerHTML = h;
+  if (s.mini && !miniEl && s.mini !== miniFresh && s.mini.id === 'hunt' && !s.mini.state.over) {   // охоту на полном скаку не восстановить
+    s.mini = null; G.log(s, tx('<b>Досуг.</b> Охота прервана: император вернулся без добычи.','<b>Leisure.</b> The hunt was cut short: the Emperor returned empty-handed.')); save();
+    achQueue.push({ icon: '🏹', head: tx('Забава прервана','The pastime was interrupted'), title: tx('Охота закончилась без добычи','The hunt ended with no quarry') }); showAchToast();
+  }
   if (s.mini && !miniEl) openMini(s.mini, false);   // партия, прерванная перезагрузкой, продолжается
 }
 
@@ -4919,6 +4980,7 @@ function renderPopup() {
       tx('<p><b style="color:var(--gold2);font-weight:normal">«Последние годы Константинополя»</b> — пошаговая историческая стратегия.</p>','<p><b style="color:var(--gold2);font-weight:normal">The Last Years of Constantinople</b> is a turn-based historical strategy game.</p>') +
       tx('<p>© 2026 Craiden_x. Все права защищены.<br>Идея, геймдизайн и историческая редактура — Craiden_x.<br>Код, тексты и иллюстрации созданы с помощью ИИ.</p>','<p>© 2026 Craiden_x. All rights reserved.<br>Concept, game design and historical editing – Craiden_x.<br>Code, text and illustrations created with the assistance of AI.</p>') +
       tx('<div class="lh" style="margin-top:12px"><span>ЧТО НОВОГО</span></div><ul>','<div class="lh" style="margin-top:12px"><span>WHAT\'S NEW</span></div><ul>') +
+tx('<li><b>1.15.0</b> — охота Иоанна целиком: найти след на трёх развилках, догнать зверя верхом и не промахнуться из лука. Награда как в других играх.</li>','<li><b>1.15.0</b> – John\'s hunt in full: find the trail at three forks, run the quarry down on horseback and make the shot count. The reward is the same as in the other games.</li>') +
       tx('<li><b>1.14.0</b> — первая часть охоты Иоанна: погоня верхом за зайцем, оленем или кабаном. Пока без ставок, для пробы.</li>','<li><b>1.14.0</b> – the first part of John\'s hunt: a mounted chase after a hare, a deer or a boar. No wagers yet, just a trial.</li>') +
       tx('<li><b>1.13.0</b> — вторая игра Константина: тавла, византийские нарды. Три соперника разной силы и удвоение ставки.</li>','<li><b>1.13.0</b> – Constantine\'s second game: tavli, Byzantine backgammon. Three opponents of different strength and a doubled stake.</li>') +
       tx('<li><b>1.12.0</b> — на досуге Константин играет в морру: три соперника, и у каждого своя привычка. В настройках появился спокойный темп.</li>','<li><b>1.12.0</b> – at leisure Constantine plays morra: three opponents, each with a habit of their own. A relaxed pace has been added to the settings.</li>') +
@@ -5091,20 +5153,20 @@ function plethonTab() {
   return h;
 }
 function whyText(w) {
-  return { event: tx('Сначала ответьте на событие.','Resolve the event first.'), spent: tx('Партии на деньги в эту игру закончились.','No wagered games of this kind remain.'), same: tx('В эту игру в этом ходу уже играли на деньги.','You have already wagered on this game this turn.'),
-    turn: tx('В этом ходу партий на деньги больше нет.','No more wagered games this turn.'), gold: tx('Не хватает золота на ставку.','Not enough gold for the stake.') }[w] || '';
+  return { event: tx('Сначала ответьте на событие.','Resolve the event first.'), spent: tx('Партии с наградой в эту игру закончились.','No games of this kind for a reward remain.'), same: tx('В эту игру в этом ходу уже играли на награду.','You have already played this game for a reward this turn.'),
+    turn: tx('В этом ходу партий с наградой больше нет.','No more games for a reward this turn.'), gold: tx('Не хватает золота на ставку.','Not enough gold for the stake.') }[w] || '';
 }
 function leisureTab() {
   var C = ML.CFG, L = ML.Leisure, con = !!S.flags.constantine;
   var h = '<div class="qhead">' + portrait(PORTRAITS[con ? 'const11' : 'john8'], 84) + '<p>' + (con ? tx('Константин ищет в игре живого соперника: ему интересно читать людей.','Constantine seeks a living opponent in a game: he enjoys reading people.') : tx('Иоанн видит в игре задачу: ему интересно взвешивать шансы.','John sees a game as a problem: he enjoys weighing the odds.')) + '</p></div>' +
     '<p class="hint">' + tx('Ставка на деньги — ','A wager costs ') + C.stake + tx(' золотых. Победитель возвращает ставку и решает: взять ещё ',' gold. The winner recovers the stake and chooses: take another ') + C.winGold + tx(' золотых или раздать выигрыш горожанам (+',' gold or give the winnings to the citizens (+') + C.winUnity + tx(' к единству). В удовольствие можно играть сколько угодно, но без наград.',' Unity). You may play for pleasure as often as you like, but without rewards.') + '</p>' +
-    '<p class="hint">' + tx('Партий на деньги в этом ходу: ','Wagered games this turn: ') + L.today(S).length + tx(' из ',' of ') + C.perTurn + '</p>';
+    '<p class="hint">' + tx('Партий с наградой в этом ходу: ','Games for a reward this turn: ') + L.today(S).length + tx(' из ',' of ') + C.perTurn + '</p>';
   L.games(S).forEach(function (g) {
     var foes = GAME_FOES[g.id], pick = foePick[g.id] || (foes && foes[0]), w = L.why(S, g.id, G);
-    h += '<div class="gcard' + (g.ready || g.trial ? '' : ' soon') + '"><div class="gh"><span class="gi">' + g.icon + '</span><div><b>' + g.name + '</b><small>' + g.desc + '</small></div><span class="gl">' + (g.ready ? tx('осталось ','left: ') + L.left(S, g.id) + tx(' из ',' of ') + C.perGame : g.trial ? tx('пробная погоня','trial chase') : tx('скоро','coming soon')) + '</span></div>';
-    if (g.ready || g.trial) {
+    h += '<div class="gcard' + (g.ready ? '' : ' soon') + '"><div class="gh"><span class="gi">' + g.icon + '</span><div><b>' + g.name + '</b><small>' + g.desc + '</small></div><span class="gl">' + (g.ready ? tx('осталось ','left: ') + L.left(S, g.id) + tx(' из ',' of ') + C.perGame : tx('скоро','coming soon')) + '</span></div>';
+    if (g.ready) {
       h += '<div class="foes">' + foes.map(function (k) { return '<button class="foe' + (k === pick ? ' on' : '') + '" data-foe="' + g.id + ':' + k + '" aria-pressed="' + (k === pick) + '">' + foePic(k, 46) + '<span><b>' + FOES[k].name + '</b><small>' + FOES[k].about + '</small></span></button>'; }).join('') + '</div>' +
-        '<div class="row">' + (g.trial ? '' : '<button class="btn" data-play="' + g.id + '"' + (w ? ' disabled' : '') + '>' + tx('На деньги: ','For money: ') + '💰 ' + C.stake + '</button>') + '<button class="btn' + (g.trial ? '' : ' ghost') + '" data-fun="' + g.id + '">' + tx('В удовольствие','For pleasure') + '</button></div>' + (g.trial ? '<p class="hint center">' + tx('Пока готова только погоня. След, выстрел и награды появятся позже.','Only the chase is ready so far. The trail, the shot and the rewards will come later.') + '</p>' : w ? '<p class="hint center">' + whyText(w) + '</p>' : '');
+        '<div class="row">' + '<button class="btn" data-play="' + g.id + '"' + (w ? ' disabled' : '') + '>' + (g.noStake ? tx('За добычей','For the quarry') : tx('На деньги: ','For money: ') + '💰 ' + C.stake) + '</button><button class="btn ghost" data-fun="' + g.id + '">' + tx('В удовольствие','For pleasure') + '</button></div>' + (g.noStake && !w ? '<p class="hint center">' + tx('Охота без ставки, награда за любого зверя одна: ','The hunt has no stake, and the reward is the same for any beast: ') + '💰 +' + C.winGold + tx(' или ',' or ') + '🤝 +' + C.winUnity + '.</p>' : w ? '<p class="hint center">' + whyText(w) + '</p>' : '');
     }
     h += '</div>';
   });
@@ -5112,13 +5174,13 @@ function leisureTab() {
 }
 
 // ---- Оболочка мини-игры: отдельный слой поверх партии, render() его не трогает ----
-var miniEl = null, miniGame = null, miniTimers = [], miniBack = null;
+var miniFresh = null, miniEl = null, miniGame = null, miniTimers = [], miniBack = null;
 function miniLater(f, ms) { var id = setTimeout(function () { miniTimers.splice(miniTimers.indexOf(id), 1); f(); }, ms); miniTimers.push(id); return id; }
 function miniClearTimers() { miniTimers.forEach(clearTimeout); miniTimers = []; }
 function openMini(m, fun) {
   if (miniEl) return;
   miniEl = document.createElement('div'); miniEl.id = 'mini';
-  miniEl.innerHTML = kiot('<div class="overlay"><div class="modal minig"><div class="mbar"><button class="icon-btn" data-m="help" aria-label="' + tx('Правила','Rules') + '">?</button><div class="mt"><h2>' + ML.gameById(m.id).name + '</h2><small>' + (fun ? tx('В удовольствие','For pleasure') : tx('Ставка: ','Stake: ') + '<span id="mstake">' + m.stake + '</span> 💰') + '</small></div><button class="icon-btn" data-m="exit" aria-label="' + tx('Выйти','Leave') + '">✕</button></div><div class="mfield"></div><div class="mcover" hidden></div></div></div>');
+  miniEl.innerHTML = kiot('<div class="overlay"><div class="modal minig"><div class="mbar"><button class="icon-btn" data-m="help" aria-label="' + tx('Правила','Rules') + '">?</button><div class="mt"><h2>' + ML.gameById(m.id).name + '</h2><small>' + (fun ? tx('В удовольствие','For pleasure') : ML.gameById(m.id).noStake ? tx('Без ставки','No stake') : tx('Ставка: ','Stake: ') + '<span id="mstake">' + m.stake + '</span> 💰') + '</small></div><button class="icon-btn" data-m="exit" aria-label="' + tx('Выйти','Leave') + '">✕</button></div><div class="mfield"></div><div class="mcover" hidden></div></div></div>');
   document.body.appendChild(miniEl); app.inert = true; document.body.classList.add('mini-on');
   miniEl.addEventListener('click', miniClick); document.addEventListener('keydown', miniKey); document.addEventListener('visibilitychange', miniHide);
   miniGame = MINI_UI[m.id]({ m: m, fun: fun, field: miniEl.querySelector('.mfield'), save: function () { if (!fun) save(); }, onEnd: function () { miniResult(); },
@@ -5147,15 +5209,15 @@ function miniExit() {
   if (miniGame.m.state.over) return;
   if (miniGame.fun) { Sound.click(); closeMini(); return; }
   miniGame.pause(); miniBack = 'play';
-  miniCover('<div class="center"><p>' + tx('Сдаться? Ставка останется у соперника, а партия будет засчитана.','Give up? Your opponent will keep the stake and the game will count.') + '</p><div class="row"><button class="btn" data-m="play">' + tx('Продолжить игру','Keep playing') + '</button><button class="btn ghost" data-m="giveup">' + tx('Сдаться','Give up') + '</button></div></div>');
+  miniCover('<div class="center"><p>' + (ML.gameById(miniGame.m.id).noStake ? tx('Прекратить охоту? Награды не будет, а попытка засчитается.','Call off the hunt? There will be no reward and the attempt will count.') : tx('Сдаться? Ставка останется у соперника, а партия будет засчитана.','Give up? Your opponent will keep the stake and the game will count.')) + '</p><div class="row"><button class="btn" data-m="play">' + tx('Продолжить игру','Keep playing') + '</button><button class="btn ghost" data-m="giveup">' + tx('Сдаться','Give up') + '</button></div></div>');
 }
 function miniResult() {
   var m = miniGame.m, win = m.state.over === 'win', C = ML.CFG; miniBack = null;
   win ? Sound.win() : Sound.fail();
-  var h = '<div class="center mres"><div class="mico">' + (win ? '🏆' : ML.gameById(m.id).icon) + '</div><h3>' + (win ? tx('Победа!','Victory!') : tx('Поражение','Defeat')) + '</h3><p>' + miniGame.summary() + '</p>';
+  var h = '<div class="center mres"><div class="mico">' + (win && miniGame.trophy ? miniGame.trophy() : win ? '🏆' : ML.gameById(m.id).icon) + '</div><h3>' + (win ? tx('Победа!','Victory!') : tx('Поражение','Defeat')) + '</h3><p>' + miniGame.summary() + '</p>';
   if (miniGame.fun) h += '<div class="row"><button class="btn" data-m="again">' + tx('Ещё раз','Play again') + '</button><button class="btn ghost" data-m="close">' + tx('Закрыть','Close') + '</button></div>';
-  else if (win) h += '<p>' + tx('Ставка возвращается. Как поступить с выигрышем?','Your stake is returned. What will you do with the winnings?') + '</p><div class="mprize"><button class="btn" data-m="gold">' + tx('Забрать себе','Keep it') + '<small>💰 +' + C.winGold * ML.Leisure.times(m) + '</small></button><button class="btn" data-m="unity">' + tx('Раздать горожанам','Give it to the citizens') + '<small>🤝 +' + C.winUnity * ML.Leisure.times(m) + '</small></button></div>';
-  else h += '<p>' + tx('Ставка досталась сопернику.','Your opponent takes the stake.') + '</p><div class="row"><button class="btn" data-m="lost">' + tx('Закрыть','Close') + '</button></div>';
+  else if (win) h += '<p>' + (m.stake ? tx('Ставка возвращается. Как поступить с выигрышем?','Your stake is returned. What will you do with the winnings?') : tx('Добычу можно продать или раздать.','The quarry may be sold or given away.')) + '</p><div class="mprize"><button class="btn" data-m="gold">' + tx('Забрать себе','Keep it') + '<small>💰 +' + C.winGold * ML.Leisure.times(m) + '</small></button><button class="btn" data-m="unity">' + tx('Раздать горожанам','Give it to the citizens') + '<small>🤝 +' + C.winUnity * ML.Leisure.times(m) + '</small></button></div>';
+  else h += '<p>' + (m.stake ? tx('Ставка досталась сопернику.','Your opponent takes the stake.') : tx('В этот раз без добычи.','No quarry this time.')) + '</p><div class="row"><button class="btn" data-m="lost">' + tx('Закрыть','Close') + '</button></div>';
   miniCover(h + '</div>');
 }
 function miniSettle(how) {
@@ -5163,6 +5225,7 @@ function miniSettle(how) {
   var g = ML.gameById(id).name;
   if (r.win && how === 'unity') G.log(S, tx('<b>Досуг.</b> Император выиграл и раздал выигрыш горожанам. Игра: ','<b>Leisure.</b> The Emperor won and gave the winnings to the citizens. Game: ') + g + '. 🤝 +' + ML.CFG.winUnity * r.times);
   else if (r.win) G.log(S, tx('<b>Досуг.</b> Император выиграл партию. Игра: ','<b>Leisure.</b> The Emperor won a game. Game: ') + g + '. 💰 +' + ML.CFG.winGold * r.times);
+  else if (!r.stake) G.log(S, tx('<b>Досуг.</b> Император вернулся с охоты без добычи.','<b>Leisure.</b> The Emperor returned from the hunt empty-handed.'));
   else G.log(S, tx('<b>Досуг.</b> Император проиграл ставку. Игра: ','<b>Leisure.</b> The Emperor lost his stake. Game: ') + g + '. 💰 −' + r.stake);
   save(); r.win && how !== 'unity' ? Sound.coin() : Sound.confirm(); closeMini();
 }
@@ -5627,13 +5690,53 @@ function beastPic(k, size) {
   g.translate(k === 'hare' ? 48 : 44, 84); var s = { hare: 1.7, deer: .75, boar: 1 }[k]; g.scale(s, s); BEASTS[k](g, 1.2);
   return '<img alt="" width="' + size + '" height="' + size + '" src="' + c.toDataURL() + '">';
 }
+// Приметы на тропе: свежие и старые различаются рисунком и подписью
+var SIGNS = {
+  track: { name: tx('След','Track'), fresh: [tx('края чёткие, земля сырая','crisp edges, damp earth'), tx('трава ещё не поднялась','the grass is still pressed down')], old: [tx('края осыпались','the edges have crumbled'), tx('внутри паутина и пыль','cobweb and dust inside')] },
+  twig: { name: tx('Ветка','Branch'), fresh: [tx('излом белый, течёт сок','white break, running sap'), tx('листья на изломе зелёные','the leaves are still green')], old: [tx('излом потемнел','the break has darkened'), tx('листья засохли','the leaves have withered')] },
+  dung: { name: tx('Помёт','Droppings'), fresh: [tx('блестит, ещё тёплый','glistening, still warm'), tx('тёмный и влажный','dark and moist')], old: [tx('высох и потрескался','dried and cracked'), tx('побелел на солнце','bleached by the sun')] },
+  fur: { name: tx('Шерсть','Fur'), fresh: [tx('пушистый клок, сухой после росы','a fluffy tuft, dry after the dew'), tx('клок качается на колючке','a loose tuft sways on a thorn')], old: [tx('свалялась, мокрая от дождей','matted, soaked by rain'), tx('втоптана в мох','trodden into the moss')] },
+  birds: { name: tx('Птицы','Birds'), fresh: [tx('взлетели с криком','took off with a cry'), tx('кружат и тревожатся','circling in alarm')], old: [tx('спокойно сидят','sitting calmly'), tx('поют как ни в чём не бывало','singing as if nothing happened')] }
+};
+function signPic(s, fresh) {
+  var h = '', o = fresh ? 1 : .55, i;
+  if (s === 'track') h = [[17, 34, -14], [33, 18, -14]].map(function (p) { return '<g transform="translate(' + p[0] + ' ' + p[1] + ') rotate(' + p[2] + ')"><path d="M-1.500 -10 Q-9 -4 -7 7 Q-3 10 -1.500 6Z M1.500 -10 Q9 -4 7 7 Q3 10 1.500 6Z" fill="' + (fresh ? '#1c0e08' : '#6a563c') + '" stroke="' + (fresh ? '#f0d78c' : '#8a7a5a') + '" stroke-width="1.300" ' + (fresh ? '' : 'stroke-dasharray="2 2.500"') + '/></g>'; }).join('');
+  if (s === 'twig') h = '<path d="M5 41 L24 25" stroke="#7a5230" stroke-width="5" stroke-linecap="round"/><path d="M27 27 L43 34" stroke="#7a5230" stroke-width="4" stroke-linecap="round"/><path d="M22 21 l6 3 l-2 6" fill="none" stroke="' + (fresh ? '#fff2cc' : '#3a2a1c') + '" stroke-width="3.500"/>' + [[36, 27, 20], [43, 29, 60], [38, 38, 120], [14, 28, -50]].map(function (p) { return '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="6" ry="' + (fresh ? 3.2 : 1.7) + '" transform="rotate(' + p[2] + ' ' + p[0] + ' ' + p[1] + ')" fill="' + (fresh ? '#6fae4c' : '#8a6a3c') + '"/>'; }).join('');
+  if (s === 'dung') h = [[17, 34], [28, 36], [23, 27], [34, 29], [29, 20]].map(function (p) { return '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="6.500" ry="5" fill="' + (fresh ? '#3a2114' : '#b0a084') + '" stroke="' + (fresh ? '#8a5a34' : '#6a5c44') + '"/>' + (fresh ? '<path d="M' + (p[0] - 3) + ' ' + (p[1] - 2) + ' q2 -2 4 -1" stroke="#e8c8a0" stroke-width="1.500" fill="none"/>' : '<path d="M' + (p[0] - 3) + ' ' + p[1] + ' l3 -2 l1 3 l3 -1" stroke="#5a4c38" fill="none"/>'); }).join('') + (fresh ? '<path d="M20 14 q-3 -4 0 -7 M30 11 q-3 -4 0 -7" stroke="#f4ead0" stroke-width="1.500" fill="none" opacity=".8"/>' : '');
+  if (s === 'fur') { h = '<path d="M4 40 Q24 30 46 36 M18 34 l-3 -7 M34 33 l4 -7" stroke="#6a4a2c" stroke-width="3" fill="none" stroke-linecap="round"/>'; for (i = 0; i < 9; i++) h += fresh ? '<path d="M25 31 Q' + (10 + i * 4) + ' 20 ' + (8 + i * 4.2) + ' ' + (15 - Math.sin(i / 8 * 3.14) * 9) + '" stroke="#e0b070" stroke-width="2" fill="none"/>' : '<path d="M' + (17 + i * 2) + ' 32 q2 7 ' + (i % 3 - 1) * 3 + ' 11" stroke="#7a6a58" stroke-width="2" fill="none"/>'; }
+  if (s === 'birds') h = fresh ? [[13, 16, 1], [32, 11, .9], [25, 27, 1.15], [41, 25, .7]].map(function (p) { return '<path d="M-9 -4 Q-4 -7 0 1 Q4 -7 9 -4 Q4 -3 0 5 Q-4 -3 -9 -4Z" transform="translate(' + p[0] + ' ' + p[1] + ') scale(' + p[2] + ')" fill="#f0e2c0" stroke="#2a1a10" stroke-width=".8"/>'; }).join('') + '<path d="M4 43 H46" stroke="#6a4a2c" stroke-width="3"/>' : '<path d="M4 38 H46" stroke="#6a4a2c" stroke-width="3.500"/>' + [15, 34].map(function (x) { return '<path d="M' + (x - 9) + ' 36 Q' + (x - 6) + ' 24 ' + (x + 2) + ' 23 Q' + (x + 8) + ' 20 ' + (x + 8) + ' 26 L' + (x + 12) + ' 27 L' + (x + 8) + ' 29 Q' + (x + 6) + ' 36 ' + (x - 2) + ' 36Z" fill="#b0a088" stroke="#2a1a10"/><circle cx="' + (x + 5) + '" cy="25" r="1.200" fill="#1a0c08"/>'; }).join('');
+  return '<svg viewBox="0 0 50 50" width="46" height="46" aria-hidden="true"><rect width="50" height="50" rx="9" fill="' + (s === 'birds' ? '#41527a' : '#54432c') + '"/><g>' + h + '</g></svg>';
+}
 MINI_UI.hunt = function (ctx) {
   var st = ctx.m.state, H = ML.Hunt, C = ML.CFG.hunt, foe = FOES[ctx.m.opp], f = ctx.field, live = false, raf = 0, last = 0, acc = 0, phase = 0, bphase = 0, flash = 0, shake = 0, bits = [], tickN = 0, count = 0, layers = null, W = 0, HH = 260, scale = 1, dpr = 1, GY = 214, HX = 84, robe = getComputedStyle(document.documentElement).getPropertyValue('--purple2').trim() || '#6d2a86', hoof = 0, beastJump = 0, fps = [];
   robe = getComputedStyle(document.body).getPropertyValue('--purple2').trim() || robe;
   var bar = function (k, name) { return '<div class="hb" data-hb="' + k + '"><small>' + name + ' <b></b></small><div class="dbar"><i></i></div></div>'; };
-  f.innerHTML = '<div class="hbars">' + bar('dist', tx('До зверя','To the quarry')) + bar('str', tx('Силы коня','Horse\'s strength')) + bar('time', tx('Время','Time')) + '</div><div class="hfield"><canvas role="img" aria-label="' + tx('Погоня за зверем','The chase') + '"></canvas><div class="hcount" aria-live="polite"></div></div>' +
-    '<div class="hbtns"><button class="btn" data-act="duck">⬇ ' + tx('Пригнуться','Duck') + '</button><button class="btn" data-act="jump">⬆ ' + tx('Прыжок','Jump') + '</button></div><p class="hint center dkeys">' + tx('Клавиши: ↑ или пробел — прыжок, ↓ — пригнуться','Keys: ↑ or Space – jump, ↓ – duck') + '</p>';
+  f.innerHTML = '<div class="htrail"></div><div class="hplay" hidden><div class="hbars">' + bar('dist', tx('До зверя','To the quarry')) + bar('str', tx('Силы коня','Horse\'s strength')) + bar('time', tx('Время','Time')) + '</div><div class="hfield"><canvas role="img" aria-label="' + tx('Погоня за зверем','The chase') + '"></canvas><div class="hcount" aria-live="polite"></div></div>' +
+    '<div class="hbtns"><button class="btn" data-act="duck">⬇ ' + tx('Пригнуться','Duck') + '</button><button class="btn" data-act="jump">⬆ ' + tx('Прыжок','Jump') + '</button></div><p class="hint center dkeys">' + tx('Клавиши: ↑ или пробел — прыжок, ↓ — пригнуться','Keys: ↑ or Space – jump, ↓ – duck') + '</p></div>';
   var q = function (s) { return f.querySelector(s); }, cv = q('canvas'), g = cv.getContext('2d'), box = q('.hfield'), big = q('.hcount');
+  function scene() {   // какая часть охоты на экране
+    var t = st.stage === 'trail'; q('.htrail').hidden = !t; q('.hplay').hidden = t; if (t) { trail(); return; }
+    if (st.stage === 'shot' && !q('[data-act="shoot"]')) {
+      q('.hbars').innerHTML = '<div class="hb"><small>' + tx('Стрелы','Arrows') + ' <b data-sh="a"></b></small></div><div class="hb"><small>' + tx('Попадания','Hits') + ' <b data-sh="h"></b></small></div><div class="hb"><small>' + tx('Цель','Target') + ' <b>' + (st.shot.far ? tx('далеко','far') : tx('близко','near')) + '</b></small></div>';
+      q('.hbtns').innerHTML = '<button class="btn wide" data-act="shoot">🏹 ' + tx('Выстрелить','Shoot') + '</button>'; q('.hplay').classList.add('hs');
+      q('.hplay .dkeys').textContent = tx('Мышь или стрелки — прицел, пробел или щелчок — выстрел','Mouse or arrows – aim, Space or click – shoot'); layers = null;
+    }
+  }
+  function trail() {
+    var fk = H.fork(st), done = fk.pick >= 0, names = [tx('Левая тропа','Left path'), tx('Средняя тропа','Middle path'), tx('Правая тропа','Right path')], h = '<p class="thead"><b>' + tx('Развилка ','Fork ') + (st.at + 1) + tx(' из ',' of ') + C.forks + '</b><span>' + tx('Где свежих примет больше?','Which path has the most fresh signs?') + '</span></p><div class="tpaths">';
+    fk.paths.forEach(function (p, i) {
+      var cls = done ? (i === fk.right ? ' ok' : i === fk.pick ? ' no' : ' dim') : '';
+      h += '<button class="tpath' + cls + '" data-path="' + i + '" aria-disabled="' + done + '"><b>' + names[i] + (done && i === fk.right ? ' ✓' : done && i === fk.pick ? ' ✕' : '') + '</b><span class="tsigns">' + p.map(function (x) { var s = SIGNS[x.s]; return '<span class="tsign' + (done || fk.look ? x.fresh ? ' fr' : ' ol' : '') + '">' + signPic(x.s, x.fresh) + '<small><em>' + ((done || fk.look) && x.fresh ? '✓ ' : '') + s.name + '</em> ' + s[x.fresh ? 'fresh' : 'old'][x.v] + (done || fk.look ? '<u>' + (x.fresh ? tx('свежая примета','fresh sign') : tx('старая примета','old sign')) + '</u>' : '') + '</small></span>'; }).join('') + '</span></button>';
+    });
+    h += '</div><p class="dmsg' + (done ? fk.pick === fk.right ? ' good' : ' bad' : '') + '" aria-live="polite">' + (done ? (fk.pick === fk.right ? tx('Верно! Зверь прошёл здесь.','Right! The quarry passed here.') : tx('Не та тропа: пришлось вернуться.','The wrong path: you had to turn back.')) + (st.at === C.forks - 1 ? ' ' + tx('До зверя: ','Distance to the quarry: ') + C.start[st.found] + '.' : '') : '') + '</p><div class="row">' +
+      (done ? '<button class="btn" data-tr="next">' + (st.at === C.forks - 1 ? tx('В погоню!','To the chase!') : tx('Дальше','Onward')) + '</button>' : '<button class="btn ghost" data-tr="look" aria-disabled="' + st.looked + '">👁 ' + (st.looked ? tx('Уже присматривались','Already looked closely') : tx('Присмотреться (один раз)','Look closely (once)')) + '</button>') + '</div><p class="hint center dkeys">' + tx('Клавиши: 1, 2, 3 — тропа, 0 — присмотреться, Enter — дальше','Keys: 1, 2, 3 – path, 0 – look closely, Enter – onward') + '</p>';
+    q('.htrail').innerHTML = h;
+  }
+  function trailDo(a) {
+    if (a === 'look') { if (H.look(st)) { Sound.page(); trail(); } }
+    else if (a === 'next') { var fk = H.fork(st); if (!fk || fk.pick < 0) return; H.onward(st); Sound.click(); miniEl.querySelector('.modal').scrollTop = 0; if (st.stage === 'trail') trail(); else api.start(); }
+    else { var ok = H.choose(st, a); if (ok === null) return; ok ? Sound.confirm() : Sound.unselect(); trail(); q('[data-tr="next"]').scrollIntoView({ block: 'nearest' }); }
+  }
   // Слои фона готовятся один раз и дальше только сдвигаются
   function layer(w, paint) { var c = document.createElement('canvas'); c.width = Math.round(w * scale * dpr); c.height = Math.round(HH * scale * dpr); var x = c.getContext('2d'); x.scale(c.width / w, c.height / HH); paint(x, w); return { c: c, w: w }; }
   function rand(n) { var v = Math.sin(n * 91.7 + 13.1) * 43758.5; return v - Math.floor(v); }
@@ -5700,7 +5803,7 @@ MINI_UI.hunt = function (ctx) {
     set('dist', Math.min(100, st.dist), Math.ceil(st.dist), false); set('str', st.str, st.str, st.str <= 30); set('time', left / C.time * 100, Math.ceil(left), left < 10);
   }
   function frame(now) {
-    if (!live) return; raf = requestAnimationFrame(frame);
+    if (!live) return; raf = requestAnimationFrame(frame); if (st.stage === 'shot') { shotFrame(now); return; }
     var dt = Math.min(.25, (now - last) / 1000 || 0); last = now; acc += dt; if (fps.length < 6000) fps.push(dt);
     var n = 0, sp = calmOn() ? C.calm : 1;
     while (acc >= 1 / 60 && n++ < 5) {
@@ -5710,48 +5813,98 @@ MINI_UI.hunt = function (ctx) {
       if (st.air < 0 && phase - hoof > 6.28) { hoof = phase; Sound.hoof(); dust(2, '#a08858'); }
       ev.forEach(function (e) {
         if (e === 'land') { Sound.hoof(); dust(6, '#a08858'); } else if (e === 'hit') { Sound.thud(); flash = .9; shake = 9; dust(9, '#c8a068'); say(tx('Удар! Силы коня: −','Hit! Horse\'s strength: −') + C.beasts[ctx.m.opp].hurt, true); }
-        else if (e === 'end') { hud(); stop(); draw(0); if (st.over === 'win') Sound.horn(); say(ENDS()[st.end], st.over === 'lose', true); miniLater(ctx.onEnd, SETTINGS.anim ? 1500 : 700); }
+        else if (e === 'end') { hud(); stop(); draw(0); if (st.over) ctx.save(); else Sound.horn(); say(ENDS()[st.end], st.over === 'lose', true); miniLater(st.over ? ctx.onEnd : api.start, SETTINGS.anim ? 1400 : 700); }
       });
       if (!live) return;
     }
     if (n >= 5) acc = 0;   // слабое устройство: время замедляется, а не прыгает
     draw(acc * 60 * sp); if (++tickN % 5 === 0) hud();
   }
-  function ENDS() { return { near: tx('Зверь настигнут!','The quarry is run down!'), far: tx('Зверь на расстоянии выстрела!','The quarry is within bowshot!'), away: tx('Зверь ушёл.','The quarry got away.'), spent: tx('Конь выбился из сил.','The horse is exhausted.') }; }
+  // ---- выстрел ----
+  var gone = 0, marks = [], keys = {}, drag = null;
+  function shotFrame(now) {
+    var dt = Math.min(.25, (now - last) / 1000 || 0), n = 0, sp = calmOn() ? C.calm : 1; last = now; acc += dt;
+    while (acc >= 1 / 60 && n++ < 5) {
+      acc -= 1 / 60; bphase += .3 * sp; var s = st.shot, kx = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0), ky = (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0);
+      if (kx || ky) H.point(st, s.ax + kx * 2.6, s.ay + ky * 2.6);
+      if (st.over) { gone += 1 / 60; s.x += s.dir * 300 / 60; continue; }
+      H.stepShot(st, sp / 60).forEach(function (e) {
+        if (e === 'strike') { Sound.strike(); say(st.shot.hit >= st.shot.need ? tx('Точно в цель!','Right on target!') : tx('Попадание! Нужно ещё одно.','A hit! One more is needed.')); }
+        else if (e === 'miss') { Sound.thud(); say(tx('Мимо!','Missed!'), true); }
+        else if (e === 'end') { ctx.save(); if (st.over === 'win') Sound.horn(); else say(ENDS()[st.end], true, true); miniLater(function () { stop(); ctx.onEnd(); }, SETTINGS.anim ? 1700 : 800); }
+      });
+    }
+    if (n >= 5) acc = 0;
+    drawShot(); if (++tickN % 5 === 0) shotHud();
+  }
+  function shotHud() { var s = st.shot; q('[data-sh="a"]').textContent = s.arrows ? new Array(s.arrows + 1).join('➶') : '—'; q('[data-sh="h"]').textContent = s.hit + ' / ' + s.need; q('[data-act="shoot"]').setAttribute('aria-disabled', !!(s.fly || !s.arrows || st.over)); }
+  function drawShot() {
+    if (!layers) resize(); if (!layers) return;
+    var s = st.shot, k = scale * dpr, ox = (W - C.shot.w) / 2, t = H.target(st), a = H.aim(st), bs = { hare: 1.15, deer: .92, boar: 1 }[ctx.m.opp] * (s.far ? C.shot.farScale : C.shot.nearScale);
+    g.setTransform(k, 0, 0, k, 0, 0); g.drawImage(layers.sky.c, 0, 0, W, HH); tile(layers.far, 40); tile(layers.mid, 210); tile(layers.ground, 0);
+    g.save(); g.translate(ox + t.x, t.ground); g.fillStyle = 'rgba(10,4,8,.38)'; g.beginPath(); g.ellipse(0, 2, 26 * bs, 4, 0, 0, 7); g.fill(); g.scale(bs * s.dir, bs); BEASTS[ctx.m.opp](g, bphase); g.restore();
+    [[-14, 1], [W + 14, -1]].forEach(function (e) {   // чаща по краям: за ней скрывается зверь
+      g.strokeStyle = '#3a2618'; g.lineCap = 'round'; g.lineWidth = 20; g.beginPath(); g.moveTo(e[0], HH); g.lineTo(e[0] + e[1] * 8, -10); g.stroke(); g.lineWidth = 9; g.beginPath(); g.moveTo(e[0] + e[1] * 34, HH); g.lineTo(e[0] + e[1] * 30, 60); g.stroke();
+      ['#5c5a2a', '#7a5a26', '#8a4a24', '#4c5228', '#6a4a22'].forEach(function (c, i) { shape(g, c, 'rgba(240,215,140,.45)', 1, function (g) { g.arc(e[0] + e[1] * (8 + i % 2 * 24), 20 + i * 17, 22, 0, 7); }); shape(g, ['#27402c', '#33482c'][i % 2], 'rgba(216,180,90,.4)', 1, function (g) { g.arc(e[0] + e[1] * (4 + i * 9), HH - 6 - (4 - i) * 5, 15, 0, 7); }); });
+    });
+    if (s.fly) {   // стрела уменьшается по мере полёта
+      var u = Math.min(1, s.fly.t / s.fly.T), x0 = W / 2, y0 = HH + 14, tx1 = ox + s.fly.x, P = function (v) { return [x0 + (tx1 - x0) * v, y0 + (s.fly.y - y0) * v - Math.sin(v * 3.14) * 26]; }, p1 = P(u), p0 = P(Math.max(0, u - .16)), z = 1 - u * .6;
+      g.strokeStyle = '#f4e4b8'; g.lineWidth = 3.4 * z; g.beginPath(); g.moveTo(p0[0], p0[1]); g.lineTo(p1[0], p1[1]); g.stroke(); g.strokeStyle = '#c04040'; g.lineWidth = 6 * z; g.beginPath(); g.moveTo(p0[0], p0[1]); g.lineTo(p0[0] + (p1[0] - p0[0]) * .22, p0[1] + (p1[1] - p0[1]) * .22); g.stroke();
+    }
+    var pull = s.fly ? 0 : 1, bx = W / 2; g.save(); g.translate(bx, HH + 6); g.rotate(Math.atan2(ox + a.x - bx, HH + 6 - a.y) * .6);   // лук внизу
+    g.strokeStyle = '#d8b45a'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(-62, 2); g.lineTo(0, 2 + pull * 14); g.lineTo(62, 2); g.stroke(); [['#2a140a', 8], ['#b0783c', 5]].forEach(function (c) { g.strokeStyle = c[0]; g.lineWidth = c[1]; g.beginPath(); g.moveTo(-64, 4); g.quadraticCurveTo(-34, -26, 0, -20); g.quadraticCurveTo(34, -26, 64, 4); g.stroke(); });
+    if (pull && s.arrows && !st.over) { g.strokeStyle = '#f4e4b8'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, 14); g.lineTo(0, -36); g.stroke(); shape(g, '#e8e8f0', '#2a140a', 1, function (g) { g.moveTo(0, -46); g.lineTo(5, -34); g.lineTo(-5, -34); }); } g.restore();
+    if (!st.over) { var ax = ox + a.x; [['#1a0c10', 5], ['#fff2c0', 2.2]].forEach(function (c) { g.strokeStyle = c[0]; g.lineWidth = c[1]; g.beginPath(); g.arc(ax, a.y, 13, 0, 6.3); g.moveTo(ax - 20, a.y); g.lineTo(ax - 7, a.y); g.moveTo(ax + 7, a.y); g.lineTo(ax + 20, a.y); g.moveTo(ax, a.y - 20); g.lineTo(ax, a.y - 7); g.moveTo(ax, a.y + 7); g.lineTo(ax, a.y + 20); g.stroke(); }); g.fillStyle = '#c04040'; g.beginPath(); g.arc(ax, a.y, 2.2, 0, 7); g.fill(); }
+  }
+  function shoot() { if (live && !st.over && H.shoot(st)) { Sound.bow(); shotHud(); } }
+  // Мышь наводит прицел сразу, палец — сдвигом, чтобы не закрывать зверя
+  function aimAt(e) {
+    if (st.stage !== 'shot' || !live) return; var r = cv.getBoundingClientRect(), z = HH / r.height;
+    if (e.pointerType === 'mouse') H.point(st, (e.clientX - r.left) * z - (W - C.shot.w) / 2, (e.clientY - r.top) * z);
+    else if (drag && drag.id === e.pointerId) { H.point(st, st.shot.ax + (e.clientX - drag.x) * z * 1.25, st.shot.ay + (e.clientY - drag.y) * z * 1.25); drag.x = e.clientX; drag.y = e.clientY; }
+  }
+  function ENDS() { return { trophy: tx('Добыча ваша!','The quarry is yours!'), missed: tx('Стрел не хватило, зверь ушёл.','Not enough arrows, and the quarry got away.'), near: tx('Зверь настигнут!','The quarry is run down!'), far: tx('Зверь на расстоянии выстрела!','The quarry is within bowshot!'), away: tx('Зверь ушёл.','The quarry got away.'), spent: tx('Конь выбился из сил.','The horse is exhausted.') }; }
   var sayT = 0;
-  function say(t, bad, keep) { big.textContent = t; big.className = 'hcount on' + (bad ? ' bad' : '') + (/^\d$/.test(t) ? ' num' : ''); clearTimeout(sayT); if (!keep) sayT = miniLater(function () { big.className = 'hcount'; }, 900); }
+  function say(t, bad, keep) { big.textContent = t; big.className = 'hcount on' + (bad ? ' bad' : '') + (/^\d$/.test(t) ? ' num' : ''); if (sayT) { clearTimeout(sayT); miniTimers.splice(miniTimers.indexOf(sayT) >>> 0, 1); sayT = 0; } if (!keep) sayT = miniLater(function () { sayT = 0; big.className = 'hcount'; }, 900); }
   function stop() { live = false; cancelAnimationFrame(raf); }
-  function act(a) { if (!live) return; var was = st.air; H.press(st, a); if (a === 'jump' && was < 0) Sound.leap(); }
+  function act(a) { if (!live || st.stage !== 'chase') return; var was = st.air; H.press(st, a); if (a === 'jump' && was < 0) Sound.leap(); }
   function down(e) {
     var b = e.target.closest('[data-act]'); if (!b && e.target !== cv) return; e.preventDefault(); Music.gesture();
+    if (st.stage === 'shot') { if (b) shoot(); else { drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; if (e.pointerType === 'mouse') { aimAt(e); shoot(); } } return; }
     var r = cv.getBoundingClientRect(); act(b ? b.getAttribute('data-act') : e.clientX - r.left > r.width / 2 ? 'jump' : 'duck');
   }
-  function up() { H.release(st); }
-  function keyup(e) { if (/^(ArrowDown|KeyS)$/.test(e.code)) up(); }
-  function onsize() { layers = null; resize(); draw(0); }
-  f.addEventListener('pointerdown', down); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up); document.addEventListener('keyup', keyup); window.addEventListener('resize', onsize);
-  hud();
-  return {
-    timed: true, calmNote: tx('Спокойный темп замедляет погоню почти на треть.','The relaxed pace slows the chase by almost a third.'),
-    fps: function () { return fps; },
+  function up(e) { H.release(st); if (!e || !drag || drag.id === e.pointerId) drag = null; }
+  function keyup(e) { delete keys[e.code]; if (/^(ArrowDown|KeyS)$/.test(e.code)) up(); }
+  function onsize() { layers = null; if (st.stage === 'trail') return; resize(); paint(); }
+  function paint() { if (st.stage === 'shot') { drawShot(); shotHud(); } else { draw(0); hud(); } }
+  f.addEventListener('pointerdown', down); window.addEventListener('pointermove', aimAt); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up); document.addEventListener('keyup', keyup); window.addEventListener('resize', onsize);
+  var api = {
+    timed: true, calmNote: tx('Спокойный темп замедляет погоню и выстрел почти на треть.','The relaxed pace slows the chase and the shot by almost a third.'),
     rules: function () { return [
-      tx('Конь скачет сам. Догоните зверя за 45 секунд, пока у коня есть силы.','The horse gallops on its own. Run down the quarry within 45 seconds, while your horse still has strength.'),
-      tx('Бревно и ручей перепрыгивайте: правая половина поля, кнопка «Прыжок» или ↑.','Jump over logs and streams: the right half of the field, the Jump button or ↑.'),
-      tx('Под веткой пригибайтесь: левая половина поля, кнопка «Пригнуться» или ↓. Держите дольше, чтобы не распрямляться.','Duck under branches: the left half of the field, the Duck button or ↓. Hold to stay low.'),
-      tx('Каждый удар отнимает силы и даёт зверю оторваться. Если к концу времени зверь ближе 30, его ещё можно достать стрелой.','Every hit costs strength and lets the quarry pull away. If it is within 30 when time runs out, an arrow can still reach it.')]; },
+      tx('След. На трёх развилках ищите тропу, где свежих примет больше всего. Чем точнее выбор, тем ближе зверь. Один раз за охоту можно присмотреться.','The trail. At three forks, find the path with the most fresh signs. The better you choose, the closer the quarry. Once per hunt you may look closely.'),
+      tx('Погоня. Бревно и ручей перепрыгивайте: правая половина поля, кнопка или ↑. Под веткой пригибайтесь: левая половина или ↓.','The chase. Jump over logs and streams: the right half of the field, the button or ↑. Duck under branches: the left half or ↓.'),
+      tx('Удар отнимает силы коня и даёт зверю оторваться. На погоню 45 секунд. Если зверь к концу ближе 30, стрелять придётся издалека.','A hit costs the horse strength and lets the quarry pull away. The chase lasts 45 seconds. If the quarry is within 30 at the end, you will shoot from afar.'),
+      tx('Выстрел. Стрела летит не сразу, поэтому цельтесь чуть впереди зверя. Стрел три. Зайцу хватит одного попадания, оленю и кабану нужно два.','The shot. The arrow takes time to fly, so aim a little ahead of the quarry. You have three arrows. One hit is enough for a hare, a deer or a boar needs two.')]; },
     start: function () {
-      if (live || count) return; if (!layers) resize(); draw(0); hud(); count = 3;
-      (function go() { if (!count) return; say(String(count), false, true); Sound.tick(); miniLater(function () { if (--count > 0) { go(); return; } count = 0; big.className = 'hcount'; live = true; last = performance.now(); acc = 0; raf = requestAnimationFrame(frame); }, 600); })();
+      if (live || count) return; scene(); if (st.stage === 'trail') return; if (!layers) resize(); keys = {}; paint(); if (st.over) return; count = 3;
+      (function go() { if (!count) return; say(count === 3 && st.stage === 'shot' ? tx('Цельтесь с упреждением!','Aim ahead of the quarry!') : String(count), false, true); Sound.tick(); miniLater(function () { if (--count > 0) { go(); return; } count = 0; big.className = 'hcount'; live = true; last = performance.now(); acc = 0; raf = requestAnimationFrame(frame); }, 600); })();
     },
     pause: function () { stop(); count = 0; up(); miniClearTimers(); big.className = 'hcount'; if (st.over) miniLater(ctx.onEnd, 0); },
-    destroy: function () { stop(); count = 0; window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); document.removeEventListener('keyup', keyup); window.removeEventListener('resize', onsize); layers = null; },
-    tap: function () {},
+    destroy: function () { stop(); count = 0; window.removeEventListener('pointermove', aimAt); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); document.removeEventListener('keyup', keyup); window.removeEventListener('resize', onsize); layers = null; },
+    trophy: function () { return beastPic(ctx.m.opp, 110); },
+    tap: function (b) { if (!b || st.stage !== 'trail') return; if (b.hasAttribute('data-path')) trailDo(+b.getAttribute('data-path')); else if (b.hasAttribute('data-tr')) trailDo(b.getAttribute('data-tr')); },
     key: function (e) {
+      if (st.stage === 'trail') {
+        if (/^[1-3]$/.test(e.key)) trailDo(+e.key - 1); else if (e.key === '0') trailDo('look');
+        else if (e.key === 'Enter' && !e.repeat && !(document.activeElement && document.activeElement.closest('#mini button:not([aria-disabled="true"])'))) trailDo('next'); return;
+      }
+      if (st.stage === 'shot') { if (/^Arrow/.test(e.code)) { e.preventDefault(); keys[e.code] = 1; } else if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) shoot(); } return; }
       var a = /^(ArrowUp|KeyW|Space)$/.test(e.code) ? 'jump' : /^(ArrowDown|KeyS)$/.test(e.code) ? 'duck' : null; if (!a) return;
       e.preventDefault(); if (!e.repeat) act(a);
     },
-    summary: function () { return ENDS()[st.end] + ' ' + tx('Препятствий пройдено: ','Obstacles cleared: ') + st.passed + tx(', ударов: ',', hits: ') + st.hits + '.'; }
+    summary: function () { return (ENDS()[st.end] || tx('Охота прервана.','The hunt was called off.')) + ' ' + tx('Верных троп: ','Right paths: ') + st.found + tx(' из ',' of ') + C.forks + tx(', ударов в погоне: ',', hits in the chase: ') + st.hits + '.'; }
   };
+  return api;
 };
 
 // ---------- Обработка нажатий ----------
@@ -5792,7 +5945,7 @@ app.addEventListener('click', function (e) {
   if (b.hasAttribute('data-fun') || b.hasAttribute('data-play')) {
     var gid = b.getAttribute('data-play') || b.getAttribute('data-fun'), foeId = foePick[gid] || GAME_FOES[gid][0]; actTab = 'leisure'; Sound.select();
     if (b.hasAttribute('data-fun')) { playFun(gid, foeId); return; }
-    if (ML.Leisure.start(S, gid, foeId, G)) save(); render(); return;
+    if (ML.Leisure.start(S, gid, foeId, G)) { miniFresh = S.mini; save(); } render(); return;
   }
   if (b.hasAttribute('data-diff')) { pendingDiff = b.getAttribute('data-diff'); Sound.click(); render(); return; }
   if (b.hasAttribute('data-speed')) { pendingSpeed = b.getAttribute('data-speed'); Sound.click(); render(); return; }

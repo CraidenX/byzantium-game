@@ -63,18 +63,25 @@ for (const opp in M.CFG.dice.foes) {
 {
   const H = M.Hunt, C = M.CFG.hunt, gaps = [];
   // Игрок, который нажимает за lead единиц пути до препятствия и промахивается с вероятностью miss
-  const ride = (i, beast, miss, dist, sp) => { const st = H.start(i * 7919 + 1, beast); st.dist = dist; const seen = new Set(); let n = 0; while (!st.over && n++ < 9000) { const o = st.obs.find(o => !o.done && !o.hit && o.x > st.x); if (o && !seen.has(o) && o.x - st.x < 62) { seen.add(o); if (Math.random() >= miss) H.press(st, o.k === 'branch' ? 'duck' : 'jump'); H.release(st); } H.step(st, (sp || 1) / 60); } assert(st.over); return st; };
+  const ride = (i, beast, miss, dist, sp) => { const st = H.start(i * 7919 + 1, beast); st.stage = 'chase'; st.dist = dist; const seen = new Set(); let n = 0; while (!st.end && n++ < 9000) { const o = st.obs.find(o => !o.done && !o.hit && o.x > st.x); if (o && !seen.has(o) && o.x - st.x < 62) { seen.add(o); if (Math.random() >= miss) H.press(st, o.k === 'branch' ? 'duck' : 'jump'); H.release(st); } H.step(st, (sp || 1) / 60); } assert(st.end); return st; };
   for (const b in C.beasts) for (let i = 0; i < 1000; i++) { const st = ride(i, b, 0, 100, i % 2 ? 1 : C.calm); assert(st.hits === 0 && st.end === 'near' && st.time > 34 && st.time < 45, 'погоня непроходима: ' + st.time); }
   for (let i = 0; i < 300; i++) { const st = H.start(i, 'deer'); st.x = 1e5; st.obs = []; st.next = st.x; H.grow(st); for (let k = 1; k < st.obs.length; k++) gaps.push((st.obs[k].x - st.obs[k - 1].x - st.obs[k - 1].w) / C.speed); }
   assert(Math.min(...gaps) >= C.gap[0] - 1e-9 && Math.max(...gaps) <= C.gap[1] + 1e-9); ok('погоня: 3000 забегов проходимы без ударов, 100 закрывается за 34–45 с');
-  { const st = H.start(3, 'boar'); let n = 0; while (!st.over && n++ < 9000) H.step(st, 1 / 60); assert(st.end === 'spent' && st.hits === 4 && st.over === 'lose'); }
-  for (const b in C.beasts) console.log('  ', b, 'догнал или достал стрелой, если промахов 0/10/20/30/40%:', [0, .1, .2, .3, .4].map(m => { let w = 0; for (let i = 0; i < 1500; i++) w += ride(i + 9000, b, m, C.start).over === 'win'; return (w / 15).toFixed(0) + '%'; }).join(' '));
+  { const st = H.start(3, 'boar'); st.stage = 'chase'; let n = 0; while (!st.over && n++ < 9000) H.step(st, 1 / 60); assert(st.end === 'spent' && st.hits === 4 && st.over === 'lose'); }
+  for (const b in C.beasts) console.log('  ', b, 'с 60 дошёл до выстрела, если промахов 0/10/20/30/40%:', [0, .1, .2, .3, .4].map(m => { let w = 0; for (let i = 0; i < 1500; i++) w += !!ride(i + 9000, b, m, 60).shot; return (w / 15).toFixed(0) + '%'; }).join(' '));
+  // След: ровно одна верная тропа
+  for (let i = 0; i < 1000; i++) { const st = H.start(i * 17 + 5, 'deer'); assert.strictEqual(st.forks.length, 3); st.forks.forEach(f => { const n = f.paths.map(p => { assert(p.length === 3 && new Set(p.map(x => x.s)).size === 3); return p.filter(x => x.fresh).length; }), top = Math.max(...n); assert(n[f.right] === top && n.filter(x => x === top).length === 1, 'верных троп не одна'); }); }
+  for (let k = 0; k < 4; k++) { const st = H.start(k, 'hare'); assert(H.look(st) && !H.look(st)); for (let i = 0; i < 3; i++) { H.onward(st); assert.strictEqual(st.at, i); const r = st.forks[i].right; H.choose(st, i < k ? r : (r + 1) % 3); assert.strictEqual(H.choose(st, r), null); H.onward(st); } assert(st.stage === 'chase' && st.dist === [100, 80, 60, 40][k]); }
+  ok('след: одна верная тропа на 3000 развилок, расстояние 100/80/60/40, присмотреться можно раз');
+  // Выстрел: стрелок целится с упреждением и ошибается на err
+  const shot = (i, b, far, lead, err) => { const st = H.start(i * 31 + 7, b); st.end = far ? 'far' : 'near'; H.beginShot(st); let n = 0, wait = 60; while (!st.over && n++ < 60 * 90) { const s = st.shot, t = H.target(st), T = far ? .8 : .4; H.point(st, t.x + (lead ? s.dir * s.v * C.beasts[b].run * (far ? C.shot.farRun : 1) * T : 0), t.y); if (!s.fly && --wait < 0) { H.point(st, s.ax + (Math.random() - .5) * 2 * err, s.ay + (Math.random() - .5) * err); H.shoot(st); wait = 50; } H.stepShot(st, 1 / 60); } assert(st.over && st.shot.arrows >= 0); return st.over === 'win'; };
+  for (const b in C.beasts) console.log('  ', b, 'трофей: вблизи метко / средне / без упреждения; издалека так же:', [false, true].map(far => [[1, 12], [1, 30], [0, 12]].map(([l, e]) => { let w = 0; for (let i = 0; i < 600; i++) w += shot(i, b, far, l, e); return (w / 6).toFixed(0) + '%'; }).join(' ')).join(' | '));
 }
 
 // Лимиты и награды
 const quiet = (sp, seed) => { const s = G.newGame(seed || 1, 'reality', false, sp || 'half'); s.queue = []; s.phase = 'actions'; return s; };
 {
-  const g2 = M.gameById('zatrikion'); g2.ready = true; M.ENGINES.zatrikion = D; const g3 = M.gameById('hunt'); g3.ready = true; M.ENGINES.hunt = D;
+  const g2 = M.gameById('zatrikion'); g2.ready = true; M.ENGINES.zatrikion = D; 
   const s = quiet(), g0 = s.gold, u0 = s.unity; assert.strictEqual(L.why(s, 'dice', G), null); assert.strictEqual(L.why(s, 'morra', G), 'none', 'морра только для Константина');
   assert(L.start(s, 'dice', 'merchant', G)); assert.strictEqual(s.gold, g0 - 4); assert.strictEqual(L.why(s, 'zatrikion', G), 'busy');
   const t = s.t; G.endTurn(s); assert.strictEqual(s.t, t, 'ход нельзя закончить во время партии');
@@ -82,8 +89,8 @@ const quiet = (sp, seed) => { const s = G.newGame(seed || 1, 'reality', false, s
   assert.strictEqual(L.why(s, 'dice', G), 'same'); assert(L.start(s, 'zatrikion', 'merchant', G)); s.mini.state.over = 'win'; L.finish(s, 'unity', G); assert(s.gold === g0 + 4 && s.unity === u0 + 2);
   assert.strictEqual(L.why(s, 'hunt', G), 'turn');
   s.t = 1; assert(L.start(s, 'dice', 'monk', G)); L.giveUp(s); L.finish(s, 'lost', G); assert.strictEqual(s.gold, g0); s.t = 2; assert.strictEqual(L.why(s, 'dice', G), 'spent');
-  s.gold = 3; assert.strictEqual(L.why(s, 'hunt', G), 'gold'); s.phase = 'events'; assert.strictEqual(L.why(s, 'hunt', G), 'event');
-  g2.ready = g3.ready = false; delete M.ENGINES.zatrikion; delete M.ENGINES.hunt; ok('2 партии на игру, 2 за ход и в разные игры, ставка 4, награда +4 или +2');
+  s.gold = 3; assert.strictEqual(L.why(s, 'zatrikion', G), 'gold'); assert(L.start(s, 'hunt', 'deer', G)); assert(s.gold === 3 && s.mini.stake === 0); s.mini.state.over = 'win'; const u1 = s.unity; L.finish(s, 'gold', G); assert(s.gold === 7 && s.unity === u1); s.t = 3; s.phase = 'events'; assert.strictEqual(L.why(s, 'hunt', G), 'event');
+  g2.ready = false; delete M.ENGINES.zatrikion; ok('2 партии на игру, 2 за ход и в разные игры, ставка 4, награда +4 или +2');
 }
 { const s = quiet(); s.t = 0; const h0 = s.history.length; L.start(s, 'dice', 'noble', G); s.mini.state.over = 'win'; L.finish(s, 'gold', G); G.endTurn(s); assert(s.history.length > h0); s.history.forEach(x => assert(!JSON.parse(x).mini)); const b = G.rewind(s, 0); assert(!b.leisure); ok('возврат в прошлое отменяет партию, незаконченная партия в снимок не попадает'); }
 
